@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>慢性失眠的非苯二氮平類藥物：機轉、療效量化與合併治療的實證回顧</title>
+<style>
+:root{
+  --bg:#0f1318;--bg-card:#19202a;--bg-card-hover:#202938;--border:#2c3545;
+  --text:#e9edf4;--text-dim:#9aa6b8;--text-faint:#647086;
+  --teal:#4fc3c3;--teal-dim:#245f60;
+  --rose:#ee7d70;--rose-dim:#7a3d37;
+  --gold:#e2b34b;--gold-dim:#85692b;
+  --blue:#6aa9f0;--blue-dim:#2d4f7e;
+  --green:#5cc79b;--green-dim:#265c48;
+  --purple:#a98ee6;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;scroll-padding-top:70px;}
+body{background:var(--bg);color:var(--text);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",-apple-system,sans-serif;line-height:1.75;font-size:16px;}
+.en{font-family:Georgia,"Times New Roman",serif;font-style:italic;color:var(--text-dim);font-size:.86em;}
+a{color:var(--gold);text-decoration:none;} a:hover{text-decoration:underline;}
+
+.topnav{position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:12px 28px;
+  background:rgba(15,19,24,.93);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);flex-wrap:wrap;gap:8px;}
+.brand{display:flex;align-items:center;}
+.logo-mark{width:30px;height:30px;border-radius:7px;background:linear-gradient(135deg,var(--teal),var(--gold));display:flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:800;color:#0f1318;}
+.brand:hover{text-decoration:none;}
+.nav-links{display:flex;gap:2px;flex-wrap:wrap;align-items:center;}
+.nav-links a{color:var(--text-dim);font-size:.86rem;padding:7px 11px;border-radius:6px;transition:all .15s;}
+.nav-links a:hover{color:var(--text);background:var(--bg-card);text-decoration:none;}
+.nav-links a.home{color:var(--gold);}
+
+.hero{padding:60px 28px 38px;max-width:980px;margin:0 auto;border-bottom:1px solid var(--border);}
+.eyebrow{display:inline-flex;gap:8px;color:var(--teal);font-size:.82rem;letter-spacing:.05em;border:1px solid var(--teal-dim);padding:4px 12px;border-radius:20px;margin-bottom:18px;}
+.hero h1{font-size:2rem;font-weight:800;line-height:1.4;background:linear-gradient(90deg,var(--text) 45%,var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent;}
+.hero .subtitle{margin-top:14px;color:var(--text-dim);max-width:780px;}
+.hero-meta{display:flex;gap:26px;margin-top:24px;flex-wrap:wrap;}
+.hero-meta div{font-size:.8rem;color:var(--text-faint);} .hero-meta b{color:var(--text);display:block;font-size:1.05rem;}
+
+section{max-width:980px;margin:0 auto;padding:50px 28px;border-bottom:1px solid var(--border);}
+.section-label{color:var(--gold);font-size:.78rem;letter-spacing:.08em;font-weight:700;display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+.section-label::before{content:"";width:22px;height:2px;background:var(--gold);}
+h2{font-size:1.45rem;font-weight:700;margin-bottom:8px;} h2 .en{display:block;font-size:.72rem;margin-top:3px;font-weight:400;}
+h3{font-size:1.08rem;font-weight:700;margin:28px 0 10px;} h3 .en{font-size:.72rem;font-weight:400;}
+p{color:var(--text-dim);margin-bottom:14px;} p b,li b{color:var(--text);font-weight:600;}
+ul,ol{margin:10px 0 16px 22px;color:var(--text-dim);} li{margin-bottom:7px;}
+.lede{margin-bottom:22px;}
+
+.chip{display:inline-flex;align-items:center;gap:3px;font-size:.7rem;font-weight:700;padding:2px 8px;border-radius:5px;vertical-align:middle;margin:0 2px;white-space:nowrap;}
+.g-rct{background:rgba(92,199,155,.13);color:var(--green);border:1px solid var(--green-dim);}
+.g-sr{background:rgba(106,169,240,.13);color:var(--blue);border:1px solid var(--blue-dim);}
+.g-guide{background:rgba(238,125,112,.12);color:var(--rose);border:1px solid var(--rose-dim);}
+.g-cohort{background:rgba(226,179,75,.13);color:var(--gold);border:1px solid var(--gold-dim);}
+.g-exp{background:rgba(154,166,184,.12);color:var(--text-dim);border:1px solid var(--border);}
+.v-ok{background:rgba(92,199,155,.13);color:var(--green);border:1px solid var(--green-dim);}
+.v-fix{background:rgba(238,125,112,.12);color:var(--rose);border:1px solid var(--rose-dim);}
+.v-warn{background:rgba(226,179,75,.13);color:var(--gold);border:1px solid var(--gold-dim);}
+.v-na{background:rgba(154,166,184,.12);color:var(--text-dim);border:1px solid var(--border);}
+.legend{display:flex;gap:14px 20px;flex-wrap:wrap;margin:16px 0;padding:13px 16px;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;font-size:.78rem;color:var(--text-dim);}
+
+.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:18px;}
+.card{background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:18px;transition:all .18s;}
+.card:hover{border-color:var(--gold-dim);background:var(--bg-card-hover);transform:translateY(-2px);}
+.card .icon{font-size:1.4rem;display:block;margin-bottom:8px;}
+.card .cat{font-size:.7rem;color:var(--teal);letter-spacing:.05em;font-weight:700;margin-bottom:4px;}
+.card h4{font-size:.98rem;margin-bottom:6px;} .card p{font-size:.85rem;margin-bottom:0;}
+.card .foot{margin-top:11px;font-size:.74rem;color:var(--text-faint);border-top:1px solid var(--border);padding-top:9px;}
+
+.table-wrap{overflow-x:auto;margin:16px 0;border:1px solid var(--border);border-radius:8px;}
+table{width:100%;border-collapse:collapse;font-size:.85rem;min-width:700px;}
+th{background:rgba(226,179,75,.08);color:var(--gold);text-align:left;padding:10px 13px;font-size:.76rem;border-bottom:1px solid var(--border);}
+td{padding:10px 13px;border-bottom:1px solid var(--border);color:var(--text-dim);vertical-align:top;} tr:last-child td{border-bottom:none;} td b{color:var(--text);}
+
+.callout{background:rgba(79,195,195,.06);border:1px solid var(--teal-dim);border-left:3px solid var(--teal);border-radius:6px;padding:15px 18px;margin:18px 0;color:var(--text-dim);font-size:.9rem;}
+.callout b{color:var(--teal);}
+.callout.warn{background:rgba(238,125,112,.06);border-color:var(--rose-dim);border-left-color:var(--rose);} .callout.warn b{color:var(--rose);}
+
+.flow{display:flex;flex-wrap:wrap;gap:0;align-items:stretch;margin:18px 0;}
+.flow-step{flex:1 1 150px;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:13px 14px;min-width:140px;}
+.flow-step .n{font-size:.7rem;color:var(--gold);font-weight:700;letter-spacing:.05em;}
+.flow-step h5{font-size:.9rem;margin:3px 0;} .flow-step p{font-size:.78rem;margin:0;}
+.flow-arrow{display:flex;align-items:center;color:var(--text-faint);padding:0 6px;}
+
+.bars{background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:16px 18px;margin:18px 0;}
+.bars h5{font-size:.9rem;margin-bottom:10px;}
+.bar-row{margin:9px 0;}
+.bar-label{display:flex;justify-content:space-between;font-size:.8rem;color:var(--text-dim);margin-bottom:3px;}
+.bar-track{height:12px;background:var(--bg);border:1px solid var(--border);border-radius:6px;overflow:hidden;}
+.bar-fill{height:100%;border-radius:6px;}
+.bars .cap{font-size:.74rem;color:var(--text-faint);margin-top:8px;}
+
+.q{background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:18px;margin:14px 0;}
+.q h4{font-size:.96rem;margin-bottom:10px;line-height:1.6;}
+.q .opt{display:block;width:100%;text-align:left;background:var(--bg);color:var(--text-dim);border:1px solid var(--border);border-radius:7px;padding:9px 13px;margin-bottom:7px;cursor:pointer;font-size:.88rem;font-family:inherit;transition:all .15s;}
+.q .opt:hover{border-color:var(--gold-dim);color:var(--text);}
+.q .opt.right{border-color:var(--green);color:var(--green);background:rgba(92,199,155,.08);}
+.q .opt.wrong{border-color:var(--rose);color:var(--rose);background:rgba(238,125,112,.08);}
+.q .why{display:none;margin-top:10px;font-size:.84rem;color:var(--text-dim);border-top:1px dashed var(--border);padding-top:10px;}
+.q.done .why{display:block;}
+.score{margin-top:12px;font-size:.9rem;color:var(--gold);font-weight:700;}
+
+.ref-list{list-style:none;margin:0;padding:0;}
+.ref-list li{padding:11px 0;border-bottom:1px solid var(--border);font-size:.82rem;color:var(--text-dim);display:flex;gap:11px;} .ref-list li:last-child{border-bottom:none;}
+.ref-num{color:var(--gold);font-weight:700;flex-shrink:0;min-width:34px;}
+.ref-list .doi{color:var(--text-faint);font-size:.76rem;}
+.ref-sub{font-size:.78rem;color:var(--teal);margin:22px 0 4px;font-weight:700;letter-spacing:.04em;}
+
+footer{max-width:980px;margin:0 auto;padding:34px 28px 60px;color:var(--text-faint);font-size:.8rem;}
+@media(max-width:700px){.hero h1{font-size:1.5rem;}section{padding:38px 18px;}}
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <a href="index.html" class="brand"><span class="logo-mark">N</span></a>
+  <div class="nav-links">
+    <a href="index.html" class="home">← 首頁</a>
+    <a href="#principle">前提與指引</a>
+    <a href="#classes">藥物類別</a>
+    <a href="#efficacy">療效量化</a>
+    <a href="#replace">能否取代舊藥</a>
+    <a href="#combo">合併治療</a>
+    <a href="#practice">實務判準</a>
+    <a href="#check">可信度查核</a>
+    <a href="#quiz">自我測驗</a>
+    <a href="#refs">參考文獻</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="eyebrow">● 睡眠醫學 · 失眠藥物 <span class="en">Sleep Medicine</span></div>
+  <h1>慢性失眠的非苯二氮平類藥物：機轉、療效量化與合併治療的實證回顧</h1>
+  <p class="subtitle">新機轉的失眠藥是否能取代舊藥？不同機轉的藥物合併，真的能改善睡眠品質嗎？本頁依「機轉分類 → 療效量化 → 能否取代舊藥 → 合併治療」整理，並將貼上的草稿與近五年的統合分析、隨機試驗及指引逐項對照，標示可信與需修正之處。</p>
+  <div class="hero-meta">
+    <div><b>CBT-I</b>仍是第一線</div>
+    <div><b>153 項 RCT</b>46,412 人網絡統合分析</div>
+    <div><b>2023</b>歐洲失眠指引更新</div>
+    <div><b>13 項 RCT</b>CBT-I vs 藥物 vs 合併</div>
+  </div>
+</div>
+
+<section id="summary">
+  <div class="section-label">重點摘要 <span class="en">Key Takeaways</span></div>
+  <h2>先看五個核心訊息</h2>
+  <div class="card-grid">
+    <div class="card"><span class="icon">🧠</span><div class="cat">前提</div><h4>CBT-I 仍是第一線，藥物是替代選項</h4><p>2023 歐洲指引：CBT-I 不夠有效時可提供藥物；2024 網絡統合分析顯示以 CBT-I 起始的長期緩解率 41%，單用藥物 28%。</p><div class="foot"><span class="chip g-guide">指引</span> <span class="chip g-sr">統合分析</span></div></div>
+    <div class="card"><span class="icon">⚖️</span><div class="cat">療效</div><h4>新機轉不是療效更強，而是風險—效益比不同</h4><p>Z-drug 仍是療效證據最紮實的類別之一；食慾素拮抗劑（ORA）在睡眠維持與睡眠效率優於 Z-drug，且睡眠結構較佳，但並非沒有副作用。</p><div class="foot"><span class="chip g-sr">統合分析</span></div></div>
+    <div class="card"><span class="icon">⚠️</span><div class="cat">安全</div><h4>併用多種鎮靜安眠藥，失智風險訊號更高</h4><p>台灣 260,502 位長者研究：短效苯二氮平、Z-drug、長效苯二氮平的 aOR 分別 1.98、1.79、1.47；併用 ≥2 種者 4.79。屬觀察性，有適應症混雜。</p><div class="foot"><span class="chip g-cohort">世代研究</span></div></div>
+    <div class="card"><span class="icon">🔗</span><div class="cat">合併</div><h4>「不同模態」的合併才有證據</h4><p>CBT-I＋藥物可能優於單用藥，但不優於單獨 CBT-I；藥物加藥物沒有隨機試驗支持。</p><div class="foot"><span class="chip g-sr">統合分析</span></div></div>
+    <div class="card"><span class="icon">🔄</span><div class="cat">新藥</div><h4>seltorexant 已有 MDD 合併失眠的 phase 3</h4><p>草稿「僅有進行中的 phase 3」已過時：MDD3001 達主要終點；對 quetiapine XR 的 26 週比較未達統計差異；尚無單純失眠的 phase 3。</p><div class="foot"><span class="chip g-rct">RCT</span></div></div>
+  </div>
+</section>
+
+<section id="principle">
+  <div class="section-label">01 · 前提與指引 <span class="en">Premise &amp; Guidelines</span></div>
+  <h2>先確認：藥物是第二步<span class="en">CBT-I first, drugs when needed</span></h2>
+  <ul>
+    <li><b>2023 歐洲失眠指引（Riemann）</b>：CBT-I 為成人慢性失眠的第一線（含共病者）；<b>CBT-I 效果不足時可提供藥物治療</b>。苯二氮平、苯二氮平受體促效劑、daridorexant 與低劑量鎮靜抗憂鬱藥可用於短期治療（≤4 週）；<b>食慾素拮抗劑可用至 3 個月，個別情況可更久</b>；長效型褪黑素可用至 3 個月（≥55 歲）；<b>抗組織胺、抗精神病藥、速效褪黑素、ramelteon 與植物療法不建議</b>。</li>
+    <li><b>CBT-I 的長期結果</b>：13 項 RCT、823 人的網絡統合分析顯示，以 CBT-I 起始的長期緩解率 41%（95% CI 31–53%），單用藥物 28%（CBT-I 優於藥物 OR 1.82，1.15–2.87，高確定性）。</li>
+    <li><b>不確定處</b>：指引也承認 CBT-I 與藥物合併是否能提升療效，尚未完全釐清。</li>
+  </ul>
+  <div class="callout"><b>教學重點：</b>「CBT-I 不可得、無效或病人無法配合」才是藥物的主要適應；藥物處方應同時規劃用藥期程與減藥。</div>
+</section>
+
+<section id="classes">
+  <div class="section-label">02 · 藥物類別 <span class="en">Drug Classes</span></div>
+  <h2>四個類別、四種機轉<span class="en">Mechanisms and where each fits</span></h2>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th style="width:17%">類別</th><th style="width:25%">機轉與代表藥</th><th>證據重點</th><th style="width:24%">主要限制</th></tr></thead>
+      <tbody>
+        <tr><td><b>Z-drugs</b><br><span class="en">nBBRA</span></td><td>GABA-A 受體正向調節；zolpidem、zopiclone、eszopiclone、zaleplon</td><td>Pan 2023（153 項 RCT）：主觀 TST +25.1 分鐘（低確定性）；主觀 SOL −10.1、客觀 SOL −12.1 分鐘；主觀 WASO −16.7 分鐘（中確定性）</td><td>不良事件、複雜睡眠行為黑框警示、跌倒、長期使用</td></tr>
+        <tr><td><b>食慾素受體拮抗劑</b><br><span class="en">ORA／DORA</span></td><td>阻斷 OX1R／OX2R 的覺醒訊號；suvorexant、lemborexant、daridorexant</td><td>Sleep Med Rev 2023：對 WASO 與睡眠效率優於 Z-drug 與安慰劑，對 SOL、WASO、SE 優於褪黑素受體促效劑</td><td>嗜睡、異常夢、疲倦；daridorexant 為第四級管制藥</td></tr>
+        <tr><td><b>褪黑素類</b><br><span class="en">Melatonin／ramelteon</span></td><td>MT1／MT2 促效；ramelteon、緩釋 melatonin</td><td>Lancet 2022 網絡統合分析：melatonin 與 ramelteon 整體無實質益處；歐洲指引僅建議緩釋 melatonin 用於 ≥55 歲</td><td>療效幅度小；ramelteon 不被歐洲指引建議</td></tr>
+        <tr><td><b>鎮靜抗憂鬱劑</b></td><td>低劑量 doxepin（H1 拮抗）；trazodone、mirtazapine 為仿單外</td><td>歐洲指引：低劑量鎮靜抗憂鬱劑可短期使用（B 級）；doxepin 以睡眠維持為主</td><td>trazodone 證據弱；抗膽鹼藥物老人避免</td></tr>
+        <tr><td><b>其他（不建議）</b></td><td>抗組織胺、抗精神病藥（如 quetiapine）</td><td>歐洲指引明列不建議</td><td>老人譫妄、跌倒；心血管與代謝風險</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:.84rem;">Pan 2023 的結論強調：藥物選擇應依失眠表型、各藥安全性與耐受性決定。</p>
+</section>
+
+<section id="efficacy">
+  <div class="section-label">03 · 療效量化 <span class="en">Quantifying Efficacy</span></div>
+  <h2>新藥並非全面勝出<span class="en">Numbers, with context</span></h2>
+
+  <h3>關鍵試驗數字<span class="en">Key trial data</span></h3>
+  <div class="bars">
+    <h5>Lemborexant SUNRISE-2（949 人，6 個月，安慰劑對照）：第 6 個月的反應者比例</h5>
+    <div class="bar-row"><div class="bar-label"><span>入睡反應者：安慰劑</span><span>17.7%</span></div><div class="bar-track"><div class="bar-fill" style="width:17.7%;background:#647086;"></div></div></div>
+    <div class="bar-row"><div class="bar-label"><span>入睡反應者：5 mg</span><span>31.2%</span></div><div class="bar-track"><div class="bar-fill" style="width:31.2%;background:var(--teal);"></div></div></div>
+    <div class="bar-row"><div class="bar-label"><span>入睡反應者：10 mg</span><span>30.1%</span></div><div class="bar-track"><div class="bar-fill" style="width:30.1%;background:var(--teal);"></div></div></div>
+    <div class="bar-row"><div class="bar-label"><span>睡眠維持反應者：安慰劑</span><span>20.4%</span></div><div class="bar-track"><div class="bar-fill" style="width:20.4%;background:#647086;"></div></div></div>
+    <div class="bar-row"><div class="bar-label"><span>睡眠維持反應者：5 mg</span><span>35.0%</span></div><div class="bar-track"><div class="bar-fill" style="width:35%;background:var(--gold);"></div></div></div>
+    <div class="bar-row"><div class="bar-label"><span>睡眠維持反應者：10 mg</span><span>30.0%</span></div><div class="bar-track"><div class="bar-fill" style="width:30%;background:var(--gold);"></div></div></div>
+    <div class="cap">資料來源：SUNRISE-2 登錄結果；反應者的定義為 6 個月時主觀入睡潛時 ≤20 分鐘（基線 ≥30 分鐘）或主觀入睡後清醒 ≤60 分鐘並較基線減少 &gt;10 分鐘（基線 ≥60 分鐘）。</div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th style="width:22%">藥物</th><th>主要結果</th><th style="width:22%">層級</th></tr></thead>
+      <tbody>
+        <tr><td><b>Daridorexant</b><br><span class="en">兩項 phase 3，1,854 人</span></td><td>研究 1（930 人）：第 1 個月 WASO 50 mg −22.8 分鐘、25 mg −12.2 分鐘；第 3 個月 −18.3 與 −11.9 分鐘；第 3 個月 LPS 50 mg −11.7 分鐘；自評 TST 50 mg +22.1 分鐘（第 1 個月）；<b>50 mg 同時改善日間嗜睡（IDSIQ）</b>；25 mg 僅改善睡眠參數；10 mg 無效</td><td><span class="chip g-rct">RCT</span></td></tr>
+        <tr><td><b>Lemborexant</b><br><span class="en">SUNRISE-2</span></td><td>6 個月內主觀 SOL、WASO 與睡眠效率顯著改善；5 mg 為起始劑量</td><td><span class="chip g-rct">RCT</span></td></tr>
+        <tr><td><b>三種 DORA 的比較</b><br><span class="en">Transl Psychiatry 2025</span></td><td>daridorexant 25／50 mg、lemborexant 5／10 mg、suvorexant 20（≥65 歲 15）mg 皆優於安慰劑；<b>DAR25、LEM10、SUV20/15 的嗜睡發生率高於安慰劑</b></td><td><span class="chip g-sr">網絡統合分析</span></td></tr>
+        <tr><td><b>DORA 各劑量比較</b><br><span class="en">Front Pharmacol 2023</span></td><td>7,257 人、9 項 RCT：suvorexant 20 與 40 mg、daridorexant 10 與 50 mg 在 LPS 降低最有效；lemborexant 5 與 10 mg 在主觀入睡最有效；suvorexant 40 mg（RR 1.09）、80 mg（1.65）、daridorexant 25 mg（1.16）的安全風險高於安慰劑；結論建議 suvorexant 20 mg、lemborexant 5／10 mg、daridorexant 50 mg</td><td><span class="chip g-sr">網絡統合分析</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout warn"><b>誠實提醒：</b>各藥「效果量」多為 10–25 分鐘的量級；安慰劑反應很大（有分析認為可解釋大部分藥效），解讀時必須扣掉背景值。</div>
+</section>
+
+<section id="replace">
+  <div class="section-label">04 · 能否取代舊藥？ <span class="en">Replacing Older Drugs?</span></div>
+  <h2>可以取代的是風險，不是全部療效<span class="en">What DORAs change — and what they don't</span></h2>
+
+  <h3>支持部分取代的證據<span class="en">Evidence for</span></h3>
+  <ul>
+    <li><b>療效面</b>：Sleep Med Rev 2023 網絡統合分析顯示 ORA 在 WASO 與睡眠效率優於 Z-drug；Z-drug 仍優於安慰劑，但安全性代價較高。</li>
+    <li><b>指引面</b>：歐洲指引允許 daridorexant 等 ORA 使用至 3 個月，個別情況可更久；苯二氮平與 Z-drug 為短期（≤4 週）。</li>
+    <li><b>日間功能</b>：daridorexant 50 mg 在改善夜間參數的同時改善日間嗜睡。</li>
+    <li><b>老年與失智風險</b>：台灣健保資料庫（260,502 位 ≥65 歲新使用者）顯示，短效苯二氮平與 Z-drug 使用者的失智風險高於長效苯二氮平使用者：短效 BZD aOR 1.98（1.89–2.07）、Z-drug 1.79（1.68–1.91）、長效 BZD 1.47（1.37–1.58）；<b>併用 ≥2 種</b>者為 4.79（3.95–5.81）（各 aOR 的比較基準請對照原文）。西班牙大型世代則報告總體 HR 1.22，風險主要見於短至中效 BZD 與 Z-drug，且有劑量反應關係。</li>
+  </ul>
+  <div class="callout warn"><b>觀察性研究的限制：</b>這類研究有「適應症混雜」（失眠或前驅症狀本身即是失智風險）與反向因果；多藥併用者可能睡得更差。因此可以說「風險訊號」，不能說「因果證實」。</div>
+
+  <h3>取代的界線<span class="en">Limits</span></h3>
+  <ul>
+    <li><b>DORA 不是無副作用</b>：嗜睡、異常夢、疲倦；daridorexant 為第四級管制藥；皆為 CYP3A4 受質，需注意交互作用。</li>
+    <li><b>長期資料有限</b>：沒有 DORA 與 CBT-I 的長期頭對頭試驗；2024 年 CBT-I／藥物網絡統合分析納入的藥物臂為舊藥，不能直接外推到 DORA。</li>
+    <li><b>ramelteon</b>：Lancet 2022 網絡統合分析與歐洲指引都不支持其作為一般失眠治療，草稿所述「入睡型的價值」缺乏支持。</li>
+  </ul>
+</section>
+
+<section id="combo">
+  <div class="section-label">05 · 合併治療 <span class="en">Combination Therapy</span></div>
+  <h2>「多種機轉」要分三種情境<span class="en">Three different questions</span></h2>
+
+  <div class="flow">
+    <div class="flow-step"><div class="n">情境 A</div><h5>藥物＋藥物（同晚疊加）</h5><p>沒有隨機試驗支持；觀察性資料顯示傷害訊號。</p></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step"><div class="n">情境 B</div><h5>CBT-I＋藥物</h5><p>可能優於單用藥，但不優於單獨 CBT-I；價值在短期與減藥。</p></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step"><div class="n">情境 C</div><h5>與抗憂鬱劑跨靶點</h5><p>憂鬱症殘餘失眠：seltorexant 屬研究階段。</p></div>
+  </div>
+
+  <h3>情境 A：同一晚疊加兩種以上安眠藥<span class="en">Drug + drug</span></h3>
+  <ul>
+    <li>本次檢索<b>未找到</b>跨機轉（如 DORA＋Z-drug）疊加優於單一藥物的隨機試驗。</li>
+    <li>台灣長者研究：併用 ≥2 種 BZD 或 Z-drug 的失智風險訊號最高（aOR 4.79）。</li>
+    <li>結論：「多機轉」不應等同於「多藥物」；避免同向鎮靜疊加（BZD＋Z-drug、Z-drug＋quetiapine、多種 Z-drug 輪替）。</li>
+  </ul>
+
+  <h3>情境 B：CBT-I＋藥物<span class="en">Behavioral + pharmacological</span></h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>比較</th><th>結果（Furukawa 2024，13 項 RCT、823 人）</th></tr></thead>
+      <tbody>
+        <tr><td>長期緩解率</td><td>CBT-I 起始 41%（31–53%）；合併 40%（25–56%）；單用藥物 28%</td></tr>
+        <tr><td>CBT-I vs 藥物</td><td>OR 1.82（1.15–2.87），高確定性</td></tr>
+        <tr><td>合併 vs 藥物</td><td>OR 1.71（0.88–3.30），中等確定性（信賴區間跨過 1）</td></tr>
+        <tr><td>CBT-I vs 合併</td><td>OR 1.07（0.63–1.80），無明確差異</td></tr>
+        <tr><td>其他</td><td>CBT-I 退出者較少；短期結果除總睡眠時間外也偏向 CBT-I</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><b>解讀：</b>合併可能優於單用藥，但「不值得多出來的負擔」；實務上把藥物當作橋接，預先規劃減藥。草稿另引用序列式設計的研究（Beaulieu-Bonneau 2017，160 人、追蹤 24 個月），稱 CBT 加逐步減藥組的維持較佳；該研究早於 2021 年，細節數字本次未核對。</p>
+
+  <h3>情境 C：與精神科藥物跨靶點合併<span class="en">Cross-target with antidepressants</span></h3>
+  <ul>
+    <li><b>seltorexant</b>（選擇性 OX2R 拮抗劑）：phase 2b 失眠試驗（365 人，5／10／20 mg 對照安慰劑與 zolpidem）已於 2025 年發表；<b>目前沒有單純失眠的 phase 3 試驗</b>。</li>
+    <li><b>MDD 合併失眠症狀</b>：phase 3 試驗 MDD3001 達到所有主要與次要終點（ASCP 2024 發表）；26 週對 quetiapine XR 的 MDD3005 反應率 57.4% vs 53.4%，<b>主要終點未達統計顯著</b>，但體重與嗜睡較少。</li>
+    <li>結論：當失眠是抗憂鬱劑未能處理的殘餘過度覺醒時，加用作用於覺醒路徑而非 GABA 的藥物是合理方向，但仍屬研究階段，且尚未被核准用於失眠。</li>
+  </ul>
+</section>
+
+<section id="practice">
+  <div class="section-label">06 · 實務判準 <span class="en">Practical Rules</span></div>
+  <h2>三條可以直接帶走的原則</h2>
+  <div class="card-grid">
+    <div class="card"><span class="icon">🎯</span><div class="cat">原則 1</div><h4>依表型選單一機轉</h4><p>入睡困難：短效 Z-drug、低劑量 DORA；睡眠維持或早醒：doxepin、DORA；日間功能受損明顯：daridorexant 50 mg 有日間改善的證據。</p></div>
+    <div class="card"><span class="icon">🧩</span><div class="cat">原則 2</div><h4>合併只用於「不同治療模態」</h4><p>CBT-I＋短期藥物，並預先規劃減藥時程。</p></div>
+    <div class="card"><span class="icon">🚫</span><div class="cat">原則 3</div><h4>避免同向鎮靜疊加</h4><p>BZD＋Z-drug、Z-drug＋抗精神病藥等組合缺乏證據，且與失智、跌倒風險訊號相關。</p></div>
+  </div>
+  <p style="font-size:.84rem;margin-top:16px;">本頁不提供處方劑量；文中劑量僅為試驗或仿單常用範圍的描述（daridorexant 25–50 mg、lemborexant 5–10 mg、suvorexant 20 mg），實際處方請依最新仿單、肝腎功能、CYP3A4 交互作用與個案評估。</p>
+</section>
+
+<section id="check">
+  <div class="section-label">07 · 內容可信度查核 <span class="en">Credibility Check</span></div>
+  <h2>貼上草稿中哪些可信、哪些要修正<span class="en">What holds up, what needs correction</span></h2>
+  <p class="lede">草稿的主架構（CBT-I 為第一線、新藥改善風險而非天花板、合併分三種情境）有文獻支持。需修正的集中在<b>ramelteon 的定位、seltorexant 的最新進度、藥物管制分級、失智風險併用數字，以及未納入 2023 歐洲指引</b>。15 篇引用中有 4 篇早於 2021。</p>
+
+  <div class="legend">
+    <span><span class="chip v-ok">✔ 已查核</span> 與文獻一致</span>
+    <span><span class="chip v-fix">▲ 需修正</span> 與文獻不符或已過時</span>
+    <span><span class="chip v-warn">▲ 過度推論</span> 方向對但說得太滿</span>
+    <span><span class="chip v-na">○ 未能查核</span> 本次未取得原文</span>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th style="width:30%">草稿的說法</th><th style="width:14%">結果</th><th>說明</th></tr></thead>
+      <tbody>
+        <tr><td>Pan 2023：153 項 RCT、46,412 人；非苯二氮平主觀 TST +25.1、主觀 SOL −10.1、客觀 SOL −12.1、主觀 WASO −16.7 分鐘</td><td><span class="chip v-ok">✔ 已查核</span></td><td>與摘要一致（TST 為低確定性；SOL 與 WASO 為中確定性）。草稿的「客觀 TST +22.3」「zopiclone 主觀 SOL −40.9」「任何不良事件 RR 1.08、停藥 RR 1.44、藥物相關 RR 1.87」本次未核對。</td></tr>
+        <tr><td>Furukawa 2024：13 項 RCT、823 人；緩解率 41%／40%／28%；OR 1.82、1.71、1.07</td><td><span class="chip v-ok">✔ 已查核</span></td><td>全部與摘要一致。草稿的退出率 21%／29%／39% 與「CBT-I 結束時 TST 較藥物短約 20 分鐘」本次未核；摘要僅說 CBT-I 退出較少，短期結果除 TST 外偏向 CBT-I。</td></tr>
+        <tr><td>台灣 260,502 位長者：短效 BZD 1.98、Z-drug 1.79、長效 BZD 1.47</td><td><span class="chip v-ok">✔ 已查核</span></td><td>與摘要一致。</td></tr>
+        <tr><td>「併用兩類以上 aOR 2.82–3.25，三類併用 4.79」</td><td><span class="chip v-fix">▲ 需修正</span></td><td>摘要的描述是：併用 ≥2 種 BZD 或 Z-drug 者，相較單用一種的風險為 4.79（3.95–5.81）；草稿的 2.82–3.25 與「三類 4.79」無法對應。此外該研究為觀察性，比較基準與混雜需在引用時說明。</td></tr>
+        <tr><td>Daridorexant 兩項 phase 3：1,854 人；50 mg 第 1 個月 WASO −22.8、自評 TST +22.1；25 mg 僅改善睡眠參數；10 mg 無效</td><td><span class="chip v-ok">✔ 已查核</span></td><td>與 Lancet Neurol 2022 結果一致。草稿的「LPS −11.4（第 1 個月）」與取得的第 3 個月 LPS −11.7 不同，請核對；中國 phase III 與「安慰劑 WASO −19.5 vs 全球 −6.2」本次未取得。</td></tr>
+        <tr><td>Lemborexant SUNRISE-2：949 人；入睡與睡眠維持反應率 30–31% 與 30–35%，安慰劑 17.7% 與 20.4%</td><td><span class="chip v-ok">✔ 已查核</span></td><td>與登錄結果一致。草稿的嗜睡率 8.6%／13.1%／1.6% 本次未取得。</td></tr>
+        <tr><td>ramelteon 為入睡型有價值的選項</td><td><span class="chip v-fix">▲ 需修正</span></td><td>Lancet 2022 網絡統合分析：melatonin 與 ramelteon 整體無實質益處；2023 歐洲指引不建議 ramelteon 與速效褪黑素，僅建議緩釋 melatonin 用於 ≥55 歲。</td></tr>
+        <tr><td>「suvorexant 與 lemborexant 屬管制第四級」</td><td><span class="chip v-fix">▲ 需補充</span></td><td>daridorexant 同為第四級管制藥（低濫用與依賴潛力，但需控管）。</td></tr>
+        <tr><td>「suvorexant 20 mg、lemborexant 10 mg 為療效—安全平衡較好的劑量」</td><td><span class="chip v-warn">▲ 需更新</span></td><td>2023 劑量網絡分析建議 suvorexant 20 mg、lemborexant 5／10 mg、daridorexant 50 mg；2025 比較顯示 lemborexant 10 mg 的嗜睡率較安慰劑高，lemborexant 5 mg 為建議起始劑量。</td></tr>
+        <tr><td>seltorexant：「尚無單純失眠的 phase 3，僅有進行中的 MDD 合併失眠 phase 3」</td><td><span class="chip v-fix">▲ 已過時</span></td><td>MDD3001 已達所有主要與次要終點；MDD3005（26 週，對 quetiapine XR）主要終點未達統計顯著（57.4% vs 53.4%）；phase 2b 失眠試驗已發表（2025）。「單純失眠無 phase 3」仍成立。phase 2b 的 LPS 數字與「20 mg 組 1 例腦出血」本次未核。</td></tr>
+        <tr><td>quetiapine「逾 6 萬人」世代研究顯示心血管風險上升</td><td><span class="chip v-na">○ 未能查核</span></td><td>未取得該研究；歐洲指引明列不建議抗精神病藥用於失眠。</td></tr>
+        <tr><td>香港 72.5 萬人 Z-drug 處方資料；FAERS daridorexant 1,318 份報告；lemborexant 於輕度睡眠呼吸中止的 REM 增加</td><td><span class="chip v-na">○ 未能查核</span></td><td>數字未取得；教學時請改為定性描述。</td></tr>
+        <tr><td>Beaulieu-Bonneau 2017 與 Brooks 2019 的細部數字</td><td><span class="chip v-na">○ 未能查核</span></td><td>兩篇皆早於 2021 年；seltorexant 單次劑量的交叉試驗僅 20 人，證據層級低。</td></tr>
+        <tr><td>「CBT-I 完全緩解率約 40%、退出率 10–40%」引用 [1]</td><td><span class="chip v-warn">▲ 引用需修正</span></td><td>[1] 為 Sleep Med Clin 的社論，並非原始資料；長期緩解率 41% 的原始依據應為 Furukawa 2024（緩解定義與時間需說明）。</td></tr>
+        <tr><td>內容完整度</td><td><span class="chip v-fix">▲ 需補充</span></td><td>缺少 2023 歐洲失眠指引、Lancet 2022 與 Sleep Med Rev 2023 兩項網絡統合分析，已補入。</td></tr>
+        <tr><td>引用年代</td><td><span class="chip v-warn">▲ 需更新</span></td><td>[3] 2020、[14] 2017、[15] 2019 早於近五年；[1] 為社論。已補入 2022–2025 文獻。</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="quiz">
+  <div class="section-label">08 · 自我測驗 <span class="en">Self-check</span></div>
+  <h2>五題快速檢視</h2>
+  <div id="quiz-box"></div>
+  <div class="score" id="score"></div>
+</section>
+
+<section id="refs">
+  <div class="section-label">參考文獻 <span class="en">References</span></div>
+  <h2>Reference List</h2>
+
+  <div class="ref-sub">A. 本次補充查核的文獻與指引</div>
+  <ul class="ref-list">
+    <li><span class="ref-num">[A1]</span><span>Riemann D, Espie CA, Altena E, et al. The European Insomnia Guideline: an update on the diagnosis and treatment of insomnia 2023. <i>J Sleep Res.</i> 2023;32(6):e14035. <span class="doi">DOI: 10.1111/jsr.14035</span></span></li>
+    <li><span class="ref-num">[A2]</span><span>De Crescenzo F, D'Alò GL, Ostinelli EG, et al. Comparative effects of pharmacological interventions for the acute and long-term management of insomnia disorder in adults: a systematic review and network meta-analysis. <i>Lancet.</i> 2022;400(10347):170-184. <span class="doi">DOI: 10.1016/S0140-6736(22)00878-9</span></span></li>
+    <li><span class="ref-num">[A3]</span><span>Efficacy and tolerability of pharmacological treatments for insomnia in adults: a systematic review and network meta-analysis. <i>Sleep Med Rev.</i> 2023;68:101746. <span class="doi">DOI: 10.1016/j.smrv.2023.101746</span></span></li>
+    <li><span class="ref-num">[A4]</span><span>Mignot E, Mayleben D, Fietze I, et al. Safety and efficacy of daridorexant in patients with insomnia disorder: results from two multicentre, randomised, double-blind, placebo-controlled, phase 3 trials. <i>Lancet Neurol.</i> 2022;21(2):125-139.</span></li>
+    <li><span class="ref-num">[A5]</span><span>Comparative efficacy and safety of daridorexant, lemborexant, and suvorexant for insomnia: a systematic review and network meta-analysis. <i>Transl Psychiatry.</i> 2025;15(1):211. <span class="doi">DOI: 10.1038/s41398-025-03439-8</span></span></li>
+    <li><span class="ref-num">[A6]</span><span>Different doses of dual orexin receptor antagonists in primary insomnia: a Bayesian network analysis. <i>Front Pharmacol.</i> 2023;14:1175372. <span class="doi">DOI: 10.3389/fphar.2023.1175372</span></span></li>
+    <li><span class="ref-num">[A7]</span><span>Seltorexant 研究：MDD3001（ASCP 2024）、MDD3005 對 quetiapine XR 的 26 週比較（2025 年發表於會議；<i>Int J Neuropsychopharmacol.</i> 2026;29(4):pyag009）；phase 2b 失眠試驗（NCT03375203）. <span class="doi">作者資訊請於引用前核對</span></span></li>
+    <li><span class="ref-num">[A8]</span><span>Torres-Bondia F, Dakterzada F, Galván L, et al. Benzodiazepine and Z-drug use and the risk of developing dementia. <i>Int J Neuropsychopharmacol.</i> 2022;25(4). <span class="doi">DOI: 10.1093/ijnp/pyab073</span></span></li>
+  </ul>
+
+  <div class="ref-sub">B. 草稿引用的 15 篇（編號沿用）</div>
+  <ul class="ref-list">
+    <li><span class="ref-num">[1]</span><span>Cho JHJ. Adjunct interventions to cognitive behavioral therapy for insomnia（社論）. <i>Sleep Med Clin.</i> 2023;18(1):xiii-xiv. <span class="doi">DOI: 10.1016/j.jsmc.2022.12.001</span></span></li>
+    <li><span class="ref-num">[2]</span><span>Klugherz LJ, Kolla BP, Mansukhani MP. Pharmacological treatments for insomnia. <i>Curr Sleep Med Rep.</i> 2023;9(4):265-273. <span class="doi">DOI: 10.1007/s40675-023-00265-6</span></span></li>
+    <li><span class="ref-num">[3]</span><span>Dujardin S, Pijpers A, Pevernagie D. Prescription drugs used in insomnia. <i>Sleep Med Clin.</i> 2020;15(2):133-145（&gt;5 年）. <span class="doi">DOI: 10.1016/j.jsmc.2020.02.002</span></span></li>
+    <li><span class="ref-num">[4]</span><span>Pan B, Ge L, Lai H, et al. The comparative effectiveness and safety of insomnia drugs: a systematic review and network meta-analysis of 153 randomized trials. <i>Drugs.</i> 2023;83(7):587-619. <span class="doi">DOI: 10.1007/s40265-023-01859-8</span></span></li>
+    <li><span class="ref-num">[5]</span><span>Kärppä M, Yardley J, Pinner K, et al. Long-term efficacy and tolerability of lemborexant compared with placebo in adults with insomnia disorder: results from the phase 3 randomized clinical trial SUNRISE 2. <i>Sleep.</i> 2020;43(9). <span class="doi">DOI: 10.1093/sleep/zsaa123</span></span></li>
+    <li><span class="ref-num">[6]</span><span>Huang Z, Wang H, Zhang B, et al. Efficacy and safety of daridorexant in Chinese patients with insomnia disorder: a multicenter, randomized, double-blind, placebo-controlled phase III clinical trial. <i>Sleep.</i> 2025;48(12). <span class="doi">DOI: 10.1093/sleep/zsaf170</span></span></li>
+    <li><span class="ref-num">[7]</span><span>Doggrell SA. Is seltorexant, an orexin-2 receptor antagonist, showing promise in insomnia? <i>Expert Opin Investig Drugs.</i> 2026;35(3):211-213. <span class="doi">DOI: 10.1080/13543784.2026.2637841</span></span></li>
+    <li><span class="ref-num">[8]</span><span>Tseng LY, Huang ST, Peng LN, Chen LK, Hsiao FY. Benzodiazepines, z-hypnotics, and risk of dementia: special considerations of half-lives and concomitant use. <i>Neurotherapeutics.</i> 2020;17(1):156-164. <span class="doi">DOI: 10.1007/s13311-019-00801-9</span></span></li>
+    <li><span class="ref-num">[9]</span><span>Xue T, Wu X, Chen S, et al. The efficacy and safety of dual orexin receptor antagonists in primary insomnia: a systematic review and network meta-analysis. <i>Sleep Med Rev.</i> 2022;61:101573. <span class="doi">DOI: 10.1016/j.smrv.2021.101573</span></span></li>
+    <li><span class="ref-num">[10]</span><span>Kushida CA, Zammit GK, Cheng JY, Kumar D, Moline M. Effect of lemborexant on sleep architecture in participants with insomnia disorder and mild obstructive sleep apnea. <i>Sleep Med.</i> 2025;127:170-177. <span class="doi">DOI: 10.1016/j.sleep.2024.12.023</span></span></li>
+    <li><span class="ref-num">[11]</span><span>Lee KJ, Wei Y, Leung SM, et al. A decade of benzodiazepine and Z-drug use in Hong Kong: a longitudinal study. <i>Lancet Reg Health West Pac.</i> 2025;59:101591. <span class="doi">DOI: 10.1016/j.lanwpc.2025.101591</span></span></li>
+    <li><span class="ref-num">[12]</span><span>Wang Q, Zhou Q, Du Z, Lu R, Jiang Y, Zhu H. Clinical safety of daridorexant in insomnia treatment: analysis of FDA adverse event reports. <i>J Affect Disord.</i> 2024;362:552-559. <span class="doi">DOI: 10.1016/j.jad.2024.07.034</span></span></li>
+    <li><span class="ref-num">[13]</span><span>Furukawa Y, Sakata M, Furukawa TA, Efthimiou O, Perlis M. Initial treatment choices for long-term remission of chronic insomnia disorder in adults: a systematic review and network meta-analysis. <i>Psychiatry Clin Neurosci.</i> 2024;78(11):646-653. <span class="doi">DOI: 10.1111/pcn.13730</span></span></li>
+    <li><span class="ref-num">[14]</span><span>Beaulieu-Bonneau S, Ivers H, Guay B, Morin CM. Long-term maintenance of therapeutic gains associated with cognitive-behavioral therapy for insomnia delivered alone or combined with zolpidem. <i>Sleep.</i> 2017;40(3)（&gt;5 年）. <span class="doi">DOI: 10.1093/sleep/zsx002</span></span></li>
+    <li><span class="ref-num">[15]</span><span>Brooks S, Jacobs GE, de Boer P, et al. The selective orexin-2 receptor antagonist seltorexant improves sleep: an exploratory double-blind, placebo controlled, crossover study in antidepressant-treated major depressive disorder patients with persistent insomnia. <i>J Psychopharmacol.</i> 2019;33(2):202-209（&gt;5 年）. <span class="doi">DOI: 10.1177/0269881118822258</span></span></li>
+  </ul>
+  <p style="margin-top:16px;font-size:.8rem;color:var(--text-faint);">「已查核」僅表示與檢索到的摘要或權威二手摘要一致；標為「未能查核」的數字請勿直接用於教學或發表。本頁不提供處方劑量，臨床使用請依最新仿單與個案評估。</p>
+</section>
+
+<footer>
+  N-Teaching 神經科教學研究部 · 本頁面為住院醫師／專科護理師教學用整理資料，非臨床診斷依據 · <a href="index.html">返回首頁</a>
+</footer>
+
+<script>
+/* 自我測驗：要新增題目，複製一個 {...} 區塊再修改文字即可 */
+var QUIZ = [
+  { q: "依 2024 年網絡統合分析（13 項 RCT、823 人），慢性失眠起始治療的長期緩解率最接近？",
+    opts: ["CBT-I 41%、合併 40%、單用藥物 28%", "CBT-I 28%、合併 41%、單用藥物 40%", "三者相同", "單用藥物最高"],
+    a: 0, why: "Furukawa 2024：CBT-I 41%（31–53%）、合併 40%（25–56%）、單用藥物 28%；CBT-I 優於藥物 OR 1.82（高確定性），合併優於藥物 OR 1.71（跨過 1），CBT-I 與合併無明確差異。" },
+  { q: "關於 ramelteon，何者最符合近年證據與 2023 歐洲指引？",
+    opts: ["強烈建議作為一線", "Lancet 2022 網絡統合分析顯示整體無實質益處；歐洲指引不建議", "與 Z-drug 同為首選", "只建議用於老人"],
+    a: 1, why: "Lancet 2022：melatonin 與 ramelteon 整體無實質益處；歐洲指引 2023 不建議 ramelteon 與速效褪黑素，僅建議緩釋 melatonin 用於 ≥55 歲（B 級）。" },
+  { q: "依 2023 歐洲失眠指引，下列何者正確？",
+    opts: ["所有失眠都應先給藥", "CBT-I 為一線；CBT-I 不足時可提供藥物；苯二氮平與 Z-drug 為短期（≤4 週）；ORA 可用至 3 個月，個別情況更久", "抗組織胺與抗精神病藥為首選", "不建議任何藥物"],
+    a: 1, why: "指引：CBT-I 第一線；藥物在 CBT-I 不夠時提供；BZD、BZRA 與 daridorexant 等短期（≤4 週）；ORA 可至 3 個月，個別更久；抗組織胺、抗精神病藥、ramelteon 不建議。" },
+  { q: "台灣長者世代研究（260,502 人）關於苯二氮平與 Z-drug 的失智風險，下列何者最正確？",
+    opts: ["證實因果", "短效 BZD aOR 1.98、Z-drug 1.79、長效 BZD 1.47；併用 ≥2 種風險更高，但屬觀察性、需考慮適應症混雜", "長效 BZD 風險最高", "與併用數目無關"],
+    a: 1, why: "Tseng 2020：短效 BZD 1.98、Z-drug 1.79、長效 BZD 1.47；併用 ≥2 種 4.79。觀察性研究，不能下因果結論。" },
+  { q: "關於 seltorexant 的現況，何者最正確？",
+    opts: ["已核准用於單純失眠", "MDD 合併失眠症狀的 phase 3 MDD3001 達主要終點；對 quetiapine XR 的 26 週比較未達統計顯著；尚無單純失眠的 phase 3", "只有動物資料", "已證實優於所有 DORA"],
+    a: 1, why: "MDD3001 達所有主要與次要終點；MDD3005 反應率 57.4% vs 53.4% 未達統計顯著；2026 年評論指出沒有登錄單純失眠的 phase 3。" }
+];
+var answered = 0, correct = 0;
+(function build(){
+  var box = document.getElementById("quiz-box");
+  QUIZ.forEach(function(item, qi){
+    var d = document.createElement("div"); d.className = "q";
+    var h = document.createElement("h4"); h.textContent = (qi+1) + ". " + item.q; d.appendChild(h);
+    item.opts.forEach(function(o, oi){
+      var b = document.createElement("button"); b.className = "opt"; b.type = "button"; b.textContent = o;
+      b.onclick = function(){
+        if (d.classList.contains("done")) return;
+        d.classList.add("done"); answered++;
+        var btns = d.querySelectorAll(".opt");
+        btns[item.a].classList.add("right");
+        if (oi === item.a) { correct++; } else { b.classList.add("wrong"); }
+        document.getElementById("score").textContent = "目前答對 " + correct + " / " + answered + "（共 " + QUIZ.length + " 題）";
+      };
+      d.appendChild(b);
+    });
+    var w = document.createElement("div"); w.className = "why"; w.textContent = "解析：" + item.why; d.appendChild(w);
+    box.appendChild(d);
+  });
+})();
+</script>
+</body>
+</html>

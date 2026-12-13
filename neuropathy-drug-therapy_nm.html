@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="nt:category" content="neuromuscular">
+<meta name="nt:label" content="Neuropathy Drugs">
+<meta name="nt:icon" content="💊">
+<meta name="nt:summary" content="周邊神經病變的藥物治療：AAN 2022、NeuPSIG 2025 與 ASCO 2020 的指引地位、腎功能劑量上限與安全性，並完整介紹台灣已核准的新藥德力靜（mirogabalin）的第三期試驗與使用方式。">
+<meta name="nt:tags" content="德力靜, mirogabalin, pregabalin, 腎功能劑量">
+<meta name="nt:order" content="6">
+<meta name="nt:updated" content="2026-11-18">
+<title>周邊神經病變的藥物治療：指引、劑量與德力靜｜HCH-FYH Neurology</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700;900&family=Noto+Sans+TC:wght@400;500;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* 色票：與首頁（index.html）同一組深色色票 */
+:root{
+  --bg:#0d1117; --bg-card:#161b22; --bg-hover:#1c2128;
+  --border:rgba(255,255,255,.10); --border-strong:rgba(255,255,255,.20);
+  --text:#e6edf3; --dim:#8b949e; --faint:#6e7681;
+  --amber:#e3b341; --blue:#58a6ff; --green:#39d353; --red:#f0616f; --purple:#bc8cff; --teal:#2dd4bf;
+  --amber-bg:rgba(227,179,65,.10); --blue-bg:rgba(88,166,255,.10); --green-bg:rgba(57,211,83,.10);
+  --red-bg:rgba(240,97,111,.10); --purple-bg:rgba(188,140,255,.10); --teal-bg:rgba(45,212,191,.10);
+  --serif:'Noto Serif TC',serif; --sans:'Noto Sans TC',sans-serif; --mono:'IBM Plex Mono',monospace;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth; scroll-padding-top:64px;}
+body{margin:0; background:var(--bg); color:var(--text); font-family:var(--sans); line-height:1.75; -webkit-font-smoothing:antialiased;}
+a{color:var(--blue);}
+.wrap{max-width:920px; margin:0 auto; padding:0 24px;}
+.wide{max-width:1100px; margin:0 auto; padding:0 24px;}
+
+.topnav{position:sticky; top:0; z-index:100; background:rgba(13,17,23,.94); backdrop-filter:blur(8px); border-bottom:1px solid var(--border); padding:8px 28px;}
+.topnav .links{display:flex; gap:2px; max-width:1100px; margin:0 auto; overflow-x:auto; scrollbar-width:none;}
+.topnav a{color:var(--dim); text-decoration:none; font-size:.84rem; padding:6px 12px; border-radius:6px; white-space:nowrap;}
+.topnav a:hover{background:var(--bg-hover); color:var(--text);}
+
+.hero{padding:64px 24px 44px; border-bottom:1px solid var(--border); background:radial-gradient(900px 300px at 10% -10%, rgba(45,212,191,.12), transparent 60%), radial-gradient(700px 260px at 100% 0, rgba(188,140,255,.10), transparent 60%);}
+.hero-in{max-width:920px; margin:0 auto;}
+.eyebrow{font-family:var(--mono); font-size:.76rem; letter-spacing:.1em; text-transform:uppercase; color:var(--teal); display:flex; align-items:center; gap:10px; margin-bottom:16px;}
+.eyebrow::before{content:""; width:26px; height:1px; background:var(--teal);}
+.hero h1{font-family:var(--serif); font-weight:900; font-size:clamp(1.6rem,4vw,2.4rem); line-height:1.38; margin:0 0 16px;}
+.hero p.lede{color:var(--dim); font-size:1.02rem; max-width:68ch; margin:0 0 26px;}
+.stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:14px;}
+.stat{background:var(--bg-card); border:1px solid var(--border); border-radius:12px; padding:16px 18px;}
+.stat b{display:block; font-family:var(--mono); font-size:1.5rem; font-weight:600; line-height:1.2;}
+.stat span{font-size:.82rem; color:var(--dim);}
+
+section.block{padding:54px 0; border-bottom:1px solid var(--border);}
+.label{font-family:var(--mono); font-size:.76rem; letter-spacing:.08em; text-transform:uppercase; color:var(--teal); margin-bottom:10px; display:flex; gap:10px; align-items:center;}
+.label .n{background:var(--teal-bg); color:var(--teal); border:1px solid rgba(45,212,191,.3); border-radius:6px; padding:1px 8px;}
+h2{font-family:var(--serif); font-size:clamp(1.3rem,2.6vw,1.8rem); margin:0 0 10px; font-weight:800;}
+h3{font-family:var(--serif); font-size:1.15rem; margin:34px 0 10px;}
+p.intro{color:var(--dim); max-width:72ch; margin:0 0 26px;}
+p{margin:0 0 12px;} ul{padding-left:20px; margin:6px 0 12px;} li{margin-bottom:4px;}
+
+.grid{display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(260px,1fr));}
+.card{background:var(--bg-card); border:1px solid var(--border); border-radius:12px; padding:20px; border-top:3px solid var(--c,var(--blue));}
+.card h4{margin:0 0 8px; font-family:var(--serif); font-size:1.02rem; line-height:1.5;}
+.card p,.card li{font-size:.9rem; color:var(--dim);} .card p:last-child{margin-bottom:0;}
+.card .foot{margin-top:12px; padding-top:10px; border-top:1px dashed var(--border); font-family:var(--mono); font-size:.72rem; color:var(--faint); display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;}
+.c-blue{--c:var(--blue);} .c-amber{--c:var(--amber);} .c-green{--c:var(--green);} .c-red{--c:var(--red);} .c-purple{--c:var(--purple);} .c-teal{--c:var(--teal);}
+.badge{display:inline-block; font-family:var(--mono); font-size:.68rem; font-weight:600; padding:2px 9px; border-radius:999px; white-space:nowrap;}
+.g-a{background:var(--green-bg); color:var(--green); border:1px solid rgba(57,211,83,.3);}
+.g-b{background:var(--amber-bg); color:var(--amber); border:1px solid rgba(227,179,65,.3);}
+.g-c{background:var(--red-bg); color:var(--red); border:1px solid rgba(240,97,111,.3);}
+.callout{border-radius:12px; padding:16px 18px; margin:18px 0; font-size:.92rem; border:1px solid var(--border); background:var(--bg-card);}
+.callout h5{margin:0 0 6px; font-size:.92rem;} .callout p:last-child{margin:0;} .callout ul{margin-bottom:0;}
+.callout.red{background:var(--red-bg); border-color:rgba(240,97,111,.3);}
+.callout.amber{background:var(--amber-bg); border-color:rgba(227,179,65,.3);}
+.callout.green{background:var(--green-bg); border-color:rgba(57,211,83,.3);}
+.callout.blue{background:var(--blue-bg); border-color:rgba(88,166,255,.3);}
+
+.check{background:#0a0e13; border:1px solid var(--border-strong); border-radius:16px; padding:22px 24px 8px;}
+.check h3{margin:0 0 6px;} .check .sub{color:var(--dim); font-size:.88rem; margin:0 0 16px;}
+.row{font-family:var(--mono); font-size:.82rem; line-height:1.85; border-top:1px solid var(--border); padding:14px 0;}
+.row div{display:flex; gap:10px; padding:2px 0;} .row .m{flex-shrink:0; width:14px;}
+.row .old{color:var(--faint);} .row .old .t{text-decoration:line-through; text-decoration-color:rgba(240,97,111,.6);} .row .old .m{color:var(--red);}
+.row .new{color:#d3ecdc;} .row .new .m{color:var(--green);}
+.row .src{color:var(--faint); font-size:.74rem; padding-left:24px;}
+details.fold{border-top:1px solid var(--border); padding:12px 0; font-size:.88rem;}
+details.fold summary{cursor:pointer; font-weight:600;} details.fold ul{color:var(--dim); font-size:.86rem;}
+
+.tw{overflow-x:auto; border:1px solid var(--border); border-radius:12px; background:var(--bg-card);}
+table{width:100%; border-collapse:collapse; font-size:.86rem; min-width:700px;}
+th,td{padding:11px 14px; border-bottom:1px solid var(--border); text-align:left; vertical-align:top;}
+th{font-family:var(--mono); font-size:.72rem; text-transform:uppercase; letter-spacing:.05em; color:var(--faint); background:rgba(255,255,255,.02);}
+tr:last-child td{border-bottom:none;} td{color:var(--dim);} td:first-child{color:var(--text); font-weight:500;}
+
+/* 分類矩陣 */
+.mx td.cell{vertical-align:top; font-size:.84rem;} .mx td.cell ul{margin:0; padding-left:16px;} .mx td.cell li{margin-bottom:2px;}
+.mx th.col-d{color:var(--purple);} .mx th.col-n{color:var(--teal);}
+.mx td.d{background:rgba(188,140,255,.05);} .mx td.n{background:rgba(45,212,191,.05);}
+
+/* 病因分頁 */
+.tabs{display:flex; flex-wrap:wrap; gap:8px; margin:6px 0 16px;}
+.tab{font-family:var(--sans); font-size:.88rem; color:var(--dim); background:var(--bg-card); border:1px solid var(--border); border-radius:10px; padding:9px 15px; cursor:pointer;}
+.tab:hover{border-color:var(--teal);} .tab[aria-selected="true"]{color:var(--text); border-color:var(--teal); background:var(--teal-bg);}
+.panel{display:none; background:var(--bg-card); border:1px solid var(--border-strong); border-radius:16px; padding:22px;} .panel.show{display:block;}
+.panel h3{margin:0 0 6px;} .panel .lead{color:var(--dim); font-size:.92rem; margin-bottom:14px;}
+.lanes{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; margin:12px 0;}
+.lane{background:var(--bg); border:1px solid var(--border); border-radius:12px; padding:14px 16px; border-top:3px solid var(--lc,var(--blue));}
+.lane h6{margin:0 0 8px; font-family:var(--mono); font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; color:var(--lc,var(--blue));}
+.lane ul{margin:0; padding-left:0; list-style:none;} .lane li{font-size:.85rem; color:var(--dim); margin-bottom:8px; padding-left:0;}
+.lane li b{color:var(--text);} .lane li .badge{margin-left:6px;} .lane li .r{color:var(--faint); font-family:var(--mono); font-size:.72rem;}
+.l-core{--lc:var(--green);} .l-drug{--lc:var(--purple);} .l-non{--lc:var(--teal);} .l-inv{--lc:var(--blue);} .l-invd{--lc:var(--amber);}
+.cautions{background:var(--red-bg); border:1px solid rgba(240,97,111,.3); border-radius:12px; padding:12px 16px; font-size:.86rem; color:var(--dim); margin-top:12px;}
+.cautions b{color:var(--text);} .cautions ul{margin:4px 0 0;}
+
+.qcard{background:var(--bg-card); border:1px solid var(--border); border-radius:14px; padding:20px; margin-bottom:14px;}
+.qcard h5{margin:0 0 12px; font-size:.97rem; font-weight:500; line-height:1.65;} .qcard h5 span{font-family:var(--mono); color:var(--teal); margin-right:8px;}
+.qopt{display:block; width:100%; text-align:left; font-family:var(--sans); font-size:.9rem; color:var(--text); background:var(--bg); border:1px solid var(--border); border-radius:10px; padding:10px 14px; margin-bottom:8px; cursor:pointer;}
+.qopt:hover{border-color:var(--teal);} .qopt.ok{border-color:var(--green); background:var(--green-bg);} .qopt.no{border-color:var(--red); background:var(--red-bg);}
+.exp{display:none; margin-top:10px; font-size:.88rem; color:var(--dim); border-left:3px solid var(--green); padding:8px 14px; background:var(--bg);} .qcard.done .exp{display:block;}
+.score{font-family:var(--mono); font-size:.85rem; color:var(--dim);}
+
+ol.refs{list-style:none; counter-reset:r; padding:0; font-size:.84rem; color:var(--dim);}
+ol.refs li{counter-increment:r; position:relative; padding:9px 0 9px 38px; border-bottom:1px dashed var(--border);}
+ol.refs li::before{content:"["counter(r)"]"; position:absolute; left:0; font-family:var(--mono); color:var(--teal); font-size:.78rem;}
+.st{font-family:var(--mono); font-size:.64rem; margin-left:8px; padding:1px 7px; border-radius:999px;}
+.st.v{background:var(--green-bg); color:var(--green);} .st.u{background:var(--amber-bg); color:var(--amber);}
+
+footer{padding:34px 24px; color:var(--faint); font-size:.85rem; border-top:1px solid var(--border);}
+footer .wrap{display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;}
+:focus-visible{outline:3px solid var(--teal); outline-offset:2px;}
+@media (prefers-reduced-motion:reduce){*{transition:none !important; scroll-behavior:auto !important;}}
+@media print{.topnav{display:none;} .panel{display:block !important; page-break-inside:avoid;}}
+.linkbar{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 22px;}
+.linkbar a{font-size:.84rem; text-decoration:none; color:var(--dim); background:var(--bg-card); border:1px solid var(--border); border-radius:999px; padding:6px 14px;}
+.linkbar a:hover{border-color:var(--teal); color:var(--text);} .linkbar a.cur{border-color:var(--teal); color:var(--teal); background:var(--teal-bg);}
+.tool{background:var(--bg-card); border:1px solid var(--border-strong); border-radius:16px; padding:22px;}
+.tool .qs{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px;}
+.tool label{display:block; font-family:var(--mono); font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; color:var(--teal); margin-bottom:6px;}
+.tool select{width:100%; font-family:var(--sans); font-size:.9rem; color:var(--text); background:var(--bg); border:1px solid var(--border); border-radius:10px; padding:10px 12px;}
+.out{margin-top:18px; display:grid; gap:12px;}
+.out .box{background:var(--bg); border:1px solid var(--border); border-radius:12px; padding:14px 16px; font-size:.9rem;}
+.out .box h6{margin:0 0 6px; font-family:var(--mono); font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; color:var(--faint);} .out .box ul{margin:0; color:var(--dim);}
+.out .title{font-family:var(--serif); font-size:1.15rem; margin:0; display:flex; gap:10px; align-items:center; flex-wrap:wrap;}
+</style>
+</head>
+<body>
+<script src="assets/site-header.js"></script>
+
+<nav class="topnav" aria-label="本頁章節"><div class="links"><a href="#check">證據說明</a><a href="#map">指引地圖</a><a href="#drugs">藥物逐類</a><a href="#mirogabalin">德力靜</a><a href="#tool">劑量查詢</a><a href="#safety">安全</a><a href="#quiz">自我測驗</a><a href="#refs">參考文獻</a></div></nav>
+
+<header class="hero">
+  <div class="hero-in">
+    <div class="eyebrow">Neuromuscular · Peripheral Neuropathy · Drug Therapy</div>
+    <h1>周邊神經病變的藥物治療：指引、劑量與新藥德力靜（mirogabalin）</h1>
+    <p class="lede">神經病理性疼痛的藥物證據最強，但也最容易因腎功能與年齡出問題。本頁整理 AAN 2022、NeuPSIG 2025 與 ASCO 2020 的指引地位，逐項說明腎功能劑量上限與安全性，並完整介紹台灣已核准的新藥 mirogabalin 的試驗證據與使用方式。</p>
+    <div class="stats">
+      <div class="stat"><b>313 RCT</b><span>NeuPSIG 2025：一線為三環、α2δ 配體與 SNRI [2]</span></div>
+      <div class="stat"><b>30 mg/天</b><span>mirogabalin 糖尿病神經痛第三期試驗中，唯一達顯著的劑量 [5]</span></div>
+      <div class="stat"><b>2019</b><span>FDA 對 gabapentinoid 的呼吸抑制警告 [11]</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="block" id="check">
+  <div class="wrap">
+    <div class="linkbar" aria-label="周邊神經病變治療系列"><a href="peripheral-neuropathy-treatment_nm.html">全覽</a><a href="neuropathy-drug-therapy_nm.html" class="cur">藥物治療</a><a href="neuropathy-neuromodulation-intervention_nm.html">神經調控與介入</a><a href="neuropathy-etiology-specific_nm.html">依病因深入</a></div>
+    <div class="label"><span class="n">01</span>證據說明</div>
+    <h2>幾個常見說法需要修正</h2>
+    <p class="intro">引用年份政策：以 2016–2026 的神經科與疼痛科指引、系統性回顧與隨機試驗為主；較早的經典研究只在必要時引用並標示。本頁沒有納入台灣專屬的給付資料。</p>
+    <div class="check">
+      <h3>查核紀錄</h3><p class="sub">6 項；另列無法核實的清單。</p>
+      <div class="row">
+        <div class="old"><span class="m">−</span><span class="t">mirogabalin 比 pregabalin 更有效、更安全</span></div>
+        <div class="new"><span class="m">+</span><span>我找不到 mirogabalin 與 pregabalin 或 gabapentin 的直接比較試驗；第三期試驗都是對安慰劑。「更有效」「更安全」目前沒有證據，只能說它是同一類（α2δ 配體）的另一個選項</span></div>
+        <div class="src">[5,6,8]</div>
+      </div>
+      <div class="row">
+        <div class="old"><span class="m">−</span><span class="t">mirogabalin 15 mg/天就有效</span></div>
+        <div class="new"><span class="m">+</span><span>在糖尿病神經痛的亞洲第三期試驗中，只有 30 mg/天達統計顯著（與安慰劑的差 −0.50，P=0.0027）；20 mg/天的差只有 −0.15，不顯著；最低的 15 mg/天沒有被判定顯著。帶狀皰疹後神經痛則三個劑量都顯著</span></div>
+        <div class="src">Baba 2019 [5]；Kato 2019 [6]</div>
+      </div>
+      <div class="row">
+        <div class="old"><span class="m">−</span><span class="t">指引對鴉片類的立場一致</span></div>
+        <div class="new"><span class="m">+</span><span>AAN 2022 對痛性糖尿病神經病變明確不建議鴉片類（含 tramadol、tapentadol）；NeuPSIG 2025 則列為三線弱推薦。兩份指引的對象與方法不同，臨床要依個案、風險與地區規範取捨</span></div>
+        <div class="src">[1,2]</div>
+      </div>
+      <div class="row">
+        <div class="old"><span class="m">−</span><span class="t">gabapentin、pregabalin 安全，劑量不必依腎功能調整</span></div>
+        <div class="new"><span class="m">+</span><span>兩者都由腎臟排除，劑量上限隨肌酸酐清除率（CrCl）下降；FDA 2019 警告有呼吸風險因子者可能發生嚴重呼吸抑制；慢性腎臟病病人的研究顯示呼吸抑制風險與劑量相關</span></div>
+        <div class="src">[10,11,12]</div>
+      </div>
+      <div class="row">
+        <div class="old"><span class="m">−</span><span class="t">辣椒素 8% 貼片可以貼在臉部，一次貼多久都可以</span></div>
+        <div class="new"><span class="m">+</span><span>臉部與頭皮不適用；糖尿病足部神經痛每次 30 分鐘、帶狀皰疹後神經痛每次 60 分鐘，最多 4 片，至少間隔 3 個月可重複</span></div>
+        <div class="src">[13]</div>
+      </div>
+      <div class="row">
+        <div class="old"><span class="m">−</span><span class="t">藥物可以改善或逆轉神經損傷</span></div>
+        <div class="new"><span class="m">+</span><span>疼痛藥物只控制症狀，沒有任何藥物能逆轉已損傷的神經；日本仿單也明確註記 mirogabalin 不是病因治療，需同時處理原發疾病</span></div>
+        <div class="src">[4,8]</div>
+      </div>
+      <details class="fold"><summary>無法核實、請保守引用（點開）</summary>
+        <ul>
+          <li>三環抗憂鬱劑、肉毒桿菌毒素與 venlafaxine 的具體劑量：本頁不列數字，以仿單與臨床原則為準</li>
+          <li>duloxetine「60 mg/天」與 gabapentin、pregabalin 腎功能正常時的常用劑量：為仿單通則，這次沒有重新逐項核對</li>
+          <li>mirogabalin 在台灣仿單的確切劑量、起始與腎功能分級，以及健保給付規定：我沒有查到，請以台灣仿單與健保署公告為準</li>
+          <li>mirogabalin 的機轉（對 α2δ-1 的選擇性與解離速度）屬藥理學說明，這次沒有逐篇核對</li>
+          <li>曾引用的「兩個第三期試驗合併分析（1,587 人，差 −0.31 與 −0.63）」：找不到可核對的原始來源，已移除</li>
+        </ul>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="map">
+  <div class="wrap">
+    <div class="label"><span class="n">02</span>指引地圖</div>
+    <h2>三份指引怎麼說</h2>
+    <div class="tw"><table>
+      <thead><tr><th>指引</th><th>對象</th><th>一線</th><th>二線／三線</th><th>不建議</th></tr></thead>
+      <tbody>
+        <tr><td>AAN 2022 [1]</td><td>痛性糖尿病多發神經病變</td><td>三環、SNRI、gabapentinoid、鈉通道阻斷劑（Level B）</td><td>外用辣椒素等可考慮；運動、正念、CBT、太極有支持</td><td>鴉片類（含 tramadol、tapentadol）</td></tr>
+        <tr><td>NeuPSIG 2025 [2]</td><td>各種神經病理性疼痛（313 個 RCT）</td><td>三環、α2δ 配體（含 mirogabalin）、SNRI（強推薦）；NNT 約 4.6–8.9、NNH 約 13.9–26.2</td><td>二線弱：辣椒素 8% 貼片、利多卡因貼片；三線弱：肉毒桿菌毒素 A、rTMS、鴉片類</td><td>大麻類與部分抗癲癇藥</td></tr>
+        <tr><td>ASCO 2020 [3]</td><td>化療引起的周邊神經病變（CIPN）</td><td>duloxetine（已發生的疼痛，中等證據）</td><td>其他藥物證據不足</td><td>沒有任何藥物可建議用於預防</td></tr>
+        <tr><td>AAFP 2024 [4]</td><td>糖尿病神經病變摘要</td><td>依 AAN 的藥物類別</td><td>alpha-lipoic acid、乙醯左旋肉鹼、針灸、肉毒桿菌毒素「尚需更多研究」</td><td>鴉片類；沒有治療能逆轉損傷</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="block" id="drugs">
+  <div class="wrap">
+    <div class="label"><span class="n">03</span>藥物逐類說明</div>
+    <h2>每一類藥物的重點</h2>
+    <div class="grid">
+      <div class="card c-green"><h4>α2δ 配體</h4><ul><li>gabapentin、pregabalin、mirogabalin</li><li>一線強推薦；主要副作用：嗜睡、頭暈、水腫、體重增加</li><li>經腎排除，<b>劑量上限隨 CrCl 下調</b>；呼吸風險與跌倒風險要評估 [2,10,11]</li></ul><div class="foot"><span>NeuPSIG 強推薦</span><span>[2] <span class="badge g-a">A</span></span></div></div>
+      <div class="card c-green"><h4>SNRI</h4><ul><li>duloxetine（糖尿病神經痛、CIPN 的主要證據）；venlafaxine</li><li>CrCl &lt;30 避免使用 duloxetine [10]</li><li>注意：噁心、血壓、肝功能、與血清素藥物併用</li></ul><div class="foot"><span>一線；ASCO：CIPN 唯一推薦藥物</span><span>[1,2,3] <span class="badge g-a">A</span></span></div></div>
+      <div class="card c-green"><h4>三環抗憂鬱劑</h4><ul><li>amitriptyline、nortriptyline</li><li>一線強推薦，但老年、心臟病、青光眼、攝護腺肥大者要謹慎</li><li>從低劑量睡前開始、緩慢調整（臨床原則；本頁不列劑量）</li></ul><div class="foot"><span>抗膽鹼與心臟風險</span><span>[1,2] <span class="badge g-a">A</span></span></div></div>
+      <div class="card c-amber"><h4>外用藥</h4><ul><li><b>辣椒素 8% 貼片</b>：糖尿病足部 30 分鐘、帶狀皰疹後神經痛 60 分鐘；最多 4 片；≥3 個月可重複；臉部與頭皮不適用 [13]</li><li>利多卡因 5% 貼片：局部疼痛；全身副作用少</li><li>效果持續約 3 個月，效應量小</li></ul><div class="foot"><span>二線弱推薦</span><span>[2,13] <span class="badge g-b">B</span></span></div></div>
+      <div class="card c-purple"><h4>肉毒桿菌毒素 A</h4><ul><li>局部注射；NeuPSIG 三線弱推薦</li><li>AAFP 認為 DPN 仍需更多研究</li><li>劑量因製劑而異，不可互換</li></ul><div class="foot"><span>三線</span><span>[2,4] <span class="badge g-b">B</span></span></div></div>
+      <div class="card c-red"><h4>鴉片類</h4><ul><li>NeuPSIG：三線弱推薦（含 tramadol）</li><li>AAN：痛性糖尿病神經病變不建議</li><li>腎功能不全、老年與合併鎮靜藥者風險更高</li></ul><div class="foot"><span>兩份指引立場不同</span><span>[1,2]</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="mirogabalin">
+  <div class="wrap">
+    <div class="label"><span class="n">04</span>新藥專區</div>
+    <h2>德力靜（mirogabalin）：證據與建議用法</h2>
+    <p class="intro">mirogabalin 是新一代 α2δ 配體。日本於 2019 年核准用於周邊神經病理性疼痛（2022 年擴大至中樞神經病理性疼痛）；台灣已核准用於糖尿病周邊神經病變疼痛與帶狀皰疹後神經痛 [9]。以下劑量與安全性資料取自日本仿單（泰國核准文件的英譯版本，2023 年 v6.0）[8]；台灣仿單請另行確認。</p>
+
+    <h3>第三期試驗證據</h3>
+    <div class="tw"><table>
+      <thead><tr><th>試驗</th><th>族群與設計</th><th>主要結果（平均每日疼痛分數變化）</th><th>解讀</th></tr></thead>
+      <tbody>
+        <tr><td>Baba 2019 [5]</td><td>亞洲糖尿病神經痛，約 830 人，14 週，15／20／30 mg/天對安慰劑</td><td>與安慰劑的差：20 mg/天 −0.15（不顯著）；30 mg/天 −0.50（P=0.0027）</td><td>只有 30 mg/天顯著；效應量小（差約 0.5 分）</td></tr>
+        <tr><td>Kato 2019 [6]</td><td>亞洲帶狀皰疹後神經痛，約 760 人，14 週</td><td>三個劑量皆顯著優於安慰劑；20 mg/天差 −0.47、30 mg/天差 −0.77（日本仿單整理）</td><td>帶狀皰疹後神經痛的劑量反應較清楚</td></tr>
+        <tr><td>日本腎功能不全研究 [15]</td><td>CrCl 15–59 的病人 35 人，開放標籤，14 週；中度（30–59）固定 7.5 mg 每日 2 次，重度（15–29）固定 7.5 mg 每日 1 次；<b>排除血液透析</b></td><td>疼痛分數變化 −1.9（95% CI −2.8～−1.0）；因不良事件停藥 11.4%</td><td>支持依腎功能降低劑量；沒有對照組，樣本小</td></tr>
+        <tr><td>中國糖尿病神經痛 2024 [7]</td><td>中國 44 個中心，最高 15 mg 每日 2 次</td><td>與安慰劑差 −0.39（−0.74～−0.04），P=0.0301</td><td>效應量小但顯著</td></tr>
+        <tr><td>脊髓損傷後中樞神經痛 [8]</td><td>約 300 人（日本仿單整理）</td><td>差 −0.71（−1.08～−0.34），P=0.0001</td><td>日本已擴大適應症；台灣是否核准未查到</td></tr>
+        <tr><td>52 週開放標籤 [8]</td><td>長期安全性追蹤</td><td>VAS：糖尿病神經痛 42.1→31.1 mm；帶狀皰疹後神經痛 43.5→28.6 mm</td><td>無對照，只能說明長期耐受性與疼痛維持</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout amber"><h5>怎麼看這些數字</h5><p>疼痛分數與安慰劑的差距約 0.2–0.8 分（0–10 分），屬小效應量，與其他 α2δ 配體同一量級。沒有 mirogabalin 對 pregabalin 的直接比較試驗，所以不能說它比較強或比較安全 [5,6,8]。</p></div>
+
+    <h3>標示用法（日本仿單）</h3>
+    <div class="grid">
+      <div class="card c-teal"><h4>腎功能正常</h4><ul><li>起始：每次 5 mg，每日 2 次</li><li>每隔至少 1 週增加每次 5 mg，最高每次 15 mg、每日 2 次（30 mg/天）</li><li>常見維持：每日 10–15 mg 兩次</li></ul><div class="foot"><span>仿單</span><span>[8]</span></div></div>
+      <div class="card c-amber"><h4>依 CrCl 調整</h4><ul><li>60–&lt;90：範圍 10–30 mg/天</li><li>30–&lt;60：起始 2.5 mg 每日 2 次；範圍 5–15 mg/天；最大 7.5 mg 每日 2 次</li><li>&lt;30（含透析）：起始 2.5 mg 每日 1 次；範圍 2.5–7.5 mg/天；最大 7.5 mg 每日 1 次；血液透析約移除 15%（但日本的腎功能不全研究排除了透析病人，透析劑量屬仿單外推）[15]</li></ul><div class="foot"><span>仿單</span><span>[8,15]</span></div></div>
+      <div class="card c-red"><h4>安全性</h4><ul><li>嗜睡約 16.8%、頭暈約 9.7%、水腫約 7.5%；也可能體重增加、跌倒、肝酵素上升</li><li>2023 年安全性資訊新增肌陣攣；也要注意眼部疾患與腎功能不全時的不良反應</li><li>自殺相關事件：試驗中 5/1,378 對 4/869；突然停藥有戒斷症狀，應逐漸減量</li><li>與 probenecid、cimetidine 併用會提高暴露；與 lorazepam、酒精會加重中樞抑制</li></ul><div class="foot"><span>仿單</span><span>[8]</span></div></div>
+    </div>
+
+    <h3>建議使用方式（整理後的臨床思路，證據 C）</h3>
+    <div class="callout green"><ol style="margin:0;padding-left:20px;">
+      <li><b>適應症</b>：成人糖尿病周邊神經病變疼痛與帶狀皰疹後神經痛；其他適應症要依台灣仿單，不要外推 [8,9]。</li>
+      <li><b>定位</b>：α2δ 配體的另一個選項；當 pregabalin 或 gabapentin 因副作用或劑量受腎功能限制時，可以考慮改用或作為替代。證據只支持「對安慰劑有效」，不支持「比其他 α2δ 配體強」。</li>
+      <li><b>起始與調整</b>：依 CrCl 選擇起始劑量；每次至少間隔 1 週再調整，以耐受與疼痛改善決定維持量。糖尿病神經痛的試驗只有 30 mg/天顯著，所以若耐受良好，有效劑量可能需要走到較高處 [5,8]。</li>
+        <li><b>老年與跌倒風險者</b>：用較低劑量、較慢滴定，注意嗜睡、頭暈、水腫與體重增加；與其他鎮靜藥合用要特別小心 [8]。</li>
+      <li><b>評估與停藥</b>：定期評估疼痛、睡眠、功能與副作用；無效就逐漸減量停藥，不要突然停止 [8]。</li>
+      <li><b>不要同時合併另一個 α2δ 配體</b>（作用機轉重複，專家意見）；同時別忘了處理病因與非藥物治療。</li>
+    </ol></div>
+  </div>
+</section>
+
+<section class="block" id="tool">
+  <div class="wrap">
+    <div class="label"><span class="n">05</span>互動</div>
+    <h2>α2δ 配體與 duloxetine：腎功能劑量上限查詢（教學用）</h2>
+    <p class="intro">選藥物與肌酸酐清除率，看標示的劑量範圍與提醒。這只是教學用整理，實際處方請以所在國家最新仿單與臨床判斷為準。</p>
+    <div class="tool">
+      <div class="qs">
+        <div><label for="qd">藥物</label><select id="qd"><option value="pgb">pregabalin</option><option value="gbp">gabapentin</option><option value="mgb">mirogabalin（德力靜）</option><option value="dlx">duloxetine</option></select></div>
+        <div><label for="qc">肌酸酐清除率（CrCl）</label><select id="qc"><option value="a">≥90 mL/min</option><option value="b">60–89</option><option value="c">30–59</option><option value="d">15–29</option><option value="e">&lt;15 或血液透析</option></select></div>
+      </div>
+      <div class="out" id="out" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="safety">
+  <div class="wrap">
+    <div class="label"><span class="n">06</span>安全與特殊族群</div>
+    <h2>用藥前先問這幾件事</h2>
+    <div class="grid">
+      <div class="card c-red"><h4>呼吸抑制與鎮靜</h4><p>FDA 2019 警告：有呼吸風險因子（如慢性阻塞性肺病、老年、合併鎮靜藥）者使用 gabapentinoid 可能發生嚴重呼吸抑制；慢性腎臟病病人的研究顯示風險與劑量相關 [11,12]。</p></div>
+      <div class="card c-amber"><h4>腎功能不全</h4><p>gabapentin、pregabalin、mirogabalin 都需依 CrCl 調整；duloxetine 在 CrCl &lt;30 避免使用；透析病人要看透析後是否需要補充劑量 [8,10]。</p></div>
+      <div class="card c-purple"><h4>老年與跌倒</h4><p>嗜睡、頭暈、水腫與體重增加都會增加跌倒風險；三環類另有抗膽鹼與心臟風險 [1,2,8]。</p></div>
+      <div class="card c-blue"><h4>鈉通道阻斷劑與基因檢測</h4><p>carbamazepine 用於三叉神經痛等情境前，漢人建議先檢測 HLA-B*1502（台灣前瞻研究支持篩檢）[14]。</p><div class="foot"><span>引用既有</span><span>[14]</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="quiz">
+  <div class="wrap">
+    <div class="label"><span class="n">07</span>自我檢核</div>
+    <h2>八題觀念測驗</h2>
+    <div id="quizBox"></div>
+    <p class="score" id="score"></p>
+  </div>
+</section>
+
+<section class="block" id="refs" style="border-bottom:none;">
+  <div class="wrap">
+    <div class="label"><span class="n">08</span>參考文獻</div>
+    <h2>References</h2>
+    <p style="font-size:.85rem;color:var(--dim);">「已核對」＝這次回到原文摘要或全文、或權威二手摘要比對過；「引用既有」＝文獻存在，但這次沒有重新比對其中的數字。</p>
+    <ol class="refs">
+      <li>Price R, Smith D, Franklin G, et al. Oral and topical treatment of painful diabetic polyneuropathy: practice guideline update summary (AAN). <em>Neurology</em>. 2022;98(1):31-43. <span class="st v">已核對</span></li>
+      <li>Soliman N, et al. Systematic review and meta-analysis of pharmacological and neuromodulation treatments for neuropathic pain（NeuPSIG 2025 recommendations, 313 RCTs）. <em>Lancet Neurol</em>. 2025;24:413-428. <span class="st v">已核對（摘要）</span></li>
+      <li>Loprinzi CL, Lacchetti C, Bleeker J, et al. Prevention and management of chemotherapy-induced peripheral neuropathy in survivors of adult cancers: ASCO guideline update. <em>J Clin Oncol</em>. 2020;38:3325-3348. <span class="st v">已核對</span></li>
+      <li>Diabetic peripheral neuropathy: prevention and treatment. <em>Am Fam Physician</em>. 2024（PMID 38574212）. <span class="st v">已核對</span></li>
+      <li>Baba M, et al. Mirogabalin for the treatment of diabetic peripheral neuropathic pain: a randomized, double-blind, placebo-controlled phase III study in Asian patients. <em>J Diabetes Investig</em>. 2019;10(5). <span class="st v">已核對（摘要）</span></li>
+      <li>Kato J, Matsui N, Kakehi Y, et al. Mirogabalin for the management of postherpetic neuralgia: a randomized, double-blind, placebo-controlled phase 3 study in Asian patients. <em>Pain</em>. 2019;160(5). <span class="st v">已核對（摘要）</span></li>
+      <li>Efficacy and safety of mirogabalin in Chinese patients with diabetic peripheral neuropathic pain: a randomized phase 3 study. <em>Pain Ther</em>. 2024（DOI 10.1007/s40122-024-00617-2）. <span class="st v">已核對（摘要）</span></li>
+      <li>Tarlige（mirogabalin）仿單：日本 Package Insert 英譯版（泰國核准文件，v6.0，2023-10）. <span class="st v">已核對（全文）</span></li>
+      <li>Mirogabalin 綜述（含日本、韓國、台灣等地的核准狀況）. <em>Front Pharmacol</em>. 2024（DOI 10.3389/fphar.2024.1491570）. <span class="st v">已核對（摘要）</span></li>
+      <li>Gabapentin 與 pregabalin 在慢性腎臟病的劑量整理（含 duloxetine 的腎功能限制）. <em>J Pain Res</em>. 2017（PMC5291335）；另見臨床藥學劑量對照表. <span class="st v">已核對（表格）</span></li>
+      <li>U.S. FDA Drug Safety Communication: serious breathing problems with gabapentinoids（2019-12）. <span class="st v">已核對</span></li>
+      <li>Gabapentinoid use and respiratory depression in patients with chronic kidney disease. <em>Ann Pharmacother</em>. 2025. <span class="st v">已核對（摘要）</span></li>
+      <li>Qutenza（capsaicin 8% patch）處方資訊（FDA，2020 核准糖尿病足部神經痛）；及 Capsaicin 8% dermal patch: clinical considerations in peripheral neuropathic pain. <em>Drugs</em>. 2018. <span class="st v">已核對（摘要與仿單）</span></li>
+      <li>Chen P, Lin JJ, Lu CS, et al. Carbamazepine-induced toxic effects and HLA-B*1502 screening in Taiwan. <em>N Engl J Med</em>. 2011;364:1126-1133. <span class="st u">引用既有（2011，早於十年；因與台灣用藥直接相關而引用）</span></li>
+      <li>Mirogabalin in Japanese patients with renal impairment and pain associated with diabetic peripheral neuropathy or post-herpetic neuralgia: a phase III, open-label, 14-week study（PMC7381826）. <span class="st v">已核對（全文）</span></li>
+    </ol>
+  </div>
+</section>
+
+<script>
+/* ============ 資料區 ============ */
+const DOSE = {
+ pgb:{n:'pregabalin', rows:{
+  a:['腎功能正常：糖尿病神經痛常見目標 100 mg 每日 3 次（上限 300 mg/天）；帶狀皰疹後神經痛可到 600 mg/天（仿單通則）','由低劑量開始，每週調整；嗜睡、頭暈、水腫為常見限制'],
+  b:['與腎功能正常相同，視耐受調整','密切監測鎮靜與水腫'],
+  c:['最大約 300 mg/天（分 2–3 次）','比正常腎功能的上限低；老年病人再下調'],
+  d:['最大約 150 mg/天（單次或分 2 次）','注意蓄積與鎮靜'],
+  e:['最大約 75 mg/天（單次）；透析後依仿單補充劑量','透析可移除相當部分藥量，給藥時間要配合透析']}},
+ gbp:{n:'gabapentin', rows:{
+  a:['神經痛常用 900–3,600 mg/天（分 3 次；帶狀皰疹後神經痛仿單目標約 1,800 mg/天）','需要緩慢滴定以減少嗜睡與頭暈'],
+  b:['與腎功能正常相近，視耐受調整','密切監測鎮靜'],
+  c:['約 400–1,400 mg/天（分 2 次）','上限明顯低於腎功能正常者'],
+  d:['約 200–700 mg/天（單次）','注意蓄積與呼吸抑制風險'],
+  e:['約 100–300 mg/天（單次）；透析後補充','呼吸風險因子者尤需小心（FDA 2019 警告）']}},
+ mgb:{n:'mirogabalin（德力靜；日本仿單）', rows:{
+  a:['起始每次 5 mg、每日 2 次；每隔 ≥1 週增加每次 5 mg，最大每次 15 mg、每日 2 次（30 mg/天）','常見維持：每日 10–15 mg 兩次'],
+  b:['範圍 10–30 mg/天；起始每次 5 mg、每日 2 次','視耐受調整'],
+  c:['起始每次 2.5 mg、每日 2 次；範圍 5–15 mg/天；最大每次 7.5 mg、每日 2 次','腎功能中度下降者嗜睡與頭暈更常見'],
+  d:['起始 2.5 mg 每日 1 次；範圍 2.5–7.5 mg/天；最大 7.5 mg 每日 1 次','單次給藥；密切監測'],
+  e:['起始 2.5 mg 每日 1 次；最大 7.5 mg 每日 1 次；血液透析約移除 15%','透析病人的不良反應較多，需謹慎']}},
+ dlx:{n:'duloxetine', rows:{
+  a:['糖尿病神經痛常用 60 mg/天（仿單通則）；ASCO：疼痛性 CIPN 的唯一推薦藥物','噁心、血壓、肝功能；注意與血清素藥物併用'],
+  b:['不需依腎功能調整','同上'],
+  c:['不需依腎功能調整（CrCl ≥30）','同上'],
+  d:['CrCl &lt;30：避免使用','改用其他藥物並依腎功能調整'],
+  e:['避免使用','改用其他藥物']}}
+};
+const QUIZ = [
+ {q:'mirogabalin 糖尿病神經痛第三期試驗（約 830 人）中，哪個劑量顯著優於安慰劑？',
+  o:['15 mg/天','20 mg/天','30 mg/天','三個劑量都顯著'], a:2,
+  e:'只有 30 mg/天達統計顯著（與安慰劑的差 −0.50，P=0.0027）；帶狀皰疹後神經痛則三個劑量都顯著。'},
+ {q:'關於 mirogabalin 與 pregabalin 的比較，下列何者正確？',
+  o:['已有隨機試驗證實 mirogabalin 較強','目前沒有直接比較試驗；只能說都是 α2δ 配體','pregabalin 已被淘汰','mirogabalin 不需依腎功能調整'], a:1,
+  e:'第三期試驗都是對安慰劑。「更有效」或「更安全」沒有證據支持。'},
+ {q:'腎功能 CrCl 30–<60 的病人，依日本仿單 mirogabalin 的起始與最大劑量是？',
+  o:['起始每次 5 mg 每日 2 次，最大 15 mg 每日 2 次','起始每次 2.5 mg 每日 2 次，最大每次 7.5 mg 每日 2 次','起始 2.5 mg 每日 1 次，最大 7.5 mg 每日 1 次','不需調整'], a:1,
+  e:'CrCl <30（含透析）才改為每日 1 次、最大 7.5 mg。'},
+ {q:'AAN 2022 與 NeuPSIG 2025 對鴉片類的立場？',
+  o:['兩者都一線推薦','AAN 對痛性糖尿病神經病變不建議；NeuPSIG 列為三線弱推薦','兩者都完全禁止','兩者都沒有討論'], a:1,
+  e:'兩份指引的對象與方法不同，要依個案、風險與地區規範取捨。'},
+ {q:'NeuPSIG 2025 的神經病理性疼痛一線強推薦藥物是？',
+  o:['三環、α2δ 配體、SNRI','辣椒素與利多卡因貼片','肉毒桿菌毒素與 rTMS','鴉片類與大麻類'], a:0,
+  e:'二線弱推薦為辣椒素 8% 貼片與利多卡因貼片；三線弱推薦為肉毒桿菌毒素 A、rTMS 與鴉片類。'},
+ {q:'FDA 2019 對 gabapentinoid 的警告重點是？',
+  o:['會造成肝衰竭','有呼吸風險因子的病人可能發生嚴重呼吸抑制','只對兒童有害','與酒精無關'], a:1,
+  e:'慢性腎臟病病人的研究也顯示風險與劑量相關，所以腎功能劑量上限很重要。'},
+ {q:'辣椒素 8% 貼片的使用方式何者正確？',
+  o:['臉部與頭皮可使用','糖尿病足部 30 分鐘、帶狀皰疹後神經痛 60 分鐘；最多 4 片；至少間隔 3 個月可重複','每天都可貼','不需要處理疼痛反應'], a:1,
+  e:'臉部與頭皮不適用；效果約持續 3 個月，效應量小。'},
+ {q:'ASCO 2020 對 CIPN 的藥物建議？',
+  o:['建議 duloxetine 預防','沒有藥物可建議預防；duloxetine 是疼痛性 CIPN 唯一推薦','建議 gabapentin 預防','建議所有 α2δ 配體'], a:1,
+  e:'duloxetine 在 CrCl <30 要避免，使用前先確認腎功能。'}
+];
+
+/* ============ 程式 ============ */
+(function(){
+  var bar = document.querySelectorAll('.linkbar-slot');
+  var qd = document.getElementById('qd'), qc = document.getElementById('qc'), out = document.getElementById('out');
+  function render(){
+    var d = DOSE[qd.value], r = d.rows[qc.value];
+    out.innerHTML = '<p class="title">' + d.n + '</p><div class="box"><h6>標示劑量</h6><ul><li>' + r[0] + '</li></ul></div><div class="box"><h6>提醒</h6><ul><li>' + r[1] + '</li></ul></div>';
+  }
+  qd.addEventListener('change', render); qc.addEventListener('change', render); render();
+
+  var box = document.getElementById('quizBox'), sc = document.getElementById('score'), right = 0, done = 0;
+  QUIZ.forEach(function(q, qi){
+    var c = document.createElement('div'); c.className = 'qcard';
+    c.innerHTML = '<h5><span>Q' + (qi+1) + '</span>' + q.q + '</h5><div class="o"></div><div class="exp"><b>解析：</b>' + q.e + '</div>';
+    var o = c.querySelector('.o');
+    q.o.forEach(function(t, oi){
+      var bt = document.createElement('button'); bt.className = 'qopt'; bt.type = 'button'; bt.textContent = t;
+      bt.addEventListener('click', function(){
+        if(c.classList.contains('done')) return;
+        c.classList.add('done');
+        var all = o.querySelectorAll('.qopt'); all[q.a].classList.add('ok');
+        if(oi !== q.a){ bt.classList.add('no'); } else { right++; }
+        done++; sc.textContent = '目前：答對 ' + right + ' / ' + done + '（共 ' + QUIZ.length + ' 題）';
+      });
+      o.appendChild(bt);
+    });
+    box.appendChild(c);
+  });
+})();
+</script>
+
+
+<footer>
+  <div class="wrap"><span>N-Teaching 神經科教學研究部 · 教學用途，不做為個別病人之診療依據</span><span><a href="index.html">返回首頁</a></span></div>
+</footer>
+</body>
+</html>

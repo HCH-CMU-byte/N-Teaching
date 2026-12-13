@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="nt:category" content="neuromuscular">
+<meta name="nt:label" content="Neuropathy Treatment">
+<meta name="nt:icon" content="🧰">
+<meta name="nt:summary" content="周邊神經病變的治療全覽：藥物、非藥物、非侵入與侵入（含藥與無藥）方法，依症狀與病因（糖尿病、化療、帶狀皰疹、壓迫、外傷、免疫、遺傳）整理近十年指引與試驗，逐項標示證據強度。">
+<meta name="nt:tags" content="周邊神經病變, 神經病理性疼痛, 神經調控, 運動治療">
+<meta name="nt:order" content="5">
+<meta name="nt:updated" content="2026-11-10">
+<title>周邊神經病變的各類治療：近十年實證回顧｜HCH-FYH Neurology</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700;900&family=Noto+Sans+TC:wght@400;500;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* 色票：與首頁（index.html）同一組深色色票 */
+:root{
+  --bg:#0d1117; --bg-card:#161b22; --bg-hover:#1c2128;
+  --border:rgba(255,255,255,.10); --border-strong:rgba(255,255,255,.20);
+  --text:#e6edf3; --dim:#8b949e; --faint:#6e7681;
+  --amber:#e3b341; --blue:#58a6ff; --green:#39d353; --red:#f0616f; --purple:#bc8cff; --teal:#2dd4bf;
+  --amber-bg:rgba(227,179,65,.10); --blue-bg:rgba(88,166,255,.10); --green-bg:rgba(57,211,83,.10);
+  --red-bg:rgba(240,97,111,.10); --purple-bg:rgba(188,140,255,.10); --teal-bg:rgba(45,212,191,.10);
+  --serif:'Noto Serif TC',serif; --sans:'Noto Sans TC',sans-serif; --mono:'IBM Plex Mono',monospace;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth; scroll-padding-top:64px;}
+body{margin:0; background:var(--bg); color:var(--text); font-family:var(--sans); line-height:1.75; -webkit-font-smoothing:antialiased;}
+a{color:var(--blue);}
+.wrap{max-width:920px; margin:0 auto; padding:0 24px;}
+.wide{max-width:1100px; margin:0 auto; padding:0 24px;}
+
+.topnav{position:sticky; top:0; z-index:100; background:rgba(13,17,23,.94); backdrop-filter:blur(8px); border-bottom:1px solid var(--border); padding:8px 28px;}
+.topnav .links{display:flex; gap:2px; max-width:1100px; margin:0 auto; overflow-x:auto; scrollbar-width:none;}
+.topnav a{color:var(--dim); text-decoration:none; font-size:.84rem; padding:6px 12px; border-radius:6px; white-space:nowrap;}
+.topnav a:hover{background:var(--bg-hover); color:var(--text);}
+
+.hero{padding:64px 24px 44px; border-bottom:1px solid var(--border); background:radial-gradient(900px 300px at 10% -10%, rgba(45,212,191,.12), transparent 60%), radial-gradient(700px 260px at 100% 0, rgba(188,140,255,.10), transparent 60%);}
+.hero-in{max-width:920px; margin:0 auto;}
+.eyebrow{font-family:var(--mono); font-size:.76rem; letter-spacing:.1em; text-transform:uppercase; color:var(--teal); display:flex; align-items:center; gap:10px; margin-bottom:16px;}
+.eyebrow::before{content:""; width:26px; height:1px; background:var(--teal);}
+.hero h1{font-family:var(--serif); font-weight:900; font-size:clamp(1.6rem,4vw,2.4rem); line-height:1.38; margin:0 0 16px;}
+.hero p.lede{color:var(--dim); font-size:1.02rem; max-width:68ch; margin:0 0 26px;}
+.stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:14px;}
+.stat{background:var(--bg-card); border:1px solid var(--border); border-radius:12px; padding:16px 18px;}
+.stat b{display:block; font-family:var(--mono); font-size:1.5rem; font-weight:600; line-height:1.2;}
+.stat span{font-size:.82rem; color:var(--dim);}
+
+section.block{padding:54px 0; border-bottom:1px solid var(--border);}
+.label{font-family:var(--mono); font-size:.76rem; letter-spacing:.08em; text-transform:uppercase; color:var(--teal); margin-bottom:10px; display:flex; gap:10px; align-items:center;}
+.label .n{background:var(--teal-bg); color:var(--teal); border:1px solid rgba(45,212,191,.3); border-radius:6px; padding:1px 8px;}
+h2{font-family:var(--serif); font-size:clamp(1.3rem,2.6vw,1.8rem); margin:0 0 10px; font-weight:800;}
+h3{font-family:var(--serif); font-size:1.15rem; margin:34px 0 10px;}
+p.intro{color:var(--dim); max-width:72ch; margin:0 0 26px;}
+p{margin:0 0 12px;} ul{padding-left:20px; margin:6px 0 12px;} li{margin-bottom:4px;}
+
+.grid{display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(260px,1fr));}
+.card{background:var(--bg-card); border:1px solid var(--border); border-radius:12px; padding:20px; border-top:3px solid var(--c,var(--blue));}
+.card h4{margin:0 0 8px; font-family:var(--serif); font-size:1.02rem; line-height:1.5;}
+.card p,.card li{font-size:.9rem; color:var(--dim);} .card p:last-child{margin-bottom:0;}
+.card .foot{margin-top:12px; padding-top:10px; border-top:1px dashed var(--border); font-family:var(--mono); font-size:.72rem; color:var(--faint); display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;}
+.c-blue{--c:var(--blue);} .c-amber{--c:var(--amber);} .c-green{--c:var(--green);} .c-red{--c:var(--red);} .c-purple{--c:var(--purple);} .c-teal{--c:var(--teal);}
+.badge{display:inline-block; font-family:var(--mono); font-size:.68rem; font-weight:600; padding:2px 9px; border-radius:999px; white-space:nowrap;}
+.g-a{background:var(--green-bg); color:var(--green); border:1px solid rgba(57,211,83,.3);}
+.g-b{background:var(--amber-bg); color:var(--amber); border:1px solid rgba(227,179,65,.3);}
+.g-c{background:var(--red-bg); color:var(--red); border:1px solid rgba(240,97,111,.3);}
+.callout{border-radius:12px; padding:16px 18px; margin:18px 0; font-size:.92rem; border:1px solid var(--border); background:var(--bg-card);}
+.callout h5{margin:0 0 6px; font-size:.92rem;} .callout p:last-child{margin:0;} .callout ul{margin-bottom:0;}
+.callout.red{background:var(--red-bg); border-color:rgba(240,97,111,.3);}
+.callout.amber{background:var(--amber-bg); border-color:rgba(227,179,65,.3);}
+.callout.green{background:var(--green-bg); border-color:rgba(57,211,83,.3);}
+.callout.blue{background:var(--blue-bg); border-color:rgba(88,166,255,.3);}
+
+.check{background:#0a0e13; border:1px solid var(--border-strong); border-radius:16px; padding:22px 24px 8px;}
+.check h3{margin:0 0 6px;} .check .sub{color:var(--dim); font-size:.88rem; margin:0 0 16px;}
+.row{font-family:var(--mono); font-size:.82rem; line-height:1.85; border-top:1px solid var(--border); padding:14px 0;}
+.row div{display:flex; gap:10px; padding:2px 0;} .row .m{flex-shrink:0; width:14px;}
+.row .old{color:var(--faint);} .row .old .t{text-decoration:line-through; text-decoration-color:rgba(240,97,111,.6);} .row .old .m{color:var(--red);}
+.row .new{color:#d3ecdc;} .row .new .m{color:var(--green);}
+.row .src{color:var(--faint); font-size:.74rem; padding-left:24px;}
+details.fold{border-top:1px solid var(--border); padding:12px 0; font-size:.88rem;}
+details.fold summary{cursor:pointer; font-weight:600;} details.fold ul{color:var(--dim); font-size:.86rem;}
+
+.tw{overflow-x:auto; border:1px solid var(--border); border-radius:12px; background:var(--bg-card);}
+table{width:100%; border-collapse:collapse; font-size:.86rem; min-width:700px;}
+th,td{padding:11px 14px; border-bottom:1px solid var(--border); text-align:left; vertical-align:top;}
+th{font-family:var(--mono); font-size:.72rem; text-transform:uppercase; letter-spacing:.05em; color:var(--faint); background:rgba(255,255,255,.02);}
+tr:last-child td{border-bottom:none;} td{color:var(--dim);} td:first-child{color:var(--text); font-weight:500;}
+
+/* 分類矩陣 */
+.mx td.cell{vertical-align:top; font-size:.84rem;} .mx td.cell ul{margin:0; padding-left:16px;} .mx td.cell li{margin-bottom:2px;}
+.mx th.col-d{color:var(--purple);} .mx th.col-n{color:var(--teal);}
+.mx td.d{background:rgba(188,140,255,.05);} .mx td.n{background:rgba(45,212,191,.05);}
+
+/* 病因分頁 */
+.tabs{display:flex; flex-wrap:wrap; gap:8px; margin:6px 0 16px;}
+.tab{font-family:var(--sans); font-size:.88rem; color:var(--dim); background:var(--bg-card); border:1px solid var(--border); border-radius:10px; padding:9px 15px; cursor:pointer;}
+.tab:hover{border-color:var(--teal);} .tab[aria-selected="true"]{color:var(--text); border-color:var(--teal); background:var(--teal-bg);}
+.panel{display:none; background:var(--bg-card); border:1px solid var(--border-strong); border-radius:16px; padding:22px;} .panel.show{display:block;}
+.panel h3{margin:0 0 6px;} .panel .lead{color:var(--dim); font-size:.92rem; margin-bottom:14px;}
+.lanes{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; margin:12px 0;}
+.lane{background:var(--bg); border:1px solid var(--border); border-radius:12px; padding:14px 16px; border-top:3px solid var(--lc,var(--blue));}
+.lane h6{margin:0 0 8px; font-family:var(--mono); font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; color:var(--lc,var(--blue));}
+.lane ul{margin:0; padding-left:0; list-style:none;} .lane li{font-size:.85rem; color:var(--dim); margin-bottom:8px; padding-left:0;}
+.lane li b{color:var(--text);} .lane li .badge{margin-left:6px;} .lane li .r{color:var(--faint); font-family:var(--mono); font-size:.72rem;}
+.l-core{--lc:var(--green);} .l-drug{--lc:var(--purple);} .l-non{--lc:var(--teal);} .l-inv{--lc:var(--blue);} .l-invd{--lc:var(--amber);}
+.cautions{background:var(--red-bg); border:1px solid rgba(240,97,111,.3); border-radius:12px; padding:12px 16px; font-size:.86rem; color:var(--dim); margin-top:12px;}
+.cautions b{color:var(--text);} .cautions ul{margin:4px 0 0;}
+
+.qcard{background:var(--bg-card); border:1px solid var(--border); border-radius:14px; padding:20px; margin-bottom:14px;}
+.qcard h5{margin:0 0 12px; font-size:.97rem; font-weight:500; line-height:1.65;} .qcard h5 span{font-family:var(--mono); color:var(--teal); margin-right:8px;}
+.qopt{display:block; width:100%; text-align:left; font-family:var(--sans); font-size:.9rem; color:var(--text); background:var(--bg); border:1px solid var(--border); border-radius:10px; padding:10px 14px; margin-bottom:8px; cursor:pointer;}
+.qopt:hover{border-color:var(--teal);} .qopt.ok{border-color:var(--green); background:var(--green-bg);} .qopt.no{border-color:var(--red); background:var(--red-bg);}
+.exp{display:none; margin-top:10px; font-size:.88rem; color:var(--dim); border-left:3px solid var(--green); padding:8px 14px; background:var(--bg);} .qcard.done .exp{display:block;}
+.score{font-family:var(--mono); font-size:.85rem; color:var(--dim);}
+
+ol.refs{list-style:none; counter-reset:r; padding:0; font-size:.84rem; color:var(--dim);}
+ol.refs li{counter-increment:r; position:relative; padding:9px 0 9px 38px; border-bottom:1px dashed var(--border);}
+ol.refs li::before{content:"["counter(r)"]"; position:absolute; left:0; font-family:var(--mono); color:var(--teal); font-size:.78rem;}
+.st{font-family:var(--mono); font-size:.64rem; margin-left:8px; padding:1px 7px; border-radius:999px;}
+.st.v{background:var(--green-bg); color:var(--green);} .st.u{background:var(--amber-bg); color:var(--amber);}
+
+footer{padding:34px 24px; color:var(--faint); font-size:.85rem; border-top:1px solid var(--border);}
+footer .wrap{display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;}
+:focus-visible{outline:3px solid var(--teal); outline-offset:2px;}
+@media (prefers-reduced-motion:reduce){*{transition:none !important; scroll-behavior:auto !important;}}
+@media print{.topnav{display:none;} .panel{display:block !important; page-break-inside:avoid;}}
+.linkbar{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 22px;}.linkbar a{font-size:.84rem; text-decoration:none; color:var(--dim); background:var(--bg-card); border:1px solid var(--border); border-radius:999px; padding:6px 14px;}.linkbar a:hover{border-color:var(--teal); color:var(--text);}.linkbar a.cur{border-color:var(--teal); color:var(--teal); background:var(--teal-bg);}</style>
+</head>
+<body>
+<script src="assets/site-header.js"></script>
+
+<nav class="topnav" aria-label="本頁章節">
+  <div class="links">
+    <a href="#check">證據查核</a><a href="#taxonomy">分類架構</a><a href="#symptom">依症狀</a><a href="#drugs">藥物</a>
+    <a href="#etiology">依病因</a><a href="#boundary">含藥微侵入</a><a href="#decision">決策原則</a><a href="#quiz">自我測驗</a><a href="#refs">參考文獻</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-in">
+    <div class="eyebrow">Neuromuscular · Peripheral Neuropathy · Treatment</div>
+    <h1>周邊神經病變的各類治療：近十年實證回顧</h1>
+    <p class="lede">藥物、非藥物、非侵入性、侵入性（含藥與無藥）——每一類方法的證據到底有多強？本頁依「症狀」與「病因」整理，逐項核對指引與試驗、標示證據強度，並修正常見的數字與推論。</p>
+    <div class="stats">
+      <div class="stat"><b>313 RCT</b><span>NeuPSIG 2025 神經病理性疼痛藥物與神經調控回顧（48,789 人）[2]</span></div>
+      <div class="stat"><b>79% vs 5%</b><span>SENZA-PDN：10 kHz 脊髓電刺激 3 個月疼痛反應率；但為開放標籤、廠商贊助 [4]</span></div>
+      <div class="stat"><b>30% vs 71%</b><span>STOP 試驗：感覺運動訓練組對常規照護組的化療後神經病變發生率 [7]</span></div>
+    </div>
+  </div>
+</header>
+
+<!-- ================= 01 證據查核 ================= -->
+<section class="block" id="check">
+  <div class="wrap">
+    <div class="linkbar" aria-label="周邊神經病變治療系列"><a href="peripheral-neuropathy-treatment_nm.html" class="cur">全覽</a><a href="neuropathy-drug-therapy_nm.html">藥物治療</a><a href="neuropathy-neuromodulation-intervention_nm.html">神經調控與介入</a><a href="neuropathy-etiology-specific_nm.html">依病因深入</a></div>
+    <p class="intro" style="margin-bottom:18px;">這一頁是全覽。想看深入內容，請用上方的系列連結：藥物治療（含新藥德力靜 mirogabalin）、神經調控與介入治療、依病因深入（含帶狀皰疹疫苗、化療神經病變的冷凍與壓迫預防、腕隧道超音波導引注射）。</p>
+    <div class="label"><span class="n">01</span>證據查核</div>
+    <h2>哪些常見說法需要修正</h2>
+    <p class="intro">灰色刪除線是常被引用、但找不到出處或過度推論的說法；綠色是查核後的內容。先講結論：<b>目前多數非藥物與侵入性治療的證據是低到極低確定性，只有少數治療有指引層級的推薦。</b></p>
+
+    <div class="check">
+      <h3>查核紀錄</h3><p class="sub">共 12 項；另列已核實與無法核實的清單。本頁證據來自國際研究，沒有納入台灣專屬資料。</p>
+
+      <div class="row">
+        <div class="old"><span class="m">−</span><span class="t">脊髓電刺激（SCS）6 個月反應率約 73%、TENS 約 41%；SCS 是網狀統合分析中唯一在最終追蹤仍顯著優於假刺激的療法</span></div>
+        <div class="new"><span class="m">+</span><span>這組數字我無法核實。可核實的是：2025 年網狀統合分析納入七種神經調控治療，都優於假刺激，短期疼痛下降 TENS 排名最高、其次是 SCS。真正的高品質 SCS 證據是 SENZA-PDN 試驗（216 人）：3 個月反應率 79% 對 5%，但為<b>開放標籤、廠商贊助</b>，對照組 93% 後來交叉到 SCS</span></div>
+        <div class="src">Li 2025 [6]；Petersen 2021 [4]；24 個月 [5]</div>
+      </div>
+      <div class="row">
+        <div class="old"><span class="m">−</span><span class="t">只整理非藥物治療，沒有呈現藥物治療的指引地位</span></div>
+        <div class="new"><span class="m">+</span><span>補上：2025 NeuPSIG（313 個試驗）一線強推薦為三環抗憂鬱劑、α2δ 配體（gabapentin、pregabalin、mirogabalin）與 SNRI；二線弱推薦為辣椒素 8% 貼片與 5% 利多卡因貼片；三線弱推薦為肉毒桿菌毒素 A、rTMS 與鴉片類。AAN 2022 糖尿病痛性神經病變指引則明確不建議鴉片類（含 tramadol、tapentadol）</span></div>
+        <div class="src">Soliman 2025 [2]；Price 2022 [1]</div>
+      </div>
+      <div class="row">
+        <div class="old"><span class="m">−</span><span class="t">2025 指引將 rTMS 列為「第三線、弱推薦」</span></div>
+        <div class="new"><span class="m">+</span><span>屬實，且該推薦的證據確定性為低；摘要顯示 rTMS 的 NNT 約 4.2。順帶要看：NeuPSIG 與 AAN 對鴉片類的立場不同（三線弱推薦 vs 不建議），要依個案與地區規範取捨</span></div>
+        <div class="src">[2]；[1]</div>
+      </div>
+      <div class="row">
+        <div class="old"><span class="m">−</span><span class="t">STOP 試驗證實感覺運動訓練「降低化療減量與死亡率」；運動「建議」每週 2–3 次、至少 8–12 週</span></div>
+        <div class="new"><span class="m">+</span><span>神經病變發生率的數字屬實（158 人：感覺運動訓練 30.0%、全身振動 41.2%、常規照護 70.6%）。化療減量與死亡率是次要或探索性終點，不宜當作主要結論；運動頻率與期間是實務建議，ASCO 2020 指引（早於此試驗）對預防仍沒有推薦。運動試驗很難對受試者盲化，結果可能高估</span></div>
+        <div class="src">Streckmann 2024 [7]；Loprinzi 2020 [3]</div>
+      </div>
+      <div class="row">
+        <div class="old"><span class="m">−</span><span class="t">運動「對 CIPN 症狀本身的改善不明顯」與「感覺運動訓練有效」並列，沒有說明為何衝突</span></div>
+        <div class="new"><span class="m">+</span><span>兩者不矛盾：STOP 研究的是「預防」（發生率），統合分析多為「已發生後」的症狀改善。另一個 taxane 乳癌的手足運動試驗未見組間差異，PIC 試驗的意向治療分析也為陰性。結論是：預防的證據有但尚不一致，治療已發生的症狀證據較弱</span></div>
+        <div class="src">[7]；[29]；[30]；[33]</div>
+      </div>
+      <div class="row">
+        <div class="old"><span class="m">−</span><span class="t">taVNS 是「以針刺耳廓迷走神經分支」的微侵入治療</span></div>
+        <div class="new"><span class="m">+</span><span>經耳迷走神經刺激（taVNS）通常是體表電極的<b>非侵入</b>刺激；針刺式才是微侵入。侵入程度要依「實際電極型式」分類，我無法核實該 CIPN 試驗的電極型式；它是探索性 RCT，且神經毒性分級與感覺測量沒有改變</span></div>
+        <div class="src">Yang 2023 [24]</div>
+      </div>
+      <div class="row">
+        <div class="old"><span class="m">−</span><span class="t">背根神經節刺激（DRG）使帶狀皰疹後神經痛下降 &gt;50%、效果持續 18 個月</span></div>
+        <div class="new"><span class="m">+</span><span>數字來自 3 位病人的個案系列，證據為 C；不能推論成一般療效</span></div>
+        <div class="src">Kim 2021 [25]</div>
+      </div>
+      <div class="row">
+        <div class="old"><span class="m">−</span><span class="t">腕隧道症候群：類固醇注射「有效」；雷射與超音波有效；手術建議術前做電生理</span></div>
+        <div class="new"><span class="m">+</span><span>補上限定：AAOS 2024 更新指出，類固醇注射<b>沒有長期改善</b>（強推薦），PRP 注射無長期益處；僅夜間使用的副木與全天使用一樣有效，中立位副木優於伸直位副木；手術後不需要副木。手術長期優於副木（約 4 人治療 1 人受益）；開放與內視鏡減壓同樣有效。AAOS 2016 對雷射與超音波的評級只是「可能有效」（證據有限）；術前電生理檢查屬實</span></div>
+        <div class="src">[10]；[11]；[12]</div>
+      </div>
+      <div class="row">
+        <div class="old"><span class="m">−</span><span class="t">光生物調節（PBM）改善疼痛、感覺與生活品質；TENS 可作為短期輔助</span></div>
+        <div class="new"><span class="m">+</span><span>方向可保留，但要加上限定：PBM 的 200 人試驗為單盲、10 天治療、評估的是短期結果與血清標記；TENS 的證據不一致（較早回顧未優於假刺激，近年網狀統合分析短期排名最高）。兩者都標為證據 B–C</span></div>
+        <div class="src">[28]；[6]；[17]</div>
+      </div>
+      <div class="row">
+        <div class="old"><span class="m">−</span><span class="t">腓神經損傷手術後 59.5% 恢復抗重力踝背屈、51.4% 仍需 AFO；神經導管用於 ≤3 cm 缺損</span></div>
+        <div class="new"><span class="m">+</span><span>我只核對到文獻存在，無法核實這些數字；神經修復的整體原則（縫合、移植、轉移）屬綜述共識，證據層級為 C</span></div>
+        <div class="src">[31]；[32]</div>
+      </div>
+      <div class="row">
+        <div class="old"><span class="m">−</span><span class="t">神經阻斷、硬膜外止痛、鞘內輸注應列為「微侵入藥物治療」，並以「疼痛下降 ≥30% 即有臨床意義」作為目標</span></div>
+        <div class="new"><span class="m">+</span><span>分類正確，保留（見第 06 節）。≥30% 是疼痛試驗常用的「中度臨床意義」門檻，屬共識性切點，不是對所有病人的保證</span></div>
+        <div class="src">Sdrulla 2016 [19]；Seo 2018 [20]</div>
+      </div>
+      <div class="row">
+        <div class="old"><span class="m">−</span><span class="t">針灸可作為偏好選擇的輔助治療</span></div>
+        <div class="new"><span class="m">+</span><span>可保留，但證據是負向：糖尿病神經病變單盲試驗（60 人）真針灸與假針灸無差異；CIPN 統合分析也未見疼痛差異；AAFP 2024 把針灸列為「尚需更多研究」</span></div>
+        <div class="src">[36]；[18]；[8]</div>
+      </div>
+
+      <details class="fold"><summary>已核實的內容（點開）</summary>
+        <ul>
+          <li>AAN 2022：三環抗憂鬱劑、SNRI、gabapentinoid、鈉通道阻斷劑可提供給痛性糖尿病多發神經病變病人（Level B）；不建議鴉片類；外用辣椒素等可考慮；運動、正念、CBT、太極有支持 [1]</li>
+          <li>NeuPSIG 2025：313 個 RCT（48,789 人）；一線 NNT 約 4.6–8.9、NNH 約 13.9–26.2 [2]</li>
+          <li>ASCO 2020：沒有任何藥物可建議用於預防 CIPN；duloxetine 是唯一建議用於「已發生的疼痛性 CIPN」的藥物（中等證據）[3]</li>
+          <li>SENZA-PDN：216 人，79%（75/95）對 5%（5/94）；24 個月長期追蹤仍維持高反應率；FDA 已核准 10 kHz SCS 用於痛性糖尿病神經病變 [4,5]</li>
+          <li>AAFP 2024：血糖控制對第 1 型有明確預防效果、第 2 型效果較小；metformin 使用者要監測 B12；沒有治療能逆轉神經損傷 [8]</li>
+          <li>辣椒素 8% 貼片：歐洲核准於成人周邊神經病理性疼痛；FDA 核准於帶狀皰疹後神經痛與糖尿病足部神經痛；效果可達約 3 個月，但效應量小 [9]</li>
+          <li>CIDP：EAN/PNS 指引一線為 IVIG 或類固醇，血漿置換為替代；皮下 efgartigimod（FDA 2024-06）、hATTR：vutrisiran（FDA 2022）、eplontersen（FDA 2023-12）[13,14,15]</li>
+        </ul>
+      </details>
+      <details class="fold"><summary>無法核實、請保守引用（點開）</summary>
+        <ul>
+          <li>Li 2025 內的反應率數字；Anju 2025 PBM 試驗的生物標記細節；Hizomi Arani 2023 與 Sharma 2023 的各項測量結果</li>
+          <li>Nathan 2017 MBSR「63.3% 對 21.9%」、Higgins 2020 CBT 在 12 週與 36 週的差異；Ing 2015 TENS 的「14/20 人」</li>
+          <li>Carlson Strother 2023 的 59.5% 與 51.4%；Houschyar 2016 的神經導管長度上限</li>
+          <li>GBS 的標準治療（IVIG 或血漿置換）與 CMT「無核准的疾病修飾治療」：屬一般共識，這次沒有重新逐項核對</li>
+        </ul>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 02 分類架構 ================= -->
+<section class="block" id="taxonomy">
+  <div class="wrap">
+    <div class="label"><span class="n">02</span>分類架構</div>
+    <h2>以「破不破皮」與「含不含藥」兩個軸分類</h2>
+    <p class="intro">非侵入＝不破皮；微侵入＝經皮穿刺、注射；侵入＝植入、消融、手術。含藥與否是另一個軸：同樣是「微侵入」，神經阻斷含局部麻醉藥或類固醇，不是純非藥物治療 [19,20]。</p>
+    <div class="tw mx"><table>
+      <thead><tr><th></th><th class="col-n">無藥</th><th class="col-d">含藥</th></tr></thead>
+      <tbody>
+        <tr><td>非侵入</td>
+          <td class="cell n"><ul><li>運動、平衡與感覺運動訓練、神經鬆動</li><li>副木、踝足矯具（AFO）</li><li>TENS、光生物調節／雷射、rTMS、tDCS</li><li>CBT、正念（MBSR）、疼痛教育</li></ul></td>
+          <td class="cell d"><ul><li>口服：三環抗憂鬱劑、SNRI、α2δ 配體</li><li>外用：辣椒素貼片與乳膏、利多卡因貼片</li></ul></td></tr>
+        <tr><td>微侵入</td>
+          <td class="cell n"><ul><li>針刺式 PENS、針灸、針刺式耳穴刺激</li><li>射頻熱凝、脈衝射頻、冷凍消融</li></ul></td>
+          <td class="cell d"><ul><li>局部類固醇注射、神經阻斷、硬膜外止痛</li><li>肉毒桿菌毒素注射</li><li>全身性注射或輸注：IVIG、efgartigimod、siRNA、反義寡核苷酸</li></ul></td></tr>
+        <tr><td>侵入</td>
+          <td class="cell n"><ul><li>脊髓電刺激（SCS）、背根神經節刺激（DRG）、周邊神經刺激（PNS）</li><li>神經減壓、修復、移植、轉移、肌腱轉移</li></ul></td>
+          <td class="cell d"><ul><li>鞘內輸注系統（含藥）</li></ul></td></tr>
+      </tbody>
+    </table></div>
+    <p style="font-size:.85rem;color:var(--faint);margin-top:8px;">全身性注射藥物（IVIG、siRNA 等）針對病因，不是神經調控或手術，這裡獨立列為「含藥・微侵入」，供讀者對照。</p>
+  </div>
+</section>
+
+<!-- ================= 03 依症狀 ================= -->
+<section class="block" id="symptom">
+  <div class="wrap">
+    <div class="label"><span class="n">03</span>依症狀分類</div>
+    <h2>同一個病人，常同時有好幾種症狀</h2>
+    <div class="tw"><table>
+      <thead><tr><th>症狀群</th><th>藥物</th><th>非侵入性</th><th>侵入性</th><th>證據備註</th></tr></thead>
+      <tbody>
+        <tr><td>正向感覺症狀（燒灼、電擊、刺痛、異常性疼痛）</td><td>三環抗憂鬱劑、SNRI、α2δ 配體（一線）；辣椒素貼片、利多卡因貼片（二線）[2]</td><td>CBT／MBSR、運動、TENS、PBM、rTMS [6,21,22,23,28]</td><td>SCS（糖尿病）、PENS、DRG、PNS、射頻或冷凍消融 [4,19,25]</td><td>藥物證據最強；非藥物多為低確定性；rTMS 為三線弱推薦 [2]</td></tr>
+        <tr><td>負向感覺症狀（麻木、振動覺減低）</td><td>目前沒有藥物可改善；先處理病因（血糖、B12、毒物）[8]</td><td>感覺運動與平衡訓練、神經鬆動、PBM [26,27,28]</td><td>壓迫性病變的神經減壓 [10,12]</td><td>可改善感覺閾值與功能，完全恢復不常見</td></tr>
+        <tr><td>運動症狀（無力、垂足、萎縮）</td><td>依病因（如 CIDP 的 IVIG、類固醇）[13]</td><td>阻力訓練、功能性運動、AFO／副木 [29,30,31]</td><td>神經修復、移植、轉移、肌腱轉移、減壓 [31,32]</td><td>手術後仍常需輔具與長期復健；證據層級 C</td></tr>
+        <tr><td>自主神經症狀</td><td>依症狀個別處理（專科）</td><td>非藥物介入以自主神經症狀為主要終點的試驗很少，證據不足</td><td>—</td><td>證據不足</td></tr>
+        <tr><td>功能與心理社會（步態、跌倒、睡眠、焦慮、憂鬱）</td><td>必要時合併處理睡眠與情緒</td><td>運動、平衡訓練、CBT、MBSR [7,21,22]</td><td>SCS 等可能間接改善生活品質 [4,5]</td><td>心理治療主要改善「疼痛干擾」與情緒，而非逆轉神經損傷</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<!-- ================= 04 藥物 ================= -->
+<section class="block" id="drugs">
+  <div class="wrap">
+    <div class="label"><span class="n">04</span>藥物治療</div>
+    <h2>神經病理性疼痛的藥物地位</h2>
+    <p class="intro">整理自兩份指引：AAN 2022（針對痛性糖尿病神經病變）與 NeuPSIG 2025（針對各種神經病理性疼痛）。兩者都主張：疼痛可以治療，但沒有藥物能逆轉神經損傷。</p>
+    <div class="grid">
+      <div class="card c-green">
+        <h4>一線（強推薦）</h4>
+        <ul><li>三環抗憂鬱劑（如 amitriptyline）</li><li>α2δ 配體：gabapentin、pregabalin、mirogabalin</li><li>SNRI：duloxetine、venlafaxine</li></ul>
+        <p>一線藥物的 NNT 約 4.6–8.9，NNH 約 13.9–26.2；AAN 另列鈉通道阻斷劑 [1,2]。</p>
+        <div class="foot"><span>Level B（AAN）／強推薦（NeuPSIG）</span><span>[1,2] <span class="badge g-a">A–B</span></span></div>
+      </div>
+      <div class="card c-amber">
+        <h4>二線（弱推薦）</h4>
+        <ul><li>辣椒素 8% 貼片：歐洲核准於成人周邊神經病理性疼痛；FDA 核准於帶狀皰疹後神經痛與糖尿病足部神經痛；效果約持續 3 個月，效應量小</li><li>利多卡因 5% 貼片</li></ul>
+        <div class="foot"><span>局部作用，全身副作用少</span><span>[2,9] <span class="badge g-b">B</span></span></div>
+      </div>
+      <div class="card c-purple">
+        <h4>三線（弱推薦）</h4>
+        <ul><li>肉毒桿菌毒素 A（局部注射）</li><li>rTMS（NNT 約 4.2，確定性低）</li><li>鴉片類（含 tramadol）——AAN 2022 對糖尿病神經病變則不建議使用</li></ul>
+        <div class="foot"><span>兩份指引立場不同</span><span>[1,2] <span class="badge g-b">B</span></span></div>
+      </div>
+      <div class="card c-red">
+        <h4>不建議或證據不足</h4>
+        <ul><li>NeuPSIG：大麻類與部分抗癲癇藥不建議</li><li>AAFP 2024：alpha-lipoic acid、乙醯左旋肉鹼、針灸等「尚需更多研究」</li><li>CIPN：沒有任何藥物可建議用於預防；duloxetine 是唯一建議用於疼痛性 CIPN 的藥物 [3]</li></ul>
+        <div class="foot"><span>多為證據不足而非證實無效</span><span>[2,3,8]</span></div>
+      </div>
+    </div>
+    <div class="callout amber"><h5>藥物之外的「病因治療」</h5><p>疼痛藥物只控制症狀。要延緩或改變病程，要看病因：糖尿病的血糖控制（第 1 型明確、第 2 型較小）、metformin 使用者監測 B12 [8]；免疫性神經病變的 IVIG、類固醇、血漿置換 [13]；hATTR 的基因靜默治療 [15]。詳見第 05 節。</p></div>
+  </div>
+</section>
+
+<!-- ================= 05 依病因 ================= -->
+<section class="block" id="etiology">
+  <div class="wide">
+    <div class="label"><span class="n">05</span>依病因</div>
+    <h2>不同病因，治療組合不同</h2>
+    <p class="intro" style="max-width:none;">選一個病因，看五個類別：病因治療、藥物、非侵入無藥、侵入無藥、含藥微侵入。證據強度：<span class="badge g-a">A</span> 隨機試驗／系統性回顧／指引支持；<span class="badge g-b">B</span> 小型試驗或觀察研究；<span class="badge g-c">C</span> 專家意見或個案。</p>
+    <div class="tabs" id="tabs" role="tablist" aria-label="選擇病因"></div>
+    <div id="panels"></div>
+  </div>
+</section>
+
+<!-- ================= 06 含藥微侵入 ================= -->
+<section class="block" id="boundary">
+  <div class="wrap">
+    <div class="label"><span class="n">06</span>邊界</div>
+    <h2>「含藥的微侵入」不是純非藥物治療</h2>
+    <div class="callout blue"><p>神經阻斷、交感神經阻斷、硬膜外止痛與鞘內輸注，本質含局部麻醉藥、類固醇或鴉片類藥物 [19]。例如帶狀皰疹相關疼痛使用連續 14 天硬膜外止痛，疼痛緩解與完全緩解率較高（調整後勝算比約 3–5 倍），但那是含藥治療，且為回顧性研究 [20]。若研究問題限定「非藥物」，這些要獨立歸類。</p></div>
+    <div class="grid">
+      <div class="card c-amber"><h4>適用情境</h4><p>藥物與非侵入治療失敗、疼痛嚴重且已完整評估的病人；通常需與復健、藥物與心理治療整合 [19]。</p></div>
+      <div class="card c-red"><h4>主要限制</h4><p>多為個案系列與小型研究，品質不高；有感染、出血、神經損傷與藥物不良反應風險；應由疼痛科或神經外科在明確定位後執行 [19]。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 07 決策原則 ================= -->
+<section class="block" id="decision">
+  <div class="wrap">
+    <div class="label"><span class="n">07</span>臨床決策原則</div>
+    <h2>由病因到症狀，由簡單到複雜</h2>
+    <div class="callout green"><ol style="margin:0;padding-left:20px;">
+      <li><b>先確認診斷與病因</b>：糖尿病、化療、帶狀皰疹、壓迫、外傷、免疫、遺傳的治療邏輯不同；壓迫性病變要考慮神經電生理與手術 [10,11]。</li>
+      <li><b>做症狀表型</b>：正向感覺、負向感覺、運動、自主神經與功能／心理症狀，不要只用「神經痛」一個標籤。</li>
+      <li><b>病因治療與危險因子控制</b>：血糖、B12、毒物、藥物；免疫性與遺傳性疾病要及早找專科 [8,13,15]。</li>
+      <li><b>疼痛：先藥物與基礎非藥物</b>：一線藥物加上運動、疼痛教育、CBT／MBSR；局部疼痛可加外用藥；rTMS、TENS、PBM 可作短期輔助 [1,2,6,21,22]。</li>
+      <li><b>8–12 週後重新評估</b>：疼痛、功能與生活品質未達預期，再轉介疼痛科或神經外科評估 SCS、DRG、PNS、消融或手術 [4,19]。</li>
+      <li><b>設定現實目標</b>：多數治療的目標是疼痛、功能、睡眠與生活品質改善，不是逆轉神經損傷；疼痛下降 ≥30% 是常用的臨床意義門檻 [8]。</li>
+      <li><b>共享決策</b>：侵入性治療有感染、電極併發症與再手術風險，證據品質不一，要與病人討論利弊與不確定性 [4,5,19]。</li>
+    </ol></div>
+  </div>
+</section>
+
+<!-- ================= 08 測驗 ================= -->
+<section class="block" id="quiz">
+  <div class="wrap">
+    <div class="label"><span class="n">08</span>自我檢核</div>
+    <h2>八題觀念測驗</h2>
+    <div id="quizBox"></div>
+    <p class="score" id="score"></p>
+  </div>
+</section>
+
+<!-- ================= 參考文獻 ================= -->
+<section class="block" id="refs" style="border-bottom:none;">
+  <div class="wrap">
+    <div class="label"><span class="n">09</span>參考文獻</div>
+    <h2>References</h2>
+    <p style="font-size:.85rem;color:var(--dim);">「已核對」＝這次回到原文摘要或全文、或權威二手摘要比對過；「引用既有」＝文獻存在，但這次沒有重新比對其中的數字。</p>
+    <ol class="refs">
+      <li>Price R, Smith D, Franklin G, et al. Oral and topical treatment of painful diabetic polyneuropathy: practice guideline update summary (AAN). <em>Neurology</em>. 2022;98(1):31-43. <span class="st v">已核對</span></li>
+      <li>Soliman N, et al. Systematic review and meta-analysis of pharmacological and neuromodulation treatments for neuropathic pain (NeuPSIG recommendations, 313 RCTs). <em>Lancet Neurol</em>. 2025;24:413-428；另見 IASP NeuPSIG 治療建議摘要. <span class="st v">已核對（摘要）</span></li>
+      <li>Loprinzi CL, Lacchetti C, Bleeker J, et al. Prevention and management of chemotherapy-induced peripheral neuropathy in survivors of adult cancers: ASCO guideline update. <em>J Clin Oncol</em>. 2020;38:3325-3348. <span class="st v">已核對</span></li>
+      <li>Petersen EA, Stauss TG, Scowcroft JA, et al. Effect of high-frequency (10-kHz) spinal cord stimulation in patients with painful diabetic neuropathy: a randomized clinical trial (SENZA-PDN). <em>JAMA Neurol</em>. 2021;78(6):687-698. <span class="st v">已核對（摘要）</span></li>
+      <li>Long-term efficacy of high-frequency (10 kHz) spinal cord stimulation for the treatment of painful diabetic neuropathy: 24-month results of a randomized controlled trial（SENZA-PDN）. PMC10801706. <span class="st v">已核對（摘要）</span></li>
+      <li>Li L, Luo X, Liu Y, et al. Network meta-analysis of randomized controlled trials assessing neuromodulation therapies for painful diabetic neuropathy. <em>Neurol Ther</em>. 2025;14(4):1355-1382. DOI: 10.1007/s40120-025-00759-1 <span class="st v">已核對（摘要）</span></li>
+      <li>Streckmann F, Elter T, Lehmann HC, et al. Preventive effect of neuromuscular training on chemotherapy-induced neuropathy: a randomized clinical trial (STOP). <em>JAMA Intern Med</em>. 2024;184(9):1046. DOI: 10.1001/jamainternmed.2024.2354 <span class="st v">已核對（摘要與報導）</span></li>
+      <li>Diabetic peripheral neuropathy: prevention and treatment. <em>Am Fam Physician</em>. 2024（PMID 38574212）. <span class="st v">已核對</span></li>
+      <li>Capsaicin 8% dermal patch: clinical considerations in peripheral neuropathic pain. <em>Drugs</em>. 2018（DOI 10.1007/s40265-018-0982-7）；以及 Qutenza 2019 藥物評論（DOI 10.1007/s40267-019-00701-0）. <span class="st v">已核對（摘要）</span></li>
+      <li>Carpal tunnel syndrome. <em>Am Fam Physician</em>. 2024（aafp.org/afp/2024/0700/carpal-tunnel-syndrome.pdf）. <span class="st v">已核對</span></li>
+      <li>AAOS. Management of carpal tunnel syndrome: clinical practice guideline（2016；2024 更新）. <span class="st v">已核對（摘要與資訊圖）</span></li>
+      <li>Shi Q, Bobos P, Lalone EA, Warren L, MacDermid JC. Comparison of the short-term and long-term effects of surgery and nonsurgical intervention in treating carpal tunnel syndrome: a systematic review and meta-analysis. <em>Hand</em>. 2018. <span class="st v">已核對（摘要）</span></li>
+      <li>European Academy of Neurology/Peripheral Nerve Society guideline on the diagnosis and treatment of chronic inflammatory demyelinating polyradiculoneuropathy（2021 更新）. <span class="st v">已核對（二手摘要）</span></li>
+      <li>FDA approval of subcutaneous efgartigimod alfa and hyaluronidase for CIDP（2024-06；ADHERE 試驗）. NeurologyLive 等報導. <span class="st v">已核對</span></li>
+      <li>FDA approval of vutrisiran（2022）and eplontersen（2023-12）for polyneuropathy of hereditary transthyretin-mediated amyloidosis. <span class="st v">已核對</span></li>
+      <li>Iogna Prat P, Milan N, Huber J, Ridehalgh C. The effectiveness of nerve mechanical interface treatment for entrapment neuropathies in the limbs: a systematic review with meta-analysis. <em>Musculoskelet Sci Pract</em>. 2024;69:102907. DOI: 10.1016/j.msksp.2024.102907 <span class="st u">引用既有</span></li>
+      <li>Amato Nesbit S, Sharma R, Waldfogel JM, et al. Non-pharmacologic treatments for symptoms of diabetic peripheral neuropathy: a systematic review. <em>Curr Med Res Opin</em>. 2018;35(1):15-25. DOI: 10.1080/03007995.2018.1497958 <span class="st u">引用既有</span></li>
+      <li>Kannan P, Bello UM, Winser SJ. Physiotherapy interventions for pain relief in individuals with peripheral neuropathic pain: a systematic review and meta-analyses of randomized controlled trials. <em>Contemp Clin Trials</em>. 2023;125:107055. DOI: 10.1016/j.cct.2022.107055 <span class="st u">引用既有</span></li>
+      <li>Sdrulla A, Chen G. Minimally invasive procedures for neuropathic pain. <em>Pain Manag</em>. 2016;6(2):103-109. DOI: 10.2217/pmt.15.61 <span class="st u">引用既有</span></li>
+      <li>Seo YG, Kim SH, Choi SS, Lee MK, Lee CH, Kim JE. Effectiveness of continuous epidural analgesia on acute herpes zoster and postherpetic neuralgia. <em>Medicine</em>. 2018;97(5):e9837. DOI: 10.1097/MD.0000000000009837 <span class="st u">引用既有</span></li>
+      <li>Higgins DM, Heapy AA, Buta E, et al. A randomized controlled trial of cognitive behavioral therapy compared with diabetes education for diabetic peripheral neuropathic pain. <em>J Health Psychol</em>. 2020;27(3):649-662. DOI: 10.1177/1359105320962262 <span class="st u">引用既有</span></li>
+      <li>Nathan HJ, Poulin P, Wozny D, et al. Randomized trial of the effect of mindfulness-based stress reduction on pain-related disability, pain intensity, health-related quality of life, and A1C in patients with painful diabetic peripheral neuropathy. <em>Clin Diabetes</em>. 2017;35(5):294-304. DOI: 10.2337/cd17-0077 <span class="st u">引用既有</span></li>
+      <li>Jiang X, Yan W, Wan R, et al. Effects of repetitive transcranial magnetic stimulation on neuropathic pain: a systematic review and meta-analysis. <em>Neurosci Biobehav Rev</em>. 2022;132:130-141. DOI: 10.1016/j.neubiorev.2021.11.037 <span class="st u">引用既有（數字未核實）</span></li>
+      <li>Yang Y, Zhang R, Zhong Z, Li J, Feng Y. Efficacy of transauricular vagus nerve stimulation for the treatment of chemotherapy-induced painful peripheral neuropathy: a randomized controlled exploratory study. <em>Neurol Sci</em>. 2023;45(5):2289-2300. DOI: 10.1007/s10072-023-07229-2 <span class="st u">引用既有</span></li>
+      <li>Kim JH, Apigo A, Fontaine C. Dorsal root ganglion stimulation for refractory post-herpetic neuralgia. <em>Pain Pract</em>. 2021;21(7):794-798. DOI: 10.1111/papr.13017 <span class="st u">引用既有（3 例）</span></li>
+      <li>Hizomi Arani R, Fakhri F, Shams A, Zahedi M. Effect of an exercise program on the balance, gait, vibration sense, and cardiometabolic parameters among patients with diabetic peripheral neuropathy: a randomized controlled trial. <em>SN Compr Clin Med</em>. 2023;5(1). <span class="st u">引用既有</span></li>
+      <li>Sharma S, Kalia V. Effect of tibial nerve mobilization on balance &amp; gait functions in subjects with subclinical diabetic neuropathy: a randomized clinical trial. <em>J Diabetes Metab Disord</em>. 2023;22(2):1283-1290. <span class="st u">引用既有</span></li>
+      <li>Anju M, Ummer Velladath S, Arun Maiya G, Hande M. A single blinded randomized controlled trial assessing the effect of photobiomodulation therapy on neuron specific biomarkers in type II diabetes mellitus patients with peripheral neuropathy. <em>Diabetes Res Clin Pract</em>. 2025;222:112087. <span class="st u">引用既有</span></li>
+      <li>Müller J, Weiler M, Schneeweiss A, et al. Preventive effect of sensorimotor exercise and resistance training on chemotherapy-induced peripheral neuropathy: a randomised-controlled trial (PIC). <em>Br J Cancer</em>. 2021;125(7):955-965. DOI: 10.1038/s41416-021-01471-1 <span class="st u">引用既有</span></li>
+      <li>Guo S, Han W, Wang P, Wang X, Fang X. Effects of exercise on chemotherapy-induced peripheral neuropathy in cancer patients: a systematic review and meta-analysis. <em>J Cancer Surviv</em>. 2022;17(2):318-331. <span class="st u">引用既有</span></li>
+      <li>Carlson Strother C, Dittman LE, Spinner RJ, Bishop AT, Shin AY. Surgical management of peroneal nerve injuries. <em>Acta Neurochir</em>. 2023;165(9):2573-2580. <span class="st u">引用既有（數字未核實）</span></li>
+      <li>Houschyar KS, Momeni A, Pyles MN, et al. The role of current techniques and concepts in peripheral nerve repair. <em>Plast Surg Int</em>. 2016;2016:1-8. <span class="st u">引用既有</span></li>
+      <li>Wang YJ, Hung MC, Wu CJ, Huang CC, Cao HW. Effects of an exercise program on chemotherapy-induced peripheral neuropathy in newly diagnosed breast cancer individuals receiving taxanes: a randomized controlled trial. <em>Support Care Cancer</em>. 2025;33(12). <span class="st u">引用既有</span></li>
+      <li>Tezen Ö, Ata AM, Uzun Ö, Çakır F, Yaşar E. Comparison of the effectiveness of ultrasound and TECAR therapy in patients with carpal tunnel syndrome. <em>Lasers Med Sci</em>. 2025;40(1). <span class="st u">引用既有</span></li>
+      <li>Ing MR, Hellreich PD, Johnson DW, Chen JJ. Transcutaneous electrical nerve stimulation for chronic post-herpetic neuralgia. <em>Int J Dermatol</em>. 2015;54(4):476-480. <span class="st u">引用既有（小型 pilot）</span></li>
+      <li>Zardosht R, Arabi A, Akhlaghi M, Javan R, Khosrojerdi M, Sahebkar M. Evaluating the effect of acupuncture on symptoms of diabetic peripheral neuropathy: a single-blind, randomized trial. <em>J Diabetes Metab Disord</em>. 2023;22(2):1769-1778. <span class="st u">引用既有</span></li>
+      <li>Ostergaard PJ, Meyer MA, Earp BE. Non-operative treatment of carpal tunnel syndrome. <em>Curr Rev Musculoskelet Med</em>. 2020;13(2):141-147. <span class="st u">引用既有</span></li>
+    </ol>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><span>N-Teaching 神經科教學研究部 · 教學用途，不做為個別病人之診療依據</span><span><a href="index.html">返回首頁</a></span></div>
+</footer>
+
+<script>
+/* ============ 資料區：要改內容只需改這裡 ============ */
+
+/* 各病因的治療組合。每項：[文字, 證據 A/B/C, 參考文獻] */
+const ET = [
+ { k:'dpn', name:'糖尿病神經病變', 
+   lead:'最常見的周邊神經病變。治療分兩條線：延緩病程（血糖、B12、生活型態、足部保護）與控制症狀（疼痛藥物、運動、心理治療、神經調控）。沒有治療能逆轉已受損的神經 [8]。',
+   core:[['血糖控制：第 1 型預防效果明確、第 2 型效果較小；metformin 使用者監測 B12','A','[8]'],['足部照護與跌倒預防；生活型態調整','B','[8]']],
+   drug:[['三環抗憂鬱劑、SNRI、gabapentinoid、鈉通道阻斷劑（AAN Level B）；NeuPSIG 一線為三環、α2δ 配體、SNRI','A','[1,2]'],['不建議鴉片類（AAN）；外用辣椒素可考慮；辣椒素 8% 貼片 FDA 核准用於糖尿病足部神經痛','B','[1,9]']],
+   non:[['運動：平衡與感覺運動訓練改善步行與振動覺；加神經鬆動可能改善感覺閾值','B','[26,27]'],['CBT、MBSR 改善疼痛干擾與情緒','B','[21,22]'],['光生物調節（短期）、TENS（證據不一致）、rTMS（三線弱推薦）','B','[2,6,23,28]'],['針灸：單盲試驗未優於假針灸','C','[36]']],
+   inv:[['10 kHz 脊髓電刺激：SENZA-PDN 3 個月 79% 對 5%（開放標籤、廠商贊助），FDA 核准；24 個月仍維持','B','[4,5]'],['PENS、周邊神經刺激：觀察性證據','C','[19]']],
+   invd:[['神經阻斷、硬膜外：證據多為小型研究','C','[19]']],
+   caution:['高品質證據集中在藥物；非藥物與侵入治療多為短期、小樣本','SCS 有感染、電極移位、斷裂與腦脊髓液漏等風險 [4,19]','血糖急速下降可能暫時使神經痛惡化（臨床觀察，專家意見）'] },
+ { k:'cipn', name:'化療引起（CIPN）',
+   lead:'以預防與症狀處理並重。ASCO 2020：沒有藥物可建議用於預防；duloxetine 是唯一建議用於疼痛性 CIPN 的藥物 [3]。運動的預防證據近年出現，但尚未被指引採納。',
+   core:[['與腫瘤團隊討論劑量調整與減量時機（實務；證據 C）','C','[3]']],
+   drug:[['duloxetine：疼痛性 CIPN（中等證據）','A','[3]'],['其他藥物（含 gabapentinoid、三環）：沒有足夠證據建議','C','[3]']],
+   non:[['STOP 試驗：感覺運動訓練與全身振動降低 oxaliplatin 或 vinca 病人的 CIPN 發生率（30.0%、41.2% 對 70.6%）','B','[7]'],['PIC 試驗意向治療陰性；taxane 乳癌手足運動試驗陰性；統合分析：運動改善生活品質、疼痛、肌力與平衡，但不一定改善症狀本身','B','[29,30,33]'],['taVNS：探索性 RCT，疼痛較低但神經毒性分級未變','C','[24]'],['針灸：未見疼痛差異','C','[3,18]']],
+   inv:[],
+   invd:[],
+   caution:['運動試驗難以盲化；各試驗的運動種類與劑量差異大','指引（2020）早於 STOP 試驗，之後可能更新','跌倒高風險者優先平衡訓練，無力者優先阻力訓練（實務建議）'] },
+ { k:'phn', name:'帶狀皰疹後神經痛',
+   lead:'藥物與外用治療是主軸；非藥物與侵入治療用於難治病人。',
+   core:[['及早抗病毒與疼痛控制可降低慢性化風險（臨床共識；這次未重新核對）','C','—']],
+   drug:[['三環、α2δ 配體（一線）；辣椒素 8% 貼片（FDA 核准）、利多卡因貼片（二線）','A','[2,9]']],
+   non:[['TENS：小型 pilot 顯示部分病人疼痛下降','C','[35]'],['rTMS：次族群反應較好，效果約維持 1–2 個月','B','[23]']],
+   inv:[['背根神經節刺激：3 例個案系列','C','[25]']],
+   invd:[['連續硬膜外止痛（含藥）：回顧性研究緩解率較高','B','[20]'],['周邊神經阻斷','C','[19]']],
+   caution:['硬膜外與神經阻斷屬含藥微侵入，不是純非藥物治療 [19]','DRG 的證據只有 3 位病人，不能外推'] },
+ { k:'cts', name:'腕隧道與壓迫性',
+   lead:'輕至中度先保守治療，嚴重或保守治療失敗者手術。AAOS 與 AAFP 的建議可直接使用，保守治療的整理另見 [10,11,37]。',
+   core:[['手術減壓：長期優於副木（約 4 人治療 1 人受益）；開放與內視鏡同樣有效；嚴重（有無力或感覺缺損）者建議手術；術前建議電生理檢查','A','[10,11,12]']],
+   drug:[['NSAIDs、acetaminophen 沒有證據支持；短期口服類固醇可能有短期效果（本次未逐項核對）','C','[10]']],
+   non:[['副木：夜間使用與全天使用一樣有效；中立位優於伸直位','B','[10]'],['神經與肌腱滑動、手法治療：11 項 RCT 優於假治療，確定性低','B','[16]'],['超音波、雷射：AAOS 2016「可能有效」（證據有限）；比較研究顯示改善疼痛與問卷','C','[11,18,34]'],['手術後不需要副木或復健','B','[10]']],
+   inv:[['腕隧道減壓（開放或內視鏡）','A','[10,11]']],
+   invd:[['局部類固醇注射：短期有效，AAOS 2024 指出沒有長期改善；PRP 無長期益處','A','[10,11]']],
+   caution:['先確認診斷（電生理檢查）並排除頸神經根病變與多發性神經病變','洗腎、糖尿病病人常合併多處壓迫與多發性神經病變'] },
+ { k:'trauma', name:'外傷與神經損傷',
+   lead:'重點在「手術時機與選擇」，其餘是復健與輔具。證據多為綜述與病例系列。',
+   core:[['神經修復：斷裂以顯微外膜縫合為標準；有缺損用自體神經移植；短距離缺損可考慮導管；神經轉移縮短再生距離','C','[32]'],['腓神經損傷：減壓、直接修復、移植、神經束轉移與肌腱轉移；預後差異大','C','[31]']],
+   drug:[['神經痛時依第 04 節用藥','A','[2]']],
+   non:[['踝足矯具（AFO）、副木與步態訓練','B','[31]'],['阻力訓練與功能性運動','C','[31]']],
+   inv:[['神經修復、移植、轉移、肌腱轉移、減壓','C','[31,32]']],
+   invd:[],
+   caution:['手術後仍常需輔具與長期復健；病人要被告知預後變異大 [31]','具體恢復百分比我無法核實'] },
+ { k:'imm', name:'免疫性（CIDP／GBS）',
+   lead:'這類病因有明確的病因治療，而且是「可治療」的周邊神經病變，鑑別很重要。',
+   core:[['CIDP：IVIG 或類固醇一線；血漿置換為替代 [EAN/PNS]','A','[13]'],['皮下 efgartigimod（FDA 2024-06）：ADHERE 試驗降低復發風險','A','[14]'],['GBS：IVIG 或血漿置換（一般共識；這次未重新核對）','C','—']],
+   drug:[['疼痛症狀依第 04 節用藥','A','[2]']],
+   non:[['復健與運動：支持性（專家意見）','C','—']],
+   inv:[],
+   invd:[['IVIG、血漿置換、類固醇等：病因治療，屬含藥或輸注治療','A','[13]']],
+   caution:['這類病人要儘早找神經專科；疼痛藥物不能取代免疫治療','治療反應與復發要追蹤（CIDP）'] },
+ { k:'hatt', name:'遺傳性（hATTR、CMT）',
+   lead:'近年最大的進展是 hATTR 多發性神經病變的基因靜默治療；CMT 則仍以支持性治療為主。',
+   core:[['hATTR：patisiran、vutrisiran（FDA 2022）、eplontersen（FDA 2023-12）等基因靜默治療，針對病因而非疼痛','A','[15]'],['CMT：目前沒有核准的疾病修飾治療（一般共識；這次未重新核對）','C','—']],
+   drug:[['疼痛症狀依第 04 節用藥；避免神經毒性藥物（專家意見）','C','[2]']],
+   non:[['復健、踝足矯具、平衡訓練','C','—']],
+   inv:[['CMT 足部畸形的矯正手術（專家意見）','C','—']],
+   invd:[['hATTR：皮下或靜脈注射的基因靜默藥物','A','[15]']],
+   caution:['hATTR 要及早診斷並評估心臟與自主神經；這些藥物針對病程，不是止痛藥'] }
+];
+
+/* 測驗 */
+const QUIZ = [
+ {q:'依 NeuPSIG 2025，下列何者屬於神經病理性疼痛的「一線強推薦」藥物？',
+  o:['三環抗憂鬱劑、α2δ 配體（gabapentin、pregabalin、mirogabalin）與 SNRI','鴉片類與大麻類','辣椒素貼片與利多卡因貼片','rTMS 與肉毒桿菌毒素'], a:0,
+  e:'二線弱推薦是辣椒素 8% 貼片與利多卡因貼片；三線弱推薦是肉毒桿菌毒素 A、rTMS 與鴉片類。'},
+ {q:'AAN 2022 對痛性糖尿病多發性神經病變使用鴉片類的建議是？',
+  o:['一線推薦','不建議（包含 tramadol、tapentadol）','只在夜間使用','只要疼痛下降 30% 就建議'], a:1,
+  e:'NeuPSIG 2025 則把鴉片類放在三線弱推薦，兩份指引立場不同，要依個案與地區規範取捨。'},
+ {q:'關於 SENZA-PDN（10 kHz 脊髓電刺激）的解讀，下列何者最恰當？',
+  o:['雙盲、無廠商贊助，證據最強','3 個月反應率 79% 對 5%，但為開放標籤、廠商贊助，對照組多數後來交叉','證實 SCS 優於所有藥物','與 TENS 完全相同'], a:1,
+  e:'它是目前最有力的 SCS 隨機試驗，但開放標籤與廠商贊助是重要限制；FDA 已核准此用途。'},
+ {q:'ASCO 2020 對預防 CIPN 的建議是？',
+  o:['建議 duloxetine 預防','沒有任何藥物可建議用於預防；duloxetine 只用於已發生的疼痛性 CIPN','建議針灸預防','建議乙醯左旋肉鹼預防'], a:1,
+  e:'STOP 試驗（2024）顯示運動可能降低發生率，但指引（2020）早於此試驗，尚未納入。'},
+ {q:'STOP 試驗中，各組 CIPN 發生率為何？',
+  o:['感覺運動訓練 30.0%、全身振動 41.2%、常規照護 70.6%','三組都約 50%','運動組高於常規組','只有全身振動有效'], a:0,
+  e:'158 位接受 oxaliplatin 或 vinca 的病人；化療減量與死亡率是次要或探索性終點，不宜當主要結論。'},
+ {q:'腕隧道症候群的保守治療，下列何者符合 AAOS 與 AAFP 的整理？',
+  o:['類固醇注射有長期改善','夜間副木與全天副木效果相當；類固醇注射沒有長期改善；手術長期優於副木','手術後必須長期副木','NSAIDs 是第一線'], a:1,
+  e:'AAOS 2024 指出類固醇注射沒有長期改善，PRP 也無長期益處；手術後不需要副木。'},
+ {q:'「經耳迷走神經刺激（taVNS）」的侵入程度該如何判斷？',
+  o:['一律是微侵入','依電極型式：體表電極是非侵入，針刺式才是微侵入','一律是侵入性手術','與電極無關'], a:1,
+  e:'分類要看實際使用的電極與是否破皮；不能只依名稱判斷。'},
+ {q:'下列哪一類屬於「含藥的微侵入」，不能算純非藥物治療？',
+  o:['TENS','神經阻斷與連續硬膜外止痛','運動訓練','光生物調節'], a:1,
+  e:'神經阻斷、硬膜外止痛、鞘內輸注都含局部麻醉藥、類固醇或鴉片類藥物。'}
+];
+
+/* ============ 程式 ============ */
+(function(){
+  var tabs = document.getElementById('tabs'), panels = document.getElementById('panels');
+  function badge(g){ return '<span class="badge g-' + g.toLowerCase() + '">' + g + '</span>'; }
+  function lane(cls, title, items){
+    if(!items || !items.length) return '';
+    return '<div class="lane ' + cls + '"><h6>' + title + '</h6><ul>' + items.map(function(it){
+      return '<li><b>' + it[0] + '</b>' + badge(it[1]) + ' <span class="r">' + it[2] + '</span></li>';
+    }).join('') + '</ul></div>';
+  }
+  ET.forEach(function(d, i){
+    var b = document.createElement('button');
+    b.className = 'tab'; b.type = 'button'; b.setAttribute('role','tab'); b.textContent = d.name;
+    b.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
+    tabs.appendChild(b);
+    var p = document.createElement('div');
+    p.className = 'panel' + (i === 0 ? ' show' : ''); p.setAttribute('role','tabpanel');
+    p.innerHTML = '<h3>' + d.name + '</h3><p class="lead">' + d.lead + '</p>' +
+      '<div class="lanes">' +
+        lane('l-core','病因與病程治療', d.core) + lane('l-drug','藥物（口服／外用）', d.drug) +
+        lane('l-non','非侵入・無藥', d.non) + lane('l-inv','侵入・無藥', d.inv) + lane('l-invd','含藥・微侵入或注射', d.invd) +
+      '</div>' +
+      '<div class="cautions"><b>注意事項</b><ul>' + d.caution.map(function(c){ return '<li>' + c + '</li>'; }).join('') + '</ul></div>';
+    panels.appendChild(p);
+    b.addEventListener('click', function(){
+      tabs.querySelectorAll('.tab').forEach(function(t){ t.setAttribute('aria-selected','false'); });
+      panels.querySelectorAll('.panel').forEach(function(x){ x.classList.remove('show'); });
+      b.setAttribute('aria-selected','true'); p.classList.add('show');
+    });
+  });
+
+  var box = document.getElementById('quizBox'), sc = document.getElementById('score'), right = 0, done = 0;
+  QUIZ.forEach(function(q, qi){
+    var c = document.createElement('div'); c.className = 'qcard';
+    c.innerHTML = '<h5><span>Q' + (qi+1) + '</span>' + q.q + '</h5><div class="o"></div><div class="exp"><b>解析：</b>' + q.e + '</div>';
+    var o = c.querySelector('.o');
+    q.o.forEach(function(t, oi){
+      var bt = document.createElement('button'); bt.className = 'qopt'; bt.type = 'button'; bt.textContent = t;
+      bt.addEventListener('click', function(){
+        if(c.classList.contains('done')) return;
+        c.classList.add('done');
+        var all = o.querySelectorAll('.qopt'); all[q.a].classList.add('ok');
+        if(oi !== q.a){ bt.classList.add('no'); } else { right++; }
+        done++; sc.textContent = '目前：答對 ' + right + ' / ' + done + '（共 ' + QUIZ.length + ' 題）';
+      });
+      o.appendChild(bt);
+    });
+    box.appendChild(c);
+  });
+})();
+</script>
+</body>
+</html>

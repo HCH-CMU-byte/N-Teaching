@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="nt:category" content="neuromuscular">
+<meta name="nt:label" content="Neuropathy by Etiology">
+<meta name="nt:icon" content="🧬">
+<meta name="nt:summary" content="依病因的周邊神經病變治療：糖尿病、化療（含冷凍與壓迫預防）、帶狀皰疹（含疫苗）、腕隧道（含超音波導引注射）、免疫性、遺傳性與外傷性神經病變的預防、病因治療與症狀控制。">
+<meta name="nt:tags" content="帶狀皰疹疫苗, 化療神經病變, 腕隧道, CIDP, hATTR">
+<meta name="nt:order" content="8">
+<meta name="nt:updated" content="2026-11-18">
+<title>依病因的周邊神經病變治療｜HCH-FYH Neurology</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700;900&family=Noto+Sans+TC:wght@400;500;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* 色票：與首頁（index.html）同一組深色色票 */
+:root{
+  --bg:#0d1117; --bg-card:#161b22; --bg-hover:#1c2128;
+  --border:rgba(255,255,255,.10); --border-strong:rgba(255,255,255,.20);
+  --text:#e6edf3; --dim:#8b949e; --faint:#6e7681;
+  --amber:#e3b341; --blue:#58a6ff; --green:#39d353; --red:#f0616f; --purple:#bc8cff; --teal:#2dd4bf;
+  --amber-bg:rgba(227,179,65,.10); --blue-bg:rgba(88,166,255,.10); --green-bg:rgba(57,211,83,.10);
+  --red-bg:rgba(240,97,111,.10); --purple-bg:rgba(188,140,255,.10); --teal-bg:rgba(45,212,191,.10);
+  --serif:'Noto Serif TC',serif; --sans:'Noto Sans TC',sans-serif; --mono:'IBM Plex Mono',monospace;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth; scroll-padding-top:64px;}
+body{margin:0; background:var(--bg); color:var(--text); font-family:var(--sans); line-height:1.75; -webkit-font-smoothing:antialiased;}
+a{color:var(--blue);}
+.wrap{max-width:920px; margin:0 auto; padding:0 24px;}
+.wide{max-width:1100px; margin:0 auto; padding:0 24px;}
+
+.topnav{position:sticky; top:0; z-index:100; background:rgba(13,17,23,.94); backdrop-filter:blur(8px); border-bottom:1px solid var(--border); padding:8px 28px;}
+.topnav .links{display:flex; gap:2px; max-width:1100px; margin:0 auto; overflow-x:auto; scrollbar-width:none;}
+.topnav a{color:var(--dim); text-decoration:none; font-size:.84rem; padding:6px 12px; border-radius:6px; white-space:nowrap;}
+.topnav a:hover{background:var(--bg-hover); color:var(--text);}
+
+.hero{padding:64px 24px 44px; border-bottom:1px solid var(--border); background:radial-gradient(900px 300px at 10% -10%, rgba(45,212,191,.12), transparent 60%), radial-gradient(700px 260px at 100% 0, rgba(188,140,255,.10), transparent 60%);}
+.hero-in{max-width:920px; margin:0 auto;}
+.eyebrow{font-family:var(--mono); font-size:.76rem; letter-spacing:.1em; text-transform:uppercase; color:var(--teal); display:flex; align-items:center; gap:10px; margin-bottom:16px;}
+.eyebrow::before{content:""; width:26px; height:1px; background:var(--teal);}
+.hero h1{font-family:var(--serif); font-weight:900; font-size:clamp(1.6rem,4vw,2.4rem); line-height:1.38; margin:0 0 16px;}
+.hero p.lede{color:var(--dim); font-size:1.02rem; max-width:68ch; margin:0 0 26px;}
+.stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:14px;}
+.stat{background:var(--bg-card); border:1px solid var(--border); border-radius:12px; padding:16px 18px;}
+.stat b{display:block; font-family:var(--mono); font-size:1.5rem; font-weight:600; line-height:1.2;}
+.stat span{font-size:.82rem; color:var(--dim);}
+
+section.block{padding:54px 0; border-bottom:1px solid var(--border);}
+.label{font-family:var(--mono); font-size:.76rem; letter-spacing:.08em; text-transform:uppercase; color:var(--teal); margin-bottom:10px; display:flex; gap:10px; align-items:center;}
+.label .n{background:var(--teal-bg); color:var(--teal); border:1px solid rgba(45,212,191,.3); border-radius:6px; padding:1px 8px;}
+h2{font-family:var(--serif); font-size:clamp(1.3rem,2.6vw,1.8rem); margin:0 0 10px; font-weight:800;}
+h3{font-family:var(--serif); font-size:1.15rem; margin:34px 0 10px;}
+p.intro{color:var(--dim); max-width:72ch; margin:0 0 26px;}
+p{margin:0 0 12px;} ul{padding-left:20px; margin:6px 0 12px;} li{margin-bottom:4px;}
+
+.grid{display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(260px,1fr));}
+.card{background:var(--bg-card); border:1px solid var(--border); border-radius:12px; padding:20px; border-top:3px solid var(--c,var(--blue));}
+.card h4{margin:0 0 8px; font-family:var(--serif); font-size:1.02rem; line-height:1.5;}
+.card p,.card li{font-size:.9rem; color:var(--dim);} .card p:last-child{margin-bottom:0;}
+.card .foot{margin-top:12px; padding-top:10px; border-top:1px dashed var(--border); font-family:var(--mono); font-size:.72rem; color:var(--faint); display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;}
+.c-blue{--c:var(--blue);} .c-amber{--c:var(--amber);} .c-green{--c:var(--green);} .c-red{--c:var(--red);} .c-purple{--c:var(--purple);} .c-teal{--c:var(--teal);}
+.badge{display:inline-block; font-family:var(--mono); font-size:.68rem; font-weight:600; padding:2px 9px; border-radius:999px; white-space:nowrap;}
+.g-a{background:var(--green-bg); color:var(--green); border:1px solid rgba(57,211,83,.3);}
+.g-b{background:var(--amber-bg); color:var(--amber); border:1px solid rgba(227,179,65,.3);}
+.g-c{background:var(--red-bg); color:var(--red); border:1px solid rgba(240,97,111,.3);}
+.callout{border-radius:12px; padding:16px 18px; margin:18px 0; font-size:.92rem; border:1px solid var(--border); background:var(--bg-card);}
+.callout h5{margin:0 0 6px; font-size:.92rem;} .callout p:last-child{margin:0;} .callout ul{margin-bottom:0;}
+.callout.red{background:var(--red-bg); border-color:rgba(240,97,111,.3);}
+.callout.amber{background:var(--amber-bg); border-color:rgba(227,179,65,.3);}
+.callout.green{background:var(--green-bg); border-color:rgba(57,211,83,.3);}
+.callout.blue{background:var(--blue-bg); border-color:rgba(88,166,255,.3);}
+
+.check{background:#0a0e13; border:1px solid var(--border-strong); border-radius:16px; padding:22px 24px 8px;}
+.check h3{margin:0 0 6px;} .check .sub{color:var(--dim); font-size:.88rem; margin:0 0 16px;}
+.row{font-family:var(--mono); font-size:.82rem; line-height:1.85; border-top:1px solid var(--border); padding:14px 0;}
+.row div{display:flex; gap:10px; padding:2px 0;} .row .m{flex-shrink:0; width:14px;}
+.row .old{color:var(--faint);} .row .old .t{text-decoration:line-through; text-decoration-color:rgba(240,97,111,.6);} .row .old .m{color:var(--red);}
+.row .new{color:#d3ecdc;} .row .new .m{color:var(--green);}
+.row .src{color:var(--faint); font-size:.74rem; padding-left:24px;}
+details.fold{border-top:1px solid var(--border); padding:12px 0; font-size:.88rem;}
+details.fold summary{cursor:pointer; font-weight:600;} details.fold ul{color:var(--dim); font-size:.86rem;}
+
+.tw{overflow-x:auto; border:1px solid var(--border); border-radius:12px; background:var(--bg-card);}
+table{width:100%; border-collapse:collapse; font-size:.86rem; min-width:700px;}
+th,td{padding:11px 14px; border-bottom:1px solid var(--border); text-align:left; vertical-align:top;}
+th{font-family:var(--mono); font-size:.72rem; text-transform:uppercase; letter-spacing:.05em; color:var(--faint); background:rgba(255,255,255,.02);}
+tr:last-child td{border-bottom:none;} td{color:var(--dim);} td:first-child{color:var(--text); font-weight:500;}
+
+/* 分類矩陣 */
+.mx td.cell{vertical-align:top; font-size:.84rem;} .mx td.cell ul{margin:0; padding-left:16px;} .mx td.cell li{margin-bottom:2px;}
+.mx th.col-d{color:var(--purple);} .mx th.col-n{color:var(--teal);}
+.mx td.d{background:rgba(188,140,255,.05);} .mx td.n{background:rgba(45,212,191,.05);}
+
+/* 病因分頁 */
+.tabs{display:flex; flex-wrap:wrap; gap:8px; margin:6px 0 16px;}
+.tab{font-family:var(--sans); font-size:.88rem; color:var(--dim); background:var(--bg-card); border:1px solid var(--border); border-radius:10px; padding:9px 15px; cursor:pointer;}
+.tab:hover{border-color:var(--teal);} .tab[aria-selected="true"]{color:var(--text); border-color:var(--teal); background:var(--teal-bg);}
+.panel{display:none; background:var(--bg-card); border:1px solid var(--border-strong); border-radius:16px; padding:22px;} .panel.show{display:block;}
+.panel h3{margin:0 0 6px;} .panel .lead{color:var(--dim); font-size:.92rem; margin-bottom:14px;}
+.lanes{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; margin:12px 0;}
+.lane{background:var(--bg); border:1px solid var(--border); border-radius:12px; padding:14px 16px; border-top:3px solid var(--lc,var(--blue));}
+.lane h6{margin:0 0 8px; font-family:var(--mono); font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; color:var(--lc,var(--blue));}
+.lane ul{margin:0; padding-left:0; list-style:none;} .lane li{font-size:.85rem; color:var(--dim); margin-bottom:8px; padding-left:0;}
+.lane li b{color:var(--text);} .lane li .badge{margin-left:6px;} .lane li .r{color:var(--faint); font-family:var(--mono); font-size:.72rem;}
+.l-core{--lc:var(--green);} .l-drug{--lc:var(--purple);} .l-non{--lc:var(--teal);} .l-inv{--lc:var(--blue);} .l-invd{--lc:var(--amber);}
+.cautions{background:var(--red-bg); border:1px solid rgba(240,97,111,.3); border-radius:12px; padding:12px 16px; font-size:.86rem; color:var(--dim); margin-top:12px;}
+.cautions b{color:var(--text);} .cautions ul{margin:4px 0 0;}
+
+.qcard{background:var(--bg-card); border:1px solid var(--border); border-radius:14px; padding:20px; margin-bottom:14px;}
+.qcard h5{margin:0 0 12px; font-size:.97rem; font-weight:500; line-height:1.65;} .qcard h5 span{font-family:var(--mono); color:var(--teal); margin-right:8px;}
+.qopt{display:block; width:100%; text-align:left; font-family:var(--sans); font-size:.9rem; color:var(--text); background:var(--bg); border:1px solid var(--border); border-radius:10px; padding:10px 14px; margin-bottom:8px; cursor:pointer;}
+.qopt:hover{border-color:var(--teal);} .qopt.ok{border-color:var(--green); background:var(--green-bg);} .qopt.no{border-color:var(--red); background:var(--red-bg);}
+.exp{display:none; margin-top:10px; font-size:.88rem; color:var(--dim); border-left:3px solid var(--green); padding:8px 14px; background:var(--bg);} .qcard.done .exp{display:block;}
+.score{font-family:var(--mono); font-size:.85rem; color:var(--dim);}
+
+ol.refs{list-style:none; counter-reset:r; padding:0; font-size:.84rem; color:var(--dim);}
+ol.refs li{counter-increment:r; position:relative; padding:9px 0 9px 38px; border-bottom:1px dashed var(--border);}
+ol.refs li::before{content:"["counter(r)"]"; position:absolute; left:0; font-family:var(--mono); color:var(--teal); font-size:.78rem;}
+.st{font-family:var(--mono); font-size:.64rem; margin-left:8px; padding:1px 7px; border-radius:999px;}
+.st.v{background:var(--green-bg); color:var(--green);} .st.u{background:var(--amber-bg); color:var(--amber);}
+
+footer{padding:34px 24px; color:var(--faint); font-size:.85rem; border-top:1px solid var(--border);}
+footer .wrap{display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;}
+:focus-visible{outline:3px solid var(--teal); outline-offset:2px;}
+@media (prefers-reduced-motion:reduce){*{transition:none !important; scroll-behavior:auto !important;}}
+@media print{.topnav{display:none;} .panel{display:block !important; page-break-inside:avoid;}}
+.linkbar{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 22px;}
+.linkbar a{font-size:.84rem; text-decoration:none; color:var(--dim); background:var(--bg-card); border:1px solid var(--border); border-radius:999px; padding:6px 14px;}
+.linkbar a:hover{border-color:var(--teal); color:var(--text);} .linkbar a.cur{border-color:var(--teal); color:var(--teal); background:var(--teal-bg);}
+.tool{background:var(--bg-card); border:1px solid var(--border-strong); border-radius:16px; padding:22px;}
+.tool .qs{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px;}
+.tool label{display:block; font-family:var(--mono); font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; color:var(--teal); margin-bottom:6px;}
+.tool select{width:100%; font-family:var(--sans); font-size:.9rem; color:var(--text); background:var(--bg); border:1px solid var(--border); border-radius:10px; padding:10px 12px;}
+.out{margin-top:18px; display:grid; gap:12px;}
+.out .box{background:var(--bg); border:1px solid var(--border); border-radius:12px; padding:14px 16px; font-size:.9rem;}
+.out .box h6{margin:0 0 6px; font-family:var(--mono); font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; color:var(--faint);} .out .box ul{margin:0; color:var(--dim);}
+.out .title{font-family:var(--serif); font-size:1.15rem; margin:0; display:flex; gap:10px; align-items:center; flex-wrap:wrap;}
+</style>
+</head>
+<body>
+<script src="assets/site-header.js"></script>
+
+<nav class="topnav" aria-label="本頁章節"><div class="links"><a href="#check">證據說明</a><a href="#map">總覽</a><a href="#dpn">糖尿病</a><a href="#cipn">化療</a><a href="#phn">帶狀皰疹</a><a href="#cts">腕隧道</a><a href="#immune">免疫性</a><a href="#hatt">遺傳性</a><a href="#quiz">自我測驗</a><a href="#refs">參考文獻</a></div></nav>
+
+<header class="hero">
+  <div class="hero-in">
+    <div class="eyebrow">Neuromuscular · Peripheral Neuropathy · Etiology-specific</div>
+    <h1>依病因的周邊神經病變治療：預防、病因治療與症狀控制</h1>
+    <p class="lede">疼痛藥物只控制症狀；真正改變病程的，常是病因與預防措施。本頁依病因整理：糖尿病、化療、帶狀皰疹（含疫苗）、壓迫性（含超音波導引注射）、免疫性、遺傳性與外傷性神經病變，每項都標示證據強度與限制。</p>
+    <div class="stats">
+      <div class="stat"><b>97.2% / 89.8%</b><span>重組帶狀皰疹疫苗對帶狀皰疹的保護效力（≥50 歲／≥70 歲）[9,10]</span></div>
+      <div class="stat"><b>RR 0.50</b><span>壓迫療法預防化療神經病變的統合分析（4 個 RCT，確定性中低）[6]</span></div>
+      <div class="stat"><b>92%</b><span>CIDP 的 IVIG 2 g/kg 維持劑量反應率（ProCID，只有與 0.5 g/kg 的差異顯著）[19]</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="block" id="check">
+  <div class="wrap">
+    <div class="linkbar" aria-label="周邊神經病變治療系列"><a href="peripheral-neuropathy-treatment_nm.html">全覽</a><a href="neuropathy-drug-therapy_nm.html">藥物治療</a><a href="neuropathy-neuromodulation-intervention_nm.html">神經調控與介入</a><a href="neuropathy-etiology-specific_nm.html" class="cur">依病因深入</a></div>
+    <div class="label"><span class="n">01</span>證據說明</div>
+    <h2>幾個容易混淆的重點</h2>
+    <p class="intro">引用年份政策：以 2016–2026 的神經科與疼痛科指引、系統性回顧與隨機試驗為主；較早的經典研究只在必要時引用並標示。台灣的給付與接種資訊我沒有查到明確的官方文件，頁面直接標明。</p>
+    <div class="check">
+      <h3>查核紀錄</h3><p class="sub">7 項；另列無法核實的清單。</p>
+      <div class="row">
+        <div class="old"><span class="m">−</span><span class="t">化療神經病變的預防：冷凍手套與壓迫「都有效」</span></div>
+        <div class="new"><span class="m">+</span><span>兩者證據不同：冷凍手套統合分析（7 個試驗、372 人）對神經病變沒有顯著差異（RR 0.94，0.85–1.02），品質低；壓迫療法統合分析（4 個 RCT、442 人）RR 0.50（0.33–0.76），確定性中低；POLAR 試驗（2025）冷卻組 29% 對 50%、壓迫組 24% 對 38%，但為單中心、無盲、病人自己兩隻手比較，且排除糖尿病與既有神經病變</span></div>
+        <div class="src">[5,6,7]</div>
+      </div>
+      <div class="row">
+        <div class="old"><span class="m">−</span><span class="t">運動可預防化療神經病變，已是指引建議</span></div>
+        <div class="new"><span class="m">+</span><span>STOP 試驗（158 人）發生率 30.0%（感覺運動訓練）、41.2%（全身振動）對 70.6%（常規照護）；但 ASCO 2020 指引早於此試驗，仍沒有任何預防措施的推薦，ESMO 2020 也僅有有限的建議</span></div>
+        <div class="src">[3,4,8]</div>
+      </div>
+      <div class="row">
+        <div class="old"><span class="m">−</span><span class="t">帶狀皰疹疫苗可以預防帶狀皰疹，但對神經痛沒有保護</span></div>
+        <div class="new"><span class="m">+</span><span>重組帶狀皰疹疫苗（RZV）在 ZOE-50 試驗對帶狀皰疹的保護效力 97.2%；ZOE-70 為 89.8%（兩試驗 ≥70 歲合併 91.3%）；對帶狀皰疹後神經痛的保護效力約 88–91%。美國 ACIP 建議 ≥50 歲成人接種</span></div>
+        <div class="src">Lal 2015 [9]；Cunningham 2016 [10]；[11]</div>
+      </div>
+      <div class="row">
+        <div class="old"><span class="m">−</span><span class="t">超音波導引的類固醇注射比較好，可以長期改善腕隧道症候群</span></div>
+        <div class="new"><span class="m">+</span><span>統合分析顯示超音波導引在症狀與功能的短期改善優於盲打（SMD 約 −0.4～−0.8），也較不易傷到神經；但 AAOS 2024 指出類固醇注射沒有長期改善。5% 葡萄糖水（D5W）水分離術前景可期，但證據仍有限</span></div>
+        <div class="src">[12,13,14,15,16,17]</div>
+      </div>
+      <div class="row">
+        <div class="old"><span class="m">−</span><span class="t">CIDP 的 IVIG 劑量越高越好</span></div>
+        <div class="new"><span class="m">+</span><span>ProCID（142 人）：誘導劑量 2 g/kg 後，維持 0.5／1.0／2.0 g/kg 每 3 週，反應率 65%／80%／92%，只有 0.5 對 2.0 的差異顯著；頭痛隨劑量增加（2.9%／14.5%／23.7%）。劑量要依個別反應調整，不是一律最高</span></div>
+        <div class="src">[19]</div>
+      </div>
+      <div class="row">
+        <div class="old"><span class="m">−</span><span class="t">hATTR 基因靜默藥物是治療疼痛的藥</span></div>
+        <div class="new"><span class="m">+</span><span>它們針對病因（減少變異甲狀腺素蛋白的產生），延緩神經病變進展，不是止痛藥。FDA：patisiran（2018）、vutrisiran（2022）、eplontersen（2023-12）</span></div>
+        <div class="src">[21]</div>
+      </div>
+      <div class="row">
+        <div class="old"><span class="m">−</span><span class="t">周邊神經病變都有疾病修飾治療</span></div>
+        <div class="new"><span class="m">+</span><span>只有部分病因有：血糖控制（第 1 型預防效果明確、第 2 型較小）、免疫性神經病變的免疫治療、hATTR 的基因靜默治療。CMT 目前沒有核准的疾病修飾治療（一般共識，這次沒有重新逐項核對）</span></div>
+        <div class="src">[2,18,21]</div>
+      </div>
+      <details class="fold"><summary>無法核實、請保守引用（點開）</summary>
+        <ul>
+          <li>台灣疾管署對重組帶狀皰疹疫苗的建議對象與健保給付；台灣對 IVIG、hATTR 藥物與 ADHERE 試驗藥物的給付規定</li>
+          <li>GBS 的標準治療（IVIG 或血漿置換）、急性帶狀皰疹早期抗病毒藥物的時機與預防慢性疼痛的效益：屬一般共識，這次沒有重新核對</li>
+          <li>神經導管適用長度、腓神經手術後的恢復百分比（Carlson Strother 2023、Houschyar 2016 的細節）</li>
+        </ul>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="map">
+  <div class="wrap">
+    <div class="label"><span class="n">02</span>總覽</div>
+    <h2>病因別：預防與病因治療、症狀治療</h2>
+    <div class="tw"><table>
+      <thead><tr><th>病因</th><th>預防與病因治療</th><th>症狀治療</th><th>證據</th></tr></thead>
+      <tbody>
+        <tr><td>糖尿病</td><td>血糖控制（第 1 型明確、第 2 型較小）、B12 監測、足部照護、運動</td><td>一線藥物（見藥物頁）；SCS（見神經調控頁）</td><td><span class="badge g-a">A</span> [1,2]</td></tr>
+        <tr><td>化療引起（CIPN）</td><td>運動（STOP）、壓迫／冷卻（初步）；與腫瘤團隊討論劑量</td><td>duloxetine</td><td><span class="badge g-b">B</span> [3,4,6,7]</td></tr>
+        <tr><td>帶狀皰疹後神經痛</td><td>重組帶狀皰疹疫苗</td><td>一線藥物、辣椒素與利多卡因貼片</td><td><span class="badge g-a">A</span> [9,10]</td></tr>
+        <tr><td>腕隧道與壓迫性</td><td>副木、手術減壓；超音波導引注射（短期）</td><td>—</td><td><span class="badge g-a">A</span> [12,13]</td></tr>
+        <tr><td>免疫性（CIDP／GBS）</td><td>IVIG、類固醇、血漿置換；efgartigimod</td><td>依症狀用藥</td><td><span class="badge g-a">A</span> [18,19,20]</td></tr>
+        <tr><td>遺傳性 hATTR</td><td>基因靜默治療</td><td>依症狀用藥</td><td><span class="badge g-a">A</span> [21]</td></tr>
+        <tr><td>外傷性</td><td>神經修復、移植、轉移、減壓</td><td>AFO、復健、依症狀用藥</td><td><span class="badge g-c">C</span> [24,25]</td></tr>
+        <tr><td>洗腎病人的手部神經病變</td><td>見專頁</td><td>—</td><td><a href="dialysis-hand-neuropathy_nm.html">洗腎患者的手部神經病變</a></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="block" id="dpn">
+  <div class="wrap">
+    <div class="label"><span class="n">03</span>糖尿病神經病變</div>
+    <h2>延緩病程、保護足部、再控制症狀</h2>
+    <div class="grid">
+      <div class="card c-green"><h4>血糖與生活型態</h4><ul><li>第 1 型：嚴格血糖控制可降低有症狀神經病變；第 2 型效果較小 [2]</li><li>metformin 使用者要定期監測維生素 B12 [2]</li><li>運動、正念、CBT、太極有支持（AAN 2022）[1]</li></ul><div class="foot"><span>指引與回顧</span><span>[1,2] <span class="badge g-a">A</span></span></div></div>
+      <div class="card c-amber"><h4>不建議或證據不足</h4><ul><li>alpha-lipoic acid、乙醯左旋肉鹼、針灸、肉毒桿菌毒素：AAFP 2024 認為尚需更多研究</li><li>沒有任何治療能逆轉已損傷的神經 [2]</li></ul><div class="foot"><span>證據不足</span><span>[2]</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="cipn">
+  <div class="wrap">
+    <div class="label"><span class="n">04</span>化療引起的神經病變</div>
+    <h2>預防措施的證據比較</h2>
+    <div class="tw"><table>
+      <thead><tr><th>措施</th><th>證據</th><th>限制</th></tr></thead>
+      <tbody>
+        <tr><td>感覺運動訓練／全身振動（STOP）</td><td>158 人：發生率 30.0%／41.2% 對 70.6% [4]</td><td>運動難以盲化；ASCO 2020 尚未納入 [3]</td></tr>
+        <tr><td>冷凍手套</td><td>統合分析 7 個試驗、372 人：RR 0.94（0.85–1.02），不顯著 [5]</td><td>品質低；研究設計異質</td></tr>
+        <tr><td>壓迫療法</td><td>統合分析 4 個 RCT、442 人：RR 0.50（0.33–0.76）[6]</td><td>確定性中低</td></tr>
+        <tr><td>冷卻或壓迫（POLAR）</td><td>≥2 級神經病變：冷卻 29% 對 50%；壓迫 24% 對 38% [7]</td><td>單中心、無盲、同一病人兩手比較；排除糖尿病與既有神經病變</td></tr>
+        <tr><td>藥物預防</td><td>ASCO：沒有任何藥物可建議用於預防 [3]</td><td>—</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout green"><h5>已發生的疼痛</h5><p>duloxetine 是 ASCO 2020 唯一建議用於疼痛性 CIPN 的藥物（中等證據）；CrCl &lt;30 避免使用，詳見<a href="neuropathy-drug-therapy_nm.html">藥物頁</a> [3]。</p></div>
+  </div>
+</section>
+
+<section class="block" id="phn">
+  <div class="wrap">
+    <div class="label"><span class="n">05</span>帶狀皰疹與帶狀皰疹後神經痛</div>
+    <h2>預防優於治療：重組帶狀皰疹疫苗（RZV）</h2>
+    <div class="grid">
+      <div class="card c-blue"><h4>疫苗效力</h4><ul><li>ZOE-50（≥50 歲）：對帶狀皰疹 97.2% [9]</li><li>ZOE-70（≥70 歲）：89.8%；兩試驗 ≥70 歲合併 91.3% [10]</li><li>對帶狀皰疹後神經痛的保護效力約 88–91% [10]</li></ul><div class="foot"><span>兩個大型隨機試驗</span><span>[9,10] <span class="badge g-a">A</span></span></div></div>
+      <div class="card c-blue"><h4>接種建議</h4><ul><li>美國 ACIP：≥50 歲成人接種兩劑；免疫低下成人另有建議 [11]</li><li>台灣的建議對象與費用（多為自費）請查疾管署與院內資訊；我沒有查到明確的官方文件</li></ul><div class="foot"><span>國外指引</span><span>[11]</span></div></div>
+      <div class="card c-amber"><h4>已發生後</h4><p>一線藥物、辣椒素 8% 貼片與利多卡因貼片；難治者見<a href="neuropathy-neuromodulation-intervention_nm.html">神經調控與介入頁</a>。早期抗病毒藥物與急性疼痛的控制屬一般共識，這次沒有重新核對。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="cts">
+  <div class="wrap">
+    <div class="label"><span class="n">06</span>腕隧道與壓迫性神經病變</div>
+    <h2>保守治療、手術與超音波導引注射</h2>
+    <div class="grid">
+      <div class="card c-green"><h4>基礎治療</h4><ul><li>夜間副木與全天副木一樣有效；中立位優於伸直位 [12,13]</li><li>手術減壓長期優於副木；開放與內視鏡同樣有效；嚴重者建議手術 [12,13]</li><li>手術前建議電生理檢查 [13]</li></ul><div class="foot"><span>AAFP 2024／AAOS</span><span>[12,13] <span class="badge g-a">A</span></span></div></div>
+      <div class="card c-amber"><h4>超音波導引類固醇注射</h4><ul><li>統合分析：症狀與功能的短期改善優於盲打（SMD 約 −0.4～−0.8），神經損傷風險較低 [14,16]</li><li>20 個比較研究的回顧：高劑量優於低劑量；D5W 水分離術優於對照，高容量優於低容量 [15]</li><li><b>限制</b>：都是短期結果；AAOS 2024 指出類固醇注射沒有長期改善 [13]</li></ul><div class="foot"><span>含藥微侵入；短期</span><span>[13–16] <span class="badge g-b">B</span></span></div></div>
+      <div class="card c-purple"><h4>D5W 水分離術</h4><p>以 5% 葡萄糖水在超音波導引下分離神經與周圍組織；2026 年回顧認為最成熟的仍是類固醇注射，D5W 前景可期，但仍需要更多高品質試驗 [17]。</p><div class="foot"><span>新興做法</span><span>[17] <span class="badge g-c">C</span></span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="immune">
+  <div class="wrap">
+    <div class="label"><span class="n">07</span>免疫性神經病變</div>
+    <h2>CIDP、GBS：可治療的神經病變</h2>
+    <div class="grid">
+      <div class="card c-green"><h4>CIDP：一線治療</h4><ul><li>EAN/PNS 指引：IVIG 或類固醇為一線，血漿置換為替代 [18]</li><li>ProCID：誘導 2 g/kg 後，維持量 0.5／1.0／2.0 g/kg 每 3 週，反應率 65%／80%／92%；頭痛隨劑量增加 [19]</li></ul><div class="foot"><span>指引＋隨機試驗</span><span>[18,19] <span class="badge g-a">A</span></span></div></div>
+      <div class="card c-blue"><h4>新選項</h4><ul><li>皮下 efgartigimod alfa/hyaluronidase：FDA 2024-06 核准用於 CIDP；ADHERE 試驗降低復發風險 [20]</li></ul><div class="foot"><span>2024 核准</span><span>[20] <span class="badge g-a">A</span></span></div></div>
+      <div class="card c-amber"><h4>GBS</h4><p>標準治療是 IVIG 或血漿置換，加上支持性照護與復健（一般共識；這次沒有重新逐項核對）。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="hatt">
+  <div class="wrap">
+    <div class="label"><span class="n">08</span>遺傳性神經病變</div>
+    <h2>hATTR 多發性神經病變與 CMT</h2>
+    <div class="grid">
+      <div class="card c-green"><h4>hATTR：基因靜默治療</h4><ul><li>patisiran（FDA 2018）、vutrisiran（FDA 2022）、eplontersen（FDA 2023-12）[21]</li><li>針對病因，延緩進展；不是止痛藥</li><li>要及早診斷並評估心臟與自主神經</li></ul><div class="foot"><span>FDA 核准</span><span>[21] <span class="badge g-a">A</span></span></div></div>
+      <div class="card c-blue"><h4>台灣脈絡</h4><ul><li>Ala97Ser 是台灣 hATTR 常見的變異，已有臨床表現的研究 [22]</li><li>治療選項（含肝移植、tafamidis 與基因靜默藥物）的優缺點可見神經科醫師的整理 [23]</li><li>健保給付與可近性我沒有查到明確資料，請查證</li></ul><div class="foot"><span>台灣資料有限</span><span>[22,23]</span></div></div>
+      <div class="card c-purple"><h4>CMT</h4><p>目前沒有核准的疾病修飾治療（一般共識；這次沒有重新逐項核對）；以復健、踝足矯具、足部畸形手術與避免神經毒性藥物為主。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="trauma">
+  <div class="wrap">
+    <div class="label"><span class="n">09</span>外傷與神經損傷</div>
+    <h2>手術選擇與復健</h2>
+    <div class="callout blue"><p>神經修復的原則（縫合、自體移植、神經轉移、短距離缺損可用導管）與腓神經損傷的手術選項（減壓、修復、移植、神經束與肌腱轉移），整理自綜述與病例系列，證據層級為 C；手術後仍常需踝足矯具與長期復健，並告知預後變異大。具體恢復百分比我無法核實 [24,25]。</p></div>
+  </div>
+</section>
+
+<section class="block" id="tool">
+  <div class="wrap">
+    <div class="label"><span class="n">10</span>互動</div>
+    <h2>病因速查（教學用）</h2>
+    <p class="intro">選一個病因，看預防、病因治療與症狀治療的重點。這只是教學整理，不能取代臨床評估。</p>
+    <div class="tool">
+      <div class="qs"><div><label for="qe">病因</label><select id="qe"></select></div></div>
+      <div class="out" id="out" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="quiz">
+  <div class="wrap">
+    <div class="label"><span class="n">11</span>自我檢核</div>
+    <h2>八題觀念測驗</h2>
+    <div id="quizBox"></div>
+    <p class="score" id="score"></p>
+  </div>
+</section>
+
+<section class="block" id="refs" style="border-bottom:none;">
+  <div class="wrap">
+    <div class="label"><span class="n">12</span>參考文獻</div>
+    <h2>References</h2>
+    <p style="font-size:.85rem;color:var(--dim);">「已核對」＝這次回到原文摘要或全文、或權威二手摘要比對過；「引用既有」＝文獻存在，但這次沒有重新比對其中的數字。</p>
+    <ol class="refs">
+      <li>Price R, Smith D, Franklin G, et al. Oral and topical treatment of painful diabetic polyneuropathy: practice guideline update summary (AAN). <em>Neurology</em>. 2022;98(1):31-43. <span class="st v">已核對</span></li>
+      <li>Diabetic peripheral neuropathy: prevention and treatment. <em>Am Fam Physician</em>. 2024（PMID 38574212）. <span class="st v">已核對</span></li>
+      <li>Loprinzi CL, Lacchetti C, Bleeker J, et al. Prevention and management of chemotherapy-induced peripheral neuropathy in survivors of adult cancers: ASCO guideline update. <em>J Clin Oncol</em>. 2020;38:3325-3348. <span class="st v">已核對</span></li>
+      <li>Streckmann F, Elter T, Lehmann HC, et al. Preventive effect of neuromuscular training on chemotherapy-induced neuropathy (STOP). <em>JAMA Intern Med</em>. 2024;184(9):1046. <span class="st v">已核對（摘要與報導）</span></li>
+      <li>Effect of frozen gloves on chemotherapy-induced neurotoxicity in breast cancer patients: a systematic review and meta-analysis. <em>Front Oncol</em>. 2024（PMC11187580）. <span class="st v">已核對（摘要）</span></li>
+      <li>Compression therapy for the prevention of chemotherapy-induced peripheral neuropathy: a systematic review and meta-analysis（4 RCTs）. <em>J Pain Res</em>. 2024. <span class="st v">已核對（摘要）</span></li>
+      <li>Efficacy of hand cooling and compression in preventing taxane-induced neuropathy: the POLAR randomized clinical trial. <em>JAMA Oncol</em>. 2025;11(4):408-415. <span class="st v">已核對（摘要）</span></li>
+      <li>Jordan B, Margulies A, Cardoso F, et al. Systemic anticancer therapy-induced peripheral and central neurotoxicity: ESMO-EONS-EANO clinical practice guidelines. <em>Ann Oncol</em>. 2020;31:1306-1319. <span class="st u">引用既有</span></li>
+      <li>Lal H, Cunningham AL, Godeaux O, et al. Efficacy of an adjuvanted herpes zoster subunit vaccine in older adults (ZOE-50). <em>N Engl J Med</em>. 2015;372:2087-2096. <span class="st v">已核對（摘要）</span></li>
+      <li>Cunningham AL, Lal H, Kovac M, et al. Efficacy of the herpes zoster subunit vaccine in adults 70 years of age or older (ZOE-70). <em>N Engl J Med</em>. 2016;375:1019-1032. <span class="st v">已核對（摘要）</span></li>
+      <li>CDC ACIP. Recommendations for use of recombinant zoster vaccine（GRADE 與建議摘要）. <span class="st v">已核對</span></li>
+      <li>Carpal tunnel syndrome. <em>Am Fam Physician</em>. 2024（aafp.org/afp/2024/0700/carpal-tunnel-syndrome.pdf）. <span class="st v">已核對</span></li>
+      <li>AAOS. Management of carpal tunnel syndrome: clinical practice guideline（2016；2024 更新）. <span class="st v">已核對（摘要與資訊圖）</span></li>
+      <li>Ultrasound-guided corticosteroid injection for patients with carpal tunnel syndrome: a systematic review and meta-analysis of randomized controlled trials. <em>Sci Rep</em>. 2021（PMC8128919）. <span class="st v">已核對（摘要）</span></li>
+      <li>Ultrasound-guided injections for carpal tunnel syndrome: dose and volume comparisons（回顧）. <em>Diagnostics</em>. 2023. <span class="st v">已核對（摘要）</span></li>
+      <li>Ultrasound-guided versus landmark corticosteroid injection for carpal tunnel syndrome: a systematic review and meta-analysis. <em>Medicine</em>. 2025. <span class="st v">已核對（摘要）</span></li>
+      <li>Ultrasound-guided perineural corticosteroid injection and dextrose hydrodissection for carpal tunnel syndrome: current evidence and clinical considerations. <em>Cureus</em>. 2026（PMC13472602）. <span class="st v">已核對（摘要）</span></li>
+      <li>European Academy of Neurology/Peripheral Nerve Society guideline on the diagnosis and treatment of chronic inflammatory demyelinating polyradiculoneuropathy（2021 更新）. <span class="st v">已核對（二手摘要）</span></li>
+      <li>Randomized trial of three IVIG doses for treating chronic inflammatory demyelinating polyneuropathy (ProCID). <em>Brain</em>. 2022. <span class="st v">已核對（摘要）</span></li>
+      <li>FDA approval of subcutaneous efgartigimod alfa and hyaluronidase for CIDP（2024-06；ADHERE 試驗）. <span class="st v">已核對</span></li>
+      <li>FDA approvals for hereditary transthyretin-mediated amyloidosis polyneuropathy: patisiran（2018）、vutrisiran（2022）、eplontersen（2023-12）. <span class="st v">已核對</span></li>
+      <li>Phenotypic expressions of hereditary transthyretin Ala97Ser related amyloidosis (ATTR) in Taiwanese（PMC5590125）. <span class="st v">已核對（標題與摘要）</span></li>
+      <li>神經科醫師整理的家族型類澱粉沈積症神經病變四種治療方式（2021 年報導）. <span class="st u">引用既有（媒體文章）</span></li>
+      <li>Carlson Strother C, Dittman LE, Spinner RJ, Bishop AT, Shin AY. Surgical management of peroneal nerve injuries. <em>Acta Neurochir</em>. 2023;165(9):2573-2580. <span class="st u">引用既有（數字未核實）</span></li>
+      <li>Houschyar KS, Momeni A, Pyles MN, et al. The role of current techniques and concepts in peripheral nerve repair. <em>Plast Surg Int</em>. 2016;2016:1-8. <span class="st u">引用既有</span></li>
+    </ol>
+  </div>
+</section>
+
+<script>
+/* ============ 資料區 ============ */
+const ET = {
+ dpn:{n:'糖尿病神經病變', k:[['預防與病因治療','血糖控制（第 1 型明確、第 2 型較小）、metformin 使用者監測 B12、足部照護、運動 [1,2]'],['症狀治療','一線藥物（見藥物頁）；難治者 SCS（見神經調控頁）'],['注意','沒有治療能逆轉已受損的神經 [2]']]},
+ cipn:{n:'化療引起（CIPN）', k:[['預防','運動（STOP）；壓迫或冷卻（POLAR 與統合分析，初步）；與腫瘤團隊討論劑量 [3,4,6,7]'],['症狀治療','duloxetine（疼痛性 CIPN；CrCl <30 避免）[3]'],['注意','冷凍手套統合分析不顯著；各項預防尚未被 ASCO 2020 採納 [3,5]']]},
+ phn:{n:'帶狀皰疹後神經痛', k:[['預防','重組帶狀皰疹疫苗：對帶狀皰疹 90–97%，對後遺神經痛約 88–91% [9,10]'],['症狀治療','三環、α2δ 配體、SNRI；辣椒素 8% 貼片、利多卡因貼片；難治者見神經調控頁'],['注意','台灣接種建議與給付請查證']]},
+ cts:{n:'腕隧道症候群', k:[['病因治療','夜間副木（中立位）；手術減壓長期優於副木 [12,13]'],['注射','超音波導引類固醇注射：短期較佳；AAOS 2024 無長期改善；D5W 水分離術為新興做法 [13–17]'],['注意','手術前建議電生理檢查；洗腎、糖尿病病人常合併多處壓迫']]},
+ cidp:{n:'CIDP／免疫性', k:[['病因治療','IVIG 或類固醇一線；血漿置換為替代；皮下 efgartigimod（2024）[18,20]'],['IVIG 劑量','ProCID：誘導 2 g/kg，維持 0.5／1.0／2.0 g/kg，反應率 65%／80%／92%，需個別化 [19]'],['注意','疼痛藥物不能取代免疫治療；要追蹤復發']]},
+ hatt:{n:'遺傳性 hATTR', k:[['病因治療','patisiran、vutrisiran、eplontersen 等基因靜默治療 [21]'],['台灣','Ala97Ser 常見；健保與可近性請查證 [22,23]'],['注意','藥物針對病程，不是止痛藥；要評估心臟與自主神經']]}
+};
+const QUIZ = [
+ {q:'重組帶狀皰疹疫苗（ZOE-50）對帶狀皰疹的保護效力約為？',
+  o:['約 50%','約 97%（≥50 歲）','約 20%','沒有保護效力'], a:1,
+  e:'ZOE-70（≥70 歲）為 89.8%；對帶狀皰疹後神經痛的保護效力約 88–91%。'},
+ {q:'冷凍手套預防化療神經病變的統合分析結果？',
+  o:['顯著降低一半','RR 0.94（0.85–1.02），不顯著，品質低','增加神經病變','沒有研究'], a:1,
+  e:'壓迫療法統合分析（RR 0.50）較有希望，但確定性中低；POLAR 試驗結果為單中心、無盲。'},
+ {q:'STOP 試驗（2024）中感覺運動訓練組的神經病變發生率？',
+  o:['30.0%（常規照護 70.6%）','70.6%','50%','0%'], a:0,
+  e:'全身振動組 41.2%；ASCO 2020 指引早於此試驗，仍沒有推薦任何預防措施。'},
+ {q:'超音波導引注射治療腕隧道症候群，下列何者正確？',
+  o:['保證長期治癒','短期症狀與功能改善優於盲打，且較不易傷神經；但類固醇注射沒有長期改善','比手術更好','完全沒有效果'], a:1,
+  e:'AAOS 2024：類固醇注射沒有長期改善；D5W 水分離術前景可期但證據有限。'},
+ {q:'CIDP 的 ProCID 試驗，IVIG 維持劑量與反應率？',
+  o:['0.5／1.0／2.0 g/kg：65%／80%／92%，只有 0.5 對 2.0 差異顯著','三組完全相同','1.0 g/kg 最差','2.0 g/kg 完全無效'], a:0,
+  e:'頭痛隨劑量增加（2.9%／14.5%／23.7%）；劑量要個別化。'},
+ {q:'hATTR 的基因靜默藥物（patisiran、vutrisiran、eplontersen）主要作用是？',
+  o:['止痛','針對病因，延緩神經病變進展','改善血糖','增加肌肉'], a:1,
+  e:'它們減少變異甲狀腺素蛋白的產生；疼痛要另外處理。'},
+ {q:'糖尿病神經病變的預防，血糖控制的效果？',
+  o:['第 1 型預防效果明確，第 2 型效果較小','兩型相同','完全無效','只對第 2 型有效'], a:0,
+  e:'metformin 使用者還要監測維生素 B12。'},
+ {q:'下列哪一種神經病變有核准的疾病修飾治療？',
+  o:['CMT','hATTR 多發性神經病變','所有周邊神經病變','都沒有'], a:1,
+  e:'CMT 目前沒有核准的疾病修飾治療（一般共識）。'}
+];
+
+(function(){
+  var qe = document.getElementById('qe'), out = document.getElementById('out');
+  Object.keys(ET).forEach(function(k){ var o = document.createElement('option'); o.value = k; o.textContent = ET[k].n; qe.appendChild(o); });
+  function render(){
+    var d = ET[qe.value];
+    out.innerHTML = '<p class="title">' + d.n + '</p>' + d.k.map(function(x){ return '<div class="box"><h6>' + x[0] + '</h6><ul><li>' + x[1] + '</li></ul></div>'; }).join('');
+  }
+  qe.addEventListener('change', render); render();
+
+  var box = document.getElementById('quizBox'), sc = document.getElementById('score'), right = 0, done = 0;
+  QUIZ.forEach(function(q, qi){
+    var c = document.createElement('div'); c.className = 'qcard';
+    c.innerHTML = '<h5><span>Q' + (qi+1) + '</span>' + q.q + '</h5><div class="o"></div><div class="exp"><b>解析：</b>' + q.e + '</div>';
+    var o = c.querySelector('.o');
+    q.o.forEach(function(t, oi){
+      var bt = document.createElement('button'); bt.className = 'qopt'; bt.type = 'button'; bt.textContent = t;
+      bt.addEventListener('click', function(){
+        if(c.classList.contains('done')) return;
+        c.classList.add('done');
+        var all = o.querySelectorAll('.qopt'); all[q.a].classList.add('ok');
+        if(oi !== q.a){ bt.classList.add('no'); } else { right++; }
+        done++; sc.textContent = '目前：答對 ' + right + ' / ' + done + '（共 ' + QUIZ.length + ' 題）';
+      });
+      o.appendChild(bt);
+    });
+    box.appendChild(c);
+  });
+})();
+</script>
+
+
+<footer>
+  <div class="wrap"><span>N-Teaching 神經科教學研究部 · 教學用途，不做為個別病人之診療依據</span><span><a href="index.html">返回首頁</a></span></div>
+</footer>
+</body>
+</html>
