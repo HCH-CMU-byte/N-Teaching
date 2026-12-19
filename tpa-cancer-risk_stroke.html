@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>癌症病人急性缺血性中風的靜脈血栓溶解：出血風險實證整理</title>
+<style>
+:root{
+  --bg:#0f1319;--bg-card:#19202b;--bg-card-hover:#202939;--border:#2c3546;
+  --text:#e9edf4;--text-dim:#9aa6b9;--text-faint:#647087;
+  --blue:#62aef0;--blue-dim:#2c5080;
+  --coral:#f0866b;--coral-dim:#7b4136;
+  --gold:#e3b24c;--gold-dim:#86692b;
+  --green:#5cc79b;--green-dim:#265c48;
+  --purple:#a98ee6;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;scroll-padding-top:70px;}
+body{background:var(--bg);color:var(--text);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",-apple-system,sans-serif;line-height:1.75;font-size:16px;}
+.en{font-family:Georgia,"Times New Roman",serif;font-style:italic;color:var(--text-dim);font-size:.86em;}
+a{color:var(--gold);text-decoration:none;} a:hover{text-decoration:underline;}
+
+.topnav{position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:12px 28px;
+  background:rgba(15,19,25,.93);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);flex-wrap:wrap;gap:8px;}
+.brand{display:flex;align-items:center;}
+.logo-mark{width:30px;height:30px;border-radius:7px;background:linear-gradient(135deg,var(--blue),var(--coral));display:flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:800;color:#0f1319;}
+.brand:hover{text-decoration:none;}
+.nav-links{display:flex;gap:2px;flex-wrap:wrap;align-items:center;}
+.nav-links a{color:var(--text-dim);font-size:.86rem;padding:7px 11px;border-radius:6px;transition:all .15s;}
+.nav-links a:hover{color:var(--text);background:var(--bg-card);text-decoration:none;}
+.nav-links a.home{color:var(--gold);}
+
+.hero{padding:60px 28px 38px;max-width:980px;margin:0 auto;border-bottom:1px solid var(--border);}
+.eyebrow{display:inline-flex;gap:8px;color:var(--blue);font-size:.82rem;letter-spacing:.05em;border:1px solid var(--blue-dim);padding:4px 12px;border-radius:20px;margin-bottom:18px;}
+.hero h1{font-size:2rem;font-weight:800;line-height:1.4;background:linear-gradient(90deg,var(--text) 45%,var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent;}
+.hero .subtitle{margin-top:14px;color:var(--text-dim);max-width:760px;}
+.hero-meta{display:flex;gap:26px;margin-top:24px;flex-wrap:wrap;}
+.hero-meta div{font-size:.8rem;color:var(--text-faint);} .hero-meta b{color:var(--text);display:block;font-size:1.05rem;}
+
+section{max-width:980px;margin:0 auto;padding:50px 28px;border-bottom:1px solid var(--border);}
+.section-label{color:var(--gold);font-size:.78rem;letter-spacing:.08em;font-weight:700;display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+.section-label::before{content:"";width:22px;height:2px;background:var(--gold);}
+h2{font-size:1.45rem;font-weight:700;margin-bottom:8px;} h2 .en{display:block;font-size:.72rem;margin-top:3px;font-weight:400;}
+h3{font-size:1.08rem;font-weight:700;margin:28px 0 10px;} h3 .en{font-size:.72rem;font-weight:400;}
+p{color:var(--text-dim);margin-bottom:14px;} p b,li b{color:var(--text);font-weight:600;}
+ul,ol{margin:10px 0 16px 22px;color:var(--text-dim);} li{margin-bottom:7px;}
+.lede{margin-bottom:22px;}
+
+.chip{display:inline-flex;align-items:center;gap:3px;font-size:.7rem;font-weight:700;padding:2px 8px;border-radius:5px;vertical-align:middle;margin:0 2px;white-space:nowrap;}
+.g-rct{background:rgba(92,199,155,.13);color:var(--green);border:1px solid var(--green-dim);}
+.g-meta{background:rgba(98,174,240,.13);color:var(--blue);border:1px solid var(--blue-dim);}
+.g-cohort{background:rgba(227,178,76,.13);color:var(--gold);border:1px solid var(--gold-dim);}
+.g-guide{background:rgba(240,134,107,.12);color:var(--coral);border:1px solid var(--coral-dim);}
+.g-cons{background:rgba(169,142,230,.13);color:var(--purple);border:1px solid #50407f;}
+.g-expert{background:rgba(154,166,185,.12);color:var(--text-dim);border:1px solid var(--border);}
+.v-ok{background:rgba(92,199,155,.13);color:var(--green);border:1px solid var(--green-dim);}
+.v-fix{background:rgba(240,134,107,.12);color:var(--coral);border:1px solid var(--coral-dim);}
+.v-warn{background:rgba(227,178,76,.13);color:var(--gold);border:1px solid var(--gold-dim);}
+.v-na{background:rgba(154,166,185,.12);color:var(--text-dim);border:1px solid var(--border);}
+.legend{display:flex;gap:14px 20px;flex-wrap:wrap;margin:16px 0;padding:13px 16px;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;font-size:.78rem;color:var(--text-dim);}
+
+.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:18px;}
+.card{background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:18px;transition:all .18s;}
+.card:hover{border-color:var(--gold-dim);background:var(--bg-card-hover);transform:translateY(-2px);}
+.card .icon{font-size:1.4rem;display:block;margin-bottom:8px;}
+.card .cat{font-size:.7rem;color:var(--blue);letter-spacing:.05em;font-weight:700;margin-bottom:4px;}
+.card h4{font-size:.98rem;margin-bottom:6px;} .card p{font-size:.85rem;margin-bottom:0;}
+.card .foot{margin-top:11px;font-size:.74rem;color:var(--text-faint);border-top:1px solid var(--border);padding-top:9px;}
+
+.table-wrap{overflow-x:auto;margin:16px 0;border:1px solid var(--border);border-radius:8px;}
+table{width:100%;border-collapse:collapse;font-size:.85rem;min-width:700px;}
+th{background:rgba(227,178,76,.08);color:var(--gold);text-align:left;padding:10px 13px;font-size:.76rem;border-bottom:1px solid var(--border);}
+td{padding:10px 13px;border-bottom:1px solid var(--border);color:var(--text-dim);vertical-align:top;} tr:last-child td{border-bottom:none;} td b{color:var(--text);}
+
+.callout{background:rgba(98,174,240,.06);border:1px solid var(--blue-dim);border-left:3px solid var(--blue);border-radius:6px;padding:15px 18px;margin:18px 0;color:var(--text-dim);font-size:.9rem;}
+.callout b{color:var(--blue);}
+.callout.warn{background:rgba(240,134,107,.06);border-color:var(--coral-dim);border-left-color:var(--coral);} .callout.warn b{color:var(--coral);}
+
+.flow{display:flex;flex-wrap:wrap;gap:0;align-items:stretch;margin:18px 0;}
+.flow-step{flex:1 1 150px;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:13px 14px;min-width:140px;}
+.flow-step .n{font-size:.7rem;color:var(--gold);font-weight:700;letter-spacing:.05em;}
+.flow-step h5{font-size:.9rem;margin:3px 0;} .flow-step p{font-size:.78rem;margin:0;}
+.flow-arrow{display:flex;align-items:center;color:var(--text-faint);padding:0 6px;}
+
+.svgbox{background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:14px;margin:18px 0;overflow-x:auto;}
+.svgbox svg{display:block;margin:0 auto;max-width:100%;height:auto;}
+.svgbox .cap{font-size:.78rem;color:var(--text-faint);text-align:center;margin-top:8px;}
+
+.q{background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:18px;margin:14px 0;}
+.q h4{font-size:.96rem;margin-bottom:10px;line-height:1.6;}
+.q .opt{display:block;width:100%;text-align:left;background:var(--bg);color:var(--text-dim);border:1px solid var(--border);border-radius:7px;padding:9px 13px;margin-bottom:7px;cursor:pointer;font-size:.88rem;font-family:inherit;transition:all .15s;}
+.q .opt:hover{border-color:var(--gold-dim);color:var(--text);}
+.q .opt.right{border-color:var(--green);color:var(--green);background:rgba(92,199,155,.08);}
+.q .opt.wrong{border-color:var(--coral);color:var(--coral);background:rgba(240,134,107,.08);}
+.q .why{display:none;margin-top:10px;font-size:.84rem;color:var(--text-dim);border-top:1px dashed var(--border);padding-top:10px;}
+.q.done .why{display:block;}
+.score{margin-top:12px;font-size:.9rem;color:var(--gold);font-weight:700;}
+
+.ref-list{list-style:none;margin:0;padding:0;}
+.ref-list li{padding:11px 0;border-bottom:1px solid var(--border);font-size:.82rem;color:var(--text-dim);display:flex;gap:11px;} .ref-list li:last-child{border-bottom:none;}
+.ref-num{color:var(--gold);font-weight:700;flex-shrink:0;min-width:34px;}
+.ref-list .doi{color:var(--text-faint);font-size:.76rem;}
+.ref-sub{font-size:.78rem;color:var(--blue);margin:22px 0 4px;font-weight:700;letter-spacing:.04em;}
+
+footer{max-width:980px;margin:0 auto;padding:34px 28px 60px;color:var(--text-faint);font-size:.8rem;}
+@media(max-width:700px){.hero h1{font-size:1.5rem;}section{padding:38px 18px;}}
+</style>
+</head>
+<body>
+<script src="assets/site-header.js"></script>
+
+
+<nav class="topnav">
+  <a href="index.html" class="brand"><span class="logo-mark">N</span></a>
+  <div class="nav-links">
+    <a href="index.html" class="home">← 首頁</a>
+    <a href="#summary">三個問題的答案</a>
+    <a href="#background">背景</a>
+    <a href="#cancer">癌症 vs 非癌症</a>
+    <a href="#brain">腦部 vs 非腦部</a>
+    <a href="#types">哪類風險較高</a>
+    <a href="#guide">指引</a>
+    <a href="#practice">臨床決策</a>
+    <a href="#check">可信度查核</a>
+    <a href="#quiz">自我測驗</a>
+    <a href="#refs">參考文獻</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="eyebrow">● 腦中風 · 急性期再灌流治療 <span class="en">IV Thrombolysis in Cancer</span></div>
+  <h1>癌症病人急性缺血性中風的靜脈血栓溶解：出血風險實證整理</h1>
+  <p class="subtitle">有癌症的病人打 IV tPA，出血與死亡風險比沒有癌症的人高嗎？腦部腫瘤和其他部位的癌症是否不同？哪一類癌症最該小心？本頁依近十年研究與最新指引（AHA/ASA 2019 與 2026、ESO 2021）逐項整理，並標示每個數字的查核結果。</p>
+  <div class="hero-meta">
+    <div><b>OR 1.35（0.85–2.14）</b>統合分析：癌症 vs 非癌症之顱內出血</div>
+    <div><b>OR 2.33</b>惡性原發性腦瘤之顱內出血</div>
+    <div><b>sICH 7%</b>腦膜瘤（TRISP 2023，n = 82）</div>
+    <div><b>無 RCT</b>全部為觀察性資料</div>
+  </div>
+</div>
+
+<!-- ===================== 01 摘要 ===================== -->
+<section id="summary">
+  <div class="section-label">01 · 重點摘要 <span class="en">Key Answers</span></div>
+  <h2>三個問題的答案<span class="en">Three questions, three answers</span></h2>
+  <p class="lede">證據全部來自回溯性資料庫、登錄研究與小型病例系列，沒有隨機對照試驗。接受 tPA 的癌症病人是被醫師挑選過的（較少轉移、血小板正常、無活動性出血），所以「沒有增加」的結論只適用於類似的病人。</p>
+
+  <div class="legend">
+    <span><span class="chip g-meta">統合分析 Meta</span></span>
+    <span><span class="chip g-cohort">世代／登錄 Cohort</span></span>
+    <span><span class="chip g-expert">病例系列 Case series</span></span>
+    <span><span class="chip g-guide">指引 Guideline</span></span>
+    <span><span class="chip g-cons">專家意見 Expert</span></span>
+  </div>
+
+  <div class="card-grid">
+    <div class="card">
+      <span class="icon">⚖️</span>
+      <div class="cat">問題一 · 癌症 vs 非癌症</div>
+      <h4>整體而言，出血與死亡沒有明顯增加</h4>
+      <p>2023 年統合分析（11 項研究）顱內出血 OR 1.35、死亡 OR 1.26，皆未達顯著；美國資料庫傾向配對後顱內出血 9.6% vs 9.7%。但有一項 NIS 研究與 2025 年 ITACA 研究看到出血增加的訊號。</p>
+      <div class="foot"><span class="chip g-meta">Meta</span> <span class="chip g-cohort">Cohort</span> 證據品質：低</div>
+    </div>
+    <div class="card">
+      <span class="icon">🧠</span>
+      <div class="cat">問題二 · 腦部 vs 非腦部</div>
+      <h4>「腦瘤」整體相近，惡性腦瘤明顯較高</h4>
+      <p>原發性腦瘤整體顱內出血 OR 0.94；惡性腦瘤 OR 2.33、死亡 OR 2.51。腦膜瘤多可考慮治療，但 sICH 約 7%，並非零風險；腦下垂體區腫瘤資料互相矛盾。</p>
+      <div class="foot"><span class="chip g-cohort">Cohort</span> <span class="chip g-expert">Case series</span> 證據品質：低</div>
+    </div>
+    <div class="card">
+      <span class="icon">🎯</span>
+      <div class="cat">問題三 · 哪類癌症</div>
+      <h4>有 tPA 直接資料者：惡性原發性腦瘤</h4>
+      <p>黑色素瘤、腎細胞癌腦轉移與 GBM 的高出血傾向來自<b>抗凝治療與自然病程</b>研究，不是 tPA 研究，只能類推。腸胃道惡性腫瘤是指引禁忌，但最大研究未證實風險升高（樣本小）。</p>
+      <div class="foot"><span class="chip g-cohort">Cohort</span> <span class="chip g-cons">Expert</span> 證據品質：低至極低</div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <b>一句話帶走：</b>不要只因「有癌症」就拒絕 IV 血栓溶解；真正決定出血風險的是<b>可查證的因子</b>（腫瘤是否在腦實質內、是否有活動性出血、血小板與凝血功能、近期手術、抗凝藥物）與<b>預期餘命與病前功能</b>。
+  </div>
+</section>
+
+<!-- ===================== 02 背景 ===================== -->
+<section id="background">
+  <div class="section-label">02 · 背景 <span class="en">Why Cancer Makes the Decision Hard</span></div>
+  <h2>為什麼癌症病人的溶栓決策特別困難<span class="en">Two-sided risk: clotting and bleeding</span></h2>
+  <p class="lede">癌症病人同時處在「容易栓塞」與「容易出血」兩端，而且中風型態和一般病人不同。</p>
+
+  <div class="card-grid">
+    <div class="card">
+      <span class="icon">🩸</span>
+      <div class="cat">容易栓塞</div>
+      <h4>癌症相關高凝血狀態</h4>
+      <p>腫瘤組織因子、血小板活化、嗜中性球胞外陷阱（NETs）、黏液素（腺癌）及抗癌治療與手術。診斷癌症後半年內缺血性中風風險約為同齡者的 2 倍。</p>
+      <div class="foot">常見線索：隱源性、多個血管供應區病灶、D-dimer 明顯上升</div>
+    </div>
+    <div class="card">
+      <span class="icon">⚠️</span>
+      <div class="cat">容易出血</div>
+      <h4>血液學與治療因素</h4>
+      <p>血小板低下、瀰漫性血管內凝血（DIC）、化學治療、抗血管新生藥物（bevacizumab）與標靶藥物、近期手術、合併使用抗凝劑。</p>
+      <div class="foot">這些大多可在給藥前查證</div>
+    </div>
+    <div class="card">
+      <span class="icon">🔍</span>
+      <div class="cat">容易誤判</div>
+      <h4>類中風（stroke mimic）</h4>
+      <p>腦腫瘤病人的「急性神經缺損」可能是腫瘤相關局部癲癇、腫瘤內出血或水腫。單中心 34 例中有 8 例（24%）為類中風，2 例惡性腫瘤全部是類中風。</p>
+      <div class="foot">影像（CTA／灌流／MRI）在決策前很關鍵</div>
+    </div>
+  </div>
+
+  <p style="margin-top:18px">日本中風資料庫（Japan Stroke Data Bank）的分析也指出，合併癌症的缺血性中風病人即使接受再灌流治療，出院功能與院內死亡仍較差，活動性癌症更明顯。這表示癌症病人的不良結局，有很大一部分來自腫瘤本身與共病，而不單是 tPA 造成。<span class="chip v-na">○ 該研究的個別數字本次未能查核</span></p>
+</section>
+
+<!-- ===================== 03 癌症 vs 非癌症 ===================== -->
+<section id="cancer">
+  <div class="section-label">03 · 癌症 vs 非癌症 <span class="en">Cancer vs No Cancer</span></div>
+  <h2>出血與死亡風險是否不同<span class="en">Hemorrhage and mortality after IVT</span></h2>
+  <p class="lede">大多數研究與統合分析未見顯著差異，但信賴區間寬、異質性高（I² 59–76%），且兩項研究出現出血訊號。</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th style="width:22%">研究</th><th style="width:26%">族群</th><th>主要結果</th><th style="width:13%">等級</th></tr></thead>
+      <tbody>
+        <tr><td><b>Mosconi 2023</b><br>統合分析</td><td>11 項世代研究；活動性癌症 19,927 人 vs 無 183,359 人</td><td>顱內出血 OR <b>1.35</b>（0.85–2.14，I² 76%）；全因死亡 OR <b>1.26</b>（0.91–1.75，I² 71%）；mRS 0–2 OR <b>0.72</b>（0.35–1.49，I² 59%）。作者強調證據品質低、無 RCT。</td><td><span class="chip g-meta">Meta</span></td></tr>
+        <tr><td><b>Huang 2020</b><br>統合分析</td><td>15 項研究（含病例系列與會議摘要）</td><td>sICH OR 2.12（0.33–13.76，僅 3 研究 672 人）；院內死亡 OR 1.30（0.93–1.81）；皆未達顯著。</td><td><span class="chip g-meta">Meta</span></td></tr>
+        <tr><td><b>Owusu-Guha 2021</b><br>美國 NIS 2003–2015</td><td>237,687 例接受溶栓；其中 26,328 例（11%）合併<b>非轉移性</b>癌症</td><td>傾向分數配對後：顱內出血 9.6% vs 9.7%、任何出血 13.2% vs 13.2%、院內死亡 8.4% vs 9.1%，皆無差異。癌症病人使用率較低（4.8% vs 5.1%）。</td><td><span class="chip g-cohort">Cohort</span></td></tr>
+        <tr><td><b>Weeda &amp; Bohm 2019</b><br>美國 NIS</td><td>活動性癌症 416 例 vs 13,577 例</td><td>院內死亡未增加，但<b>顱內出血較多</b>、住院天數較長。行政資料庫無法區分症狀性出血、無法校正中風嚴重度。</td><td><span class="chip g-cohort">Cohort</span></td></tr>
+        <tr><td><b>Murthy 2013</b><br>美國 NIS 2009–2010</td><td>32,576 例接受溶栓</td><td>整體顱內出血與院內死亡無差異；<b>實體腫瘤</b>院內死亡 OR 3.02（1.37–6.65）、出院回家 OR 0.18；轉移性癌症結局最差，但顱內出血率與其他組相近。</td><td><span class="chip g-cohort">Cohort</span></td></tr>
+        <tr><td><b>Sobolewski 2015</b><br>波蘭多中心</td><td>癌症 40 例 vs 495 例</td><td>sICH、出血性轉化、90 天 mRS 0–2 與死亡皆無差異；作者認為「過去或現有癌症、但未在化放療中」者可考慮。</td><td><span class="chip g-cohort">Cohort</span></td></tr>
+        <tr><td><b>Mosconi 2022</b><br>義大利單中心</td><td>活動性癌症 14 例 vs 248 例</td><td>sICH 與 90 天結局無差異，但 <b>3 例（21.4%）在腫瘤部位發生嚴重顱外出血</b>。</td><td><span class="chip g-expert">Case series</span></td></tr>
+        <tr><td><b>ITACA 2025</b><br>歐洲 28 中心</td><td>活動性癌症 521 例：IVT 225 vs 未 IVT 296（問題不同：比較打與不打）</td><td>多變項：良好功能 OR 2.56、死亡 OR 0.41，但任何出血 OR 4.13、ICH OR 4.85；sICH 4.1% vs 1.1%。傾向配對（91 對）：功能與存活仍較好，ICH OR 2.87（0.92–8.87）未達顯著。</td><td><span class="chip g-cohort">Cohort</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>森林圖：各研究的出血勝算比<span class="en"> Forest plot of hemorrhage ORs</span></h3>
+  <div class="svgbox">
+<svg viewBox="0 0 900 396" width="900" role="img" aria-label="各研究出血風險勝算比森林圖" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif">
+<text x="12" y="24" fill="#9aa6b9" font-size="12">研究</text><text x="545" y="24" fill="#9aa6b9" font-size="12" text-anchor="middle">勝算比 OR（95% CI，對數刻度）</text><text x="892" y="24" fill="#9aa6b9" font-size="12" text-anchor="end">OR（95% CI）</text>
+<line x1="330.0" y1="34" x2="330.0" y2="346" stroke="#2c3546" stroke-dasharray="3 4"/>
+<text x="330.0" y="362" fill="#647087" font-size="11" text-anchor="middle">0.1</text>
+<line x1="404.4" y1="34" x2="404.4" y2="346" stroke="#2c3546" stroke-dasharray="3 4"/>
+<text x="404.4" y="362" fill="#647087" font-size="11" text-anchor="middle">0.25</text>
+<line x1="460.6" y1="34" x2="460.6" y2="346" stroke="#2c3546" stroke-dasharray="3 4"/>
+<text x="460.6" y="362" fill="#647087" font-size="11" text-anchor="middle">0.5</text>
+<line x1="516.9" y1="34" x2="516.9" y2="346" stroke="#9aa6b9"/>
+<text x="516.9" y="362" fill="#647087" font-size="11" text-anchor="middle">1</text>
+<line x1="573.1" y1="34" x2="573.1" y2="346" stroke="#2c3546" stroke-dasharray="3 4"/>
+<text x="573.1" y="362" fill="#647087" font-size="11" text-anchor="middle">2</text>
+<line x1="629.4" y1="34" x2="629.4" y2="346" stroke="#2c3546" stroke-dasharray="3 4"/>
+<text x="629.4" y="362" fill="#647087" font-size="11" text-anchor="middle">4</text>
+<line x1="703.7" y1="34" x2="703.7" y2="346" stroke="#2c3546" stroke-dasharray="3 4"/>
+<text x="703.7" y="362" fill="#647087" font-size="11" text-anchor="middle">10</text>
+<line x1="760.0" y1="34" x2="760.0" y2="346" stroke="#2c3546" stroke-dasharray="3 4"/>
+<text x="760.0" y="362" fill="#647087" font-size="11" text-anchor="middle">20</text>
+<rect x="0" y="40" width="900" height="34" fill="#ffffff" fill-opacity="0.025"/>
+<text x="12" y="54" fill="#e9edf4" font-size="12.5" font-weight="600">Mosconi 2023 統合分析</text>
+<text x="12" y="69" fill="#9aa6b9" font-size="11">活動性癌症 vs 無癌症（皆接受 IVT）・ICH</text>
+<line x1="503.7" y1="57.0" x2="578.6" y2="57.0" stroke="#62aef0" stroke-width="2"/>
+<rect x="536.2" y="52.0" width="10" height="10" fill="#62aef0"/>
+<text x="892" y="61" fill="#e9edf4" font-size="12" text-anchor="end">1.35（0.85–2.14）</text>
+<text x="12" y="88" fill="#e9edf4" font-size="12.5" font-weight="600">Huang 2020 統合分析</text>
+<text x="12" y="103" fill="#9aa6b9" font-size="11">癌症 vs 無癌症（皆接受 IVT）・sICH</text>
+<line x1="426.9" y1="91.0" x2="729.6" y2="91.0" stroke="#62aef0" stroke-width="2"/>
+<rect x="572.9" y="86.0" width="10" height="10" fill="#62aef0"/>
+<text x="892" y="95" fill="#e9edf4" font-size="12" text-anchor="end">2.12（0.33–13.76）</text>
+<rect x="0" y="108" width="900" height="34" fill="#ffffff" fill-opacity="0.025"/>
+<text x="12" y="122" fill="#e9edf4" font-size="12.5" font-weight="600">Inohara 2020 GWTG</text>
+<text x="12" y="137" fill="#9aa6b9" font-size="11">GI 惡性腫瘤 vs 無（皆接受 IVT）・sICH</text>
+<line x1="424.4" y1="125.0" x2="587.9" y2="125.0" stroke="#62aef0" stroke-width="2"/>
+<rect x="501.5" y="120.0" width="10" height="10" fill="#62aef0"/>
+<text x="892" y="129" fill="#e9edf4" font-size="12" text-anchor="end">0.88（0.32–2.40）</text>
+<text x="12" y="156" fill="#e9edf4" font-size="12.5" font-weight="600">Inohara 2020 GWTG</text>
+<text x="12" y="171" fill="#9aa6b9" font-size="11">GI 惡性腫瘤或 21 天內出血・系統性大出血</text>
+<line x1="472.7" y1="159.0" x2="649.3" y2="159.0" stroke="#62aef0" stroke-width="2"/>
+<rect x="555.9" y="154.0" width="10" height="10" fill="#62aef0"/>
+<text x="892" y="163" fill="#e9edf4" font-size="12" text-anchor="end">1.72（0.58–5.11）</text>
+<rect x="0" y="176" width="900" height="34" fill="#ffffff" fill-opacity="0.025"/>
+<text x="12" y="190" fill="#e9edf4" font-size="12.5" font-weight="600">Murthy 2015 NIS</text>
+<text x="12" y="205" fill="#9aa6b9" font-size="11">原發性腦瘤（整體）vs 無腦瘤・ICH</text>
+<line x1="478.1" y1="193.0" x2="546.5" y2="193.0" stroke="#62aef0" stroke-width="2"/>
+<rect x="506.9" y="188.0" width="10" height="10" fill="#62aef0"/>
+<text x="892" y="197" fill="#e9edf4" font-size="12" text-anchor="end">0.94（0.62–1.44）</text>
+<text x="12" y="224" fill="#e9edf4" font-size="12.5" font-weight="600">Murthy 2015 NIS</text>
+<text x="12" y="239" fill="#9aa6b9" font-size="11">惡性原發性腦瘤 vs 無腦瘤・ICH</text>
+<line x1="549.2" y1="227.0" x2="622.0" y2="227.0" stroke="#f0866b" stroke-width="2"/>
+<rect x="580.5" y="222.0" width="10" height="10" fill="#f0866b"/>
+<text x="892" y="231" fill="#e9edf4" font-size="12" text-anchor="end">2.33（1.49–3.65）</text>
+<rect x="0" y="244" width="900" height="34" fill="#ffffff" fill-opacity="0.025"/>
+<text x="12" y="258" fill="#e9edf4" font-size="12.5" font-weight="600">ITACA 2025 多變項</text>
+<text x="12" y="273" fill="#9aa6b9" font-size="11">活動性癌症：IVT vs 未 IVT・ICH</text>
+<line x1="576.7" y1="261.0" x2="713.1" y2="261.0" stroke="#e3b24c" stroke-width="2"/>
+<rect x="640.0" y="256.0" width="10" height="10" fill="#e3b24c"/>
+<text x="892" y="265" fill="#e9edf4" font-size="12" text-anchor="end">4.85（2.09–11.22）</text>
+<text x="12" y="292" fill="#e9edf4" font-size="12.5" font-weight="600">ITACA 2025 傾向配對</text>
+<text x="12" y="307" fill="#9aa6b9" font-size="11">活動性癌症：IVT vs 未 IVT・ICH</text>
+<line x1="510.1" y1="295.0" x2="694.0" y2="295.0" stroke="#e3b24c" stroke-width="2"/>
+<rect x="597.4" y="290.0" width="10" height="10" fill="#e3b24c"/>
+<text x="892" y="299" fill="#e9edf4" font-size="12" text-anchor="end">2.87（0.92–8.87）</text>
+<rect x="0" y="312" width="900" height="34" fill="#ffffff" fill-opacity="0.025"/>
+<text x="12" y="326" fill="#e9edf4" font-size="12.5" font-weight="600">McIntyre 2026 NRD</text>
+<text x="12" y="341" fill="#9aa6b9" font-size="11">腦下垂體腫瘤：IVT vs 未 IVT・ICH</text>
+<line x1="431.7" y1="329.0" x2="560.9" y2="329.0" stroke="#e3b24c" stroke-width="2"/>
+<rect x="490.7" y="324.0" width="10" height="10" fill="#e3b24c"/>
+<text x="892" y="333" fill="#e9edf4" font-size="12" text-anchor="end">0.77（0.35–1.72）</text>
+<text x="508.9" y="382" fill="#5cc79b" font-size="11" text-anchor="end">← 出血較少</text><text x="524.9" y="382" fill="#f0866b" font-size="11">出血較多 →</text>
+</svg>
+    <div class="cap">藍色：接受 IVT 的病人中，癌症（或腫瘤）vs 無；橘紅：有統計意義的惡性腦瘤訊號；金色：同為癌症病人，打 IVT vs 不打（回答的是不同問題）。ICH：任何顱內出血；sICH：症狀性顱內出血。</div>
+  </div>
+
+  <div class="callout warn">
+    <b>轉移性癌症的數字要小心解讀：</b>美國 NIS 中 63,424 位轉移性癌症中風病人只有 2.7% 接受 tPA；打 tPA 者死亡 15.8% vs 12.1%、顱內出血 12.8% vs 2.8%、重大出血 20.2% vs 7.1%。這是「打的人 vs 沒打的人」，受選擇偏差與中風嚴重度影響（嚴重中風才會被治療，也較易出血），不能直接解讀為 tPA 的毒性。同一研究中，<b>凝血功能異常</b>是癌症病人溶栓後院內死亡的獨立預測因子（aOR 2.5，95% CI 1.4–4.4）。
+  </div>
+</section>
+
+<!-- ===================== 04 腦部 vs 非腦部 ===================== -->
+<section id="brain">
+  <div class="section-label">04 · 腦部 vs 非腦部 <span class="en">Intracranial vs Systemic Tumors</span></div>
+  <h2>腦部腫瘤：看位置、看良惡性<span class="en">Location and histology matter more than “brain tumor”</span></h2>
+  <p class="lede">「腦瘤」整體與非腦瘤中風相近，但惡性、腦實質內（軸內）腫瘤的出血與死亡明顯較高。注意下表後兩列不是 tPA 研究。</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th style="width:20%">腫瘤類別</th><th style="width:26%">主要證據</th><th>出血／結局</th><th style="width:14%">與 tPA 的關係</th></tr></thead>
+      <tbody>
+        <tr><td><b>原發性腦瘤（整體）</b></td><td>Murthy 2015：NIS 2002–2011，124,083 例溶栓中 416 例（0.34%）有原發性腦瘤</td><td>顱內出血 OR 0.94（0.62–1.44）、院內死亡 OR 0.98（0.77–1.26）、出院回家 OR 1.15，與無腦瘤者相近</td><td><span class="chip v-ok">tPA 直接資料</span></td></tr>
+        <tr><td><b>惡性原發性腦瘤</b><br>（膠質母細胞瘤等）</td><td>同上亞組</td><td>顱內出血 OR <b>2.33</b>（1.49–3.65）、院內死亡 OR <b>2.51</b>（1.66–3.79）、出院回家 OR 0.36。腫瘤位於腦實質內者死亡 OR 2.51（1.20–5.23）。行政資料庫，無法區分症狀性出血。</td><td><span class="chip v-ok">tPA 直接資料</span></td></tr>
+        <tr><td><b>腦膜瘤</b>（軸外）</td><td>TRISP 2023：14 中心 21,289 人中 105 人有顱內腫瘤；腦膜瘤 82 人</td><td>腦膜瘤 sICH <b>7%</b>、致命性 ICH 4%；全體 sICH 9%，落在 TRISP 歷年研究的偏高範圍。腫瘤大小與 sICH 無顯著關聯。</td><td><span class="chip v-ok">tPA 直接資料</span></td></tr>
+        <tr><td><b>軸內腫瘤</b>（原發或轉移）</td><td>TRISP 2023，n = 18</td><td>1 例 sICH（6%），未致命。樣本太小，無法證明安全。</td><td><span class="chip v-ok">tPA 直接資料</span></td></tr>
+        <tr><td><b>腦下垂體區腫瘤</b></td><td>TRISP 2023（n = 4）；McIntyre 2026 美國再住院資料庫（IVT 240 人）</td><td>TRISP：2/4 sICH（50%），1 例致命。美國資料庫：ICH aOR 0.77（0.35–1.72），無腦下垂體中風。兩者矛盾，宜謹慎。</td><td><span class="chip v-ok">tPA 直接資料</span></td></tr>
+        <tr><td><b>腦膜瘤／海綿狀血管瘤</b></td><td>Schwarzbach 2018：曼海姆單中心 34 例 vs 配對對照 34 例</td><td>續發性 ICH 18% vs 26%（p = 0.56）；腦膜瘤與海綿狀血管瘤無症狀性出血；8 例（24%）為類中風，2 例惡性腫瘤（GBM、高級別星狀細胞瘤）皆為類中風</td><td><span class="chip v-ok">tPA 直接資料</span></td></tr>
+        <tr><td><b>腦轉移</b><br>（黑色素瘤、腎細胞癌）</td><td>Donato 2015：293 位腦轉移病人，治療劑量 enoxaparin vs 配對對照</td><td>1 年「任何」ICH 累積發生率 37–44%，「可測量」ICH 約 20%；抗凝未增加出血。黑色素瘤／腎細胞癌相對肺癌：可測量 ICH HR 3.98（<b>90%</b> CI 2.41–6.57）</td><td><span class="chip v-warn">非 tPA：抗凝研究</span></td></tr>
+        <tr><td><b>膠質瘤的抗凝資料</b></td><td>Porfidia 2020 統合分析：7 項研究 1,291 人</td><td>治療性抗凝時 ICH OR 3.66（1.84–7.29）；個別研究如 Khoury：15.5% vs 2.6%。反映腫瘤血管新生、壞死與血管侵犯造成的脆弱血管</td><td><span class="chip v-warn">非 tPA：抗凝研究</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout">
+    <b>如何解讀：</b>抗凝研究告訴我們黑色素瘤、腎細胞癌腦轉移與高級別膠質瘤「本身就容易出血」，所以把它們放在 tPA 的高風險端是合理的類推，但目前<b>沒有</b>直接比較這些腫瘤溶栓後出血率的研究。教學與病歷記錄時，請寫成「依自然病程與抗凝資料推論」，不要寫成「tPA 研究證實」。
+  </div>
+</section>
+
+<!-- ===================== 05 哪一類 ===================== -->
+<section id="types">
+  <div class="section-label">05 · 哪一類癌症風險較高 <span class="en">Risk Tiers by Cancer Type</span></div>
+  <h2>現有實證盤點<span class="en">What the evidence supports, and how strongly</span></h2>
+  <p class="lede">依「是否有 tPA 直接資料」與「是否可在給藥前查證」分層。</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th style="width:20%">族群</th><th style="width:16%">風險判斷</th><th>依據</th><th style="width:15%">證據</th></tr></thead>
+      <tbody>
+        <tr><td><b>惡性、軸內腦瘤</b>（GBM、高級別膠質瘤）</td><td><span class="chip v-fix">高</span></td><td>唯一有 tPA 直接資料且達統計意義的高風險群（ICH OR 2.33、死亡 OR 2.51）；指引列為可能有害。且常為類中風。</td><td><span class="chip g-cohort">Cohort</span> <span class="chip g-guide">Guideline</span></td></tr>
+        <tr><td><b>腦轉移</b>（黑色素瘤、腎細胞癌、絨毛膜癌、甲狀腺癌）</td><td><span class="chip v-fix">高（推論）</span></td><td>腫瘤本身易出血；tPA 直接資料極少。屬軸內腫瘤，依指引避免。</td><td><span class="chip g-cohort">抗凝資料</span> <span class="chip g-cons">Expert</span></td></tr>
+        <tr><td><b>腸胃道惡性腫瘤／21 天內腸胃道出血</b></td><td><span class="chip v-warn">不確定</span></td><td>指引列為禁忌（專家意見）。GWTG-Stroke 串聯 Medicare（≥65 歲，40,396 例中 136 例）：院內死亡 aOR 1.01（0.58–1.75）、危及生命之系統性出血 2.3% vs 1.2%（aOR 1.72，0.58–5.11）、惡性腫瘤 sICH 4.5% vs 5.1%，皆未顯著；但只有 47.9% 符合條件者實際接受治療，選擇偏差大。</td><td><span class="chip g-cohort">Cohort</span> <span class="chip g-guide">Guideline</span></td></tr>
+        <tr><td><b>血液惡性腫瘤</b></td><td><span class="chip v-warn">視血小板與凝血</span></td><td>沒有直接比較 tPA 出血的大型研究；NIS 顯示癌症亞型不影響顱內出血率。風險主要來自血小板低下、DIC，這些可查證。</td><td><span class="chip g-cons">Expert</span></td></tr>
+        <tr><td><b>轉移性實體腫瘤</b>（無腦轉移）</td><td><span class="chip v-warn">預後差，出血未必高</span></td><td>院內死亡與不良結局明顯較高，但顱內出血率與其他癌症相近；決策重點在預期餘命與照護目標。</td><td><span class="chip g-cohort">Cohort</span></td></tr>
+        <tr><td><b>腦膜瘤等良性軸外腫瘤</b></td><td><span class="chip v-ok">多可考慮</span></td><td>指引傾向建議治療；但 TRISP 腦膜瘤 sICH 7%，大型腫瘤、明顯水腫或占位效應時需重新評估。</td><td><span class="chip g-cohort">Cohort</span> <span class="chip g-guide">Guideline</span></td></tr>
+        <tr><td><b>病史中的癌症、已緩解、非治療中</b></td><td><span class="chip v-ok">與一般病人相近</span></td><td>多數世代研究未見差異；依一般適應症與禁忌症評估即可。</td><td><span class="chip g-cohort">Cohort</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card-grid">
+    <div class="card">
+      <span class="icon">💊</span>
+      <div class="cat">與治療相關</div>
+      <h4>這些因子往往比「癌症部位」更重要</h4>
+      <p>抗血管新生藥物（bevacizumab）、酪胺酸激酶抑制劑、化療導致的血小板低下、近期大手術、正在使用的抗凝劑。</p>
+      <div class="foot"><span class="chip g-cons">Expert</span> 機轉推論，缺直接資料</div>
+    </div>
+    <div class="card">
+      <span class="icon">🧬</span>
+      <div class="cat">癌症種類主要影響的是</div>
+      <h4>缺血風險，而非出血風險</h4>
+      <p>肺、胰、大腸、乳、前列腺等腺癌與高凝血、栓塞性中風最相關；出血風險則取決於腫瘤部位、組織型與血液學狀態。</p>
+      <div class="foot"><span class="chip g-cohort">Cohort</span> <span class="chip g-cons">Expert</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 06 指引 ===================== -->
+<section id="guide">
+  <div class="section-label">06 · 指引怎麼說 <span class="en">Guideline Positions</span></div>
+  <h2>AHA/ASA 與 ESO 的立場<span class="en">All cancer-specific statements rest on expert opinion</span></h2>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th style="width:24%">情境</th><th>AHA/ASA 2019</th><th>AHA/ASA 2026</th><th style="width:22%">ESO 2021</th></tr></thead>
+      <tbody>
+        <tr><td><b>軸內（intra-axial）顱內腫瘤</b></td><td>可能有害，不應給藥（III: Harm，C-EO）</td><td>延續：可能有害，不應給藥</td><td>未特別列出</td></tr>
+        <tr><td><b>軸外（extra-axial）顱內腫瘤</b></td><td>可能建議給藥（IIa，C-EO）</td><td>方向延續；占位效應或中線偏移時需重新考慮</td><td>未特別列出</td></tr>
+        <tr><td><b>腸胃道結構性惡性腫瘤或 21 天內腸胃道出血</b></td><td>可能有害（III: Harm，C-EO）</td><td>21 天內腸胃道／泌尿道出血列為相對禁忌；高出血風險之活動性腸胃道腫瘤可能有害</td><td>未特別列出</td></tr>
+        <tr><td><b>其他全身性惡性腫瘤</b></td><td>安全性與療效未確立；預期餘命 &gt;6 個月、無凝血異常／近期手術／全身性出血者可能受益（IIb，C-LD）</td><td>安全性不確定，個別化評估，可會診腫瘤科</td><td>癌症本身不是絕對禁忌（弱建議、證據極低）</td></tr>
+        <tr><td><b>藥物選擇</b></td><td>alteplase 0.9 mg/kg</td><td>tenecteplase 0.25 mg/kg（最大 25 mg）或 alteplase 0.9 mg/kg 皆為第 1 級建議</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:.84rem"><span class="chip v-warn">▲ 部分查核</span> 2026 年版癌症相關條文的方向取自二手整理與摘要；逐條的建議等級（COR／LOE）本次未能取得原文，教學引用前請回查 Stroke 2026 原文第 4.6 節。</p>
+
+  <div class="callout">
+    <b>Tenecteplase 在癌症病人：</b>TNK 的纖維蛋白專一性較高、纖維蛋白原耗損較少，理論上出血可能較少，且 2026 年 AHA/ASA 已與 alteplase 並列。但目前<b>沒有癌症族群的專門資料</b>，不能假設它在癌症病人比較安全。
+  </div>
+</section>
+
+<!-- ===================== 07 臨床決策 ===================== -->
+<section id="practice">
+  <div class="section-label">07 · 臨床決策 <span class="en">Bedside Approach</span></div>
+  <h2>實務上的整合建議<span class="en">A stepwise, individualized decision</span></h2>
+
+  <div class="flow">
+    <div class="flow-step"><div class="n">STEP 1</div><h5>確認是真中風</h5><p>腦瘤病人先排除癲癇、腫瘤出血、水腫等類中風；CT／CTA，可行時灌流或 MRI。</p></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step"><div class="n">STEP 2</div><h5>找可查證的禁忌</h5><p>血小板 &lt;100,000/mm³、INR &gt;1.7、DIC、活動性出血、近期大手術、抗凝劑。</p></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step"><div class="n">STEP 3</div><h5>看腫瘤位置</h5><p>軸內腦腫瘤或腦轉移：避免 IVT。腦膜瘤：多可考慮。腸胃道腫瘤：評估是否正在出血。</p></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step"><div class="n">STEP 4</div><h5>評估餘命與目標</h5><p>預期餘命、病前功能（mRS）、病人意願；可快速會診腫瘤科。</p></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step"><div class="n">STEP 5</div><h5>LVO 考慮取栓</h5><p>不宜 IVT 但有大血管阻塞者，直接機械取栓；取栓在癌症病人未見 ICH 增加。</p></div>
+  </div>
+
+  <div class="card-grid">
+    <div class="card">
+      <span class="icon">✅</span>
+      <div class="cat">給藥前清單</div>
+      <h4>床邊 5 分鐘確認</h4>
+      <ul style="margin:6px 0 0 18px;font-size:.85rem">
+        <li>血小板、PT/INR、aPTT（有懷疑時加做纖維蛋白原、D-dimer）</li>
+        <li>近 14 天內手術或侵入性處置</li>
+        <li>抗凝、抗血小板、抗血管新生與標靶藥物</li>
+        <li>黑便、血便、血尿、咳血等活動性出血</li>
+        <li>已知腦轉移？黑色素瘤、肺癌、乳癌要特別留意</li>
+      </ul>
+      <div class="foot"><span class="chip g-guide">Guideline</span> <span class="chip g-cons">Expert</span></div>
+    </div>
+    <div class="card">
+      <span class="icon">👁️</span>
+      <div class="cat">給藥後監測</div>
+      <h4>顱內與顱外都要看</h4>
+      <p>除了依常規監測神經學與血壓，也要觀察<b>腫瘤部位</b>（腸胃道、泌尿道、呼吸道）的出血。義大利單中心 14 例中 3 例在腫瘤部位發生嚴重顱外出血。</p>
+      <div class="foot"><span class="chip g-expert">Case series</span></div>
+    </div>
+    <div class="card">
+      <span class="icon">🔭</span>
+      <div class="cat">未來方向</div>
+      <h4>需要前瞻性資料</h4>
+      <p>依腫瘤部位、組織學與分子特徵（如 IDH 狀態、podoplanin）分層的前瞻性研究，以及 tenecteplase 在癌症族群的安全性資料。</p>
+      <div class="foot"><span class="chip g-cons">Expert</span></div>
+    </div>
+  </div>
+
+  <p style="margin-top:16px">相關頁面：早期神經惡化與 ARAMIS（輕度中風雙抗 vs alteplase）見 <a href="stroke_progression.html">惡化型腦中風／早期神經惡化</a>；溶栓後出血性轉化的影像判讀見 <a href="stroke-hemorrhage-mri-ddx.html">出血轉換的 MRI 鑑別</a>；癌症是腦靜脈竇血栓的危險因子之一，見 <a href="cvt-evidence-update_stroke.html">腦靜脈竇血栓實證更新</a>。</p>
+</section>
+
+<!-- ===================== 08 查核 ===================== -->
+<section id="check">
+  <div class="section-label">08 · 內容可信度查核 <span class="en">Credibility Check</span></div>
+  <h2>原始整理稿中哪些可信、哪些要修正<span class="en">What holds up, what needs correction</span></h2>
+  <p class="lede">原始整理稿為 AI 檢索工具產生的回答。主軸（癌症整體未顯著增加出血、惡性腦瘤風險高、指引禁忌多屬專家意見）可信，大部分數字與原文一致。主要問題是：<b>把兩篇抗凝研究當成 tPA 出血證據</b>、對腦膜瘤安全性說得太滿、幾個引用年份與族群描述有誤，且缺少 2023–2026 年的新研究與指引。</p>
+
+  <div class="legend">
+    <span><span class="chip v-ok">✔ 已查核</span> 與文獻一致</span>
+    <span><span class="chip v-fix">▲ 需修正</span> 與文獻不符或缺漏</span>
+    <span><span class="chip v-warn">▲ 過度推論</span> 方向對但說得太滿</span>
+    <span><span class="chip v-na">○ 未能查核</span> 本次未取得原文</span>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th style="width:30%">原稿的說法</th><th style="width:14%">結果</th><th>說明</th></tr></thead>
+      <tbody>
+        <tr><td>Mosconi 2023：11 項研究、19,927 vs 183,359；ICH OR 1.35、死亡 OR 1.26、mRS 0–2 OR 0.72 與 I²</td><td><span class="chip v-ok">✔ 已查核</span></td><td>全部與原文一致。</td></tr>
+        <tr><td>NIS 2003–2015：237,687 例，「11% 合併癌症」；配對後 ICH 9.6 vs 9.7%、出血 13.2 vs 13.2%、死亡 8.4 vs 9.1%</td><td><span class="chip v-fix">▲ 需修正</span></td><td>數字正確，但 11% 是<b>非轉移性</b>癌症；轉移性癌症另外分析。引用年份應為 <b>Int J Stroke 2021;16(2):150–162</b>（原稿寫 2019）。</td></tr>
+        <tr><td>轉移性癌症打 tPA：死亡 15.8 vs 12.1%、ICH 12.8 vs 2.8%、重大出血 20.2 vs 7.1%；凝血異常 aOR 2.5</td><td><span class="chip v-ok">✔ 已查核</span></td><td>與原文一致；原稿解讀為選擇偏差也合理。</td></tr>
+        <tr><td>Weeda &amp; Bohm：13,993 例；死亡 OR 1.24、ICH OR 1.60（1.17–2.17）、住院多 1.55 天</td><td><span class="chip v-warn">▲ 部分查核</span></td><td>樣本（416 + 13,577）與方向（死亡無差異、ICH 與住院天數增加）已確認；OR 數值本次未取得原文。年份應為 <b>2019;14(1):48–52</b>（原稿寫 2018）。</td></tr>
+        <tr><td>Murthy 2013：807 vs 31,769；ICH 4.1 vs 5.5%；死亡 10.9 vs 8.5%；「轉移性 OR 10.41」</td><td><span class="chip v-warn">▲ 部分查核</span></td><td>總數 32,576 與結論（整體無差異、轉移性結局最差但 ICH 相近）已確認；摘要可查到的是<b>實體腫瘤</b>院內死亡 OR 3.02、出院回家 OR 0.18。「OR 10.41」與各百分比本次未能核對。</td></tr>
+        <tr><td>波蘭「雙中心」535 例（癌症 40 例），各項結局無差異</td><td><span class="chip v-ok">✔ 大致正確</span></td><td>40 vs 495、結局無差異已確認；文獻整理稱為多中心。個別百分比未核。</td></tr>
+        <tr><td>Japan Stroke Data Bank：203,983 人；mRS 0–2 47.5 vs 56.3%、死亡 aOR 1.59、SICH aOR 2.34；活動性癌症死亡 aOR 3.04</td><td><span class="chip v-na">○ 未能查核</span></td><td>引用（J Neurol Sci 2024;466:123234）正確，摘要數字本次未取得，教學時請回查原文。</td></tr>
+        <tr><td>表 1：原發性腦瘤 OR 0.94、惡性 OR 2.33／死亡 2.51／回家 0.36；腦實質內死亡 OR 2.51</td><td><span class="chip v-ok">✔ 已查核</span></td><td>與 Murthy 2015 一致。</td></tr>
+        <tr><td>Schwarzbach：34 例、8 例（24%）類中風、續發性 ICH 18% vs 26%</td><td><span class="chip v-ok">✔ 已查核</span></td><td>一致。原稿「惡性腫瘤 1 例發生出血」未能核對。</td></tr>
+        <tr><td>「黑色素瘤／腎細胞癌腦轉移與 GBM 是 iv tPA 出血風險最高的一群」[13][14]</td><td><span class="chip v-fix">▲ 需修正</span></td><td>[13] Donato 2015 是<b>治療劑量 enoxaparin</b> 研究，[14] Muster 2021 是 GBM 血栓與抗凝的綜述，<b>皆非 tPA 研究</b>。可作為腫瘤本身易出血的佐證，但只能類推。</td></tr>
+        <tr><td>腦轉移「1 年顱內出血累積發生率近 50%」；HR 3.98（90% CI）</td><td><span class="chip v-fix">▲ 需修正</span></td><td>任何 ICH（含微量）為 37–44%，可測量 ICH 約 20%。HR 3.98 與 90% CI 正確（原文即用 90% CI）。</td></tr>
+        <tr><td>GBM 抗凝：ICH 0–12%；Khoury 15.5 vs 2.6%；統合分析約 3 倍</td><td><span class="chip v-ok">✔ 大致正確</span></td><td>Porfidia 2020 統合分析 OR 3.66（1.84–7.29）；Khoury 15/97 vs 2/76 吻合。仍屬抗凝資料。</td></tr>
+        <tr><td>「良性軸外腫瘤（腦膜瘤）未顯示出血增加、相對安全」</td><td><span class="chip v-warn">▲ 過度推論</span></td><td>原稿漏掉最大的多中心資料 <b>TRISP 2023</b>（Neurology）：腦膜瘤 82 人 sICH 7%、致命 4%，全體 sICH 9% 偏高；腦下垂體區腫瘤 2/4 sICH。宜改為「多可考慮，但非零風險」。</td></tr>
+        <tr><td>GWTG-Stroke：40,396 例、136 例；死亡 aOR 1.01、系統性出血 aOR 1.72；47.9% 接受</td><td><span class="chip v-ok">✔ 已查核</span></td><td>一致。補充：136 例中 93 例為 1 年內腸胃道惡性腫瘤、43 例為 21 天內出血；惡性腫瘤 sICH 4.5% vs 5.1%。</td></tr>
+        <tr><td>「單中心 14 例中 3 例（21.4%）腫瘤部位嚴重顱外出血」引用 [1]</td><td><span class="chip v-fix">▲ 引用需修正</span></td><td>數字正確，原始來源是 <b>Mosconi 2022, Neurol Sci 43:4003–4006</b>，[1] 為轉引的綜述。</td></tr>
+        <tr><td>AHA/ASA 2019：軸內與腸胃道腫瘤 III: Harm（C-EO）；其他癌症 IIb；ESO 2021 未列、癌症非絕對禁忌</td><td><span class="chip v-ok">✔ 已查核</span></td><td>一致；補充軸外腫瘤為 IIa（C-EO）。</td></tr>
+        <tr><td>「約 70% 胃腸道腫瘤以出血為首發症狀」</td><td><span class="chip v-warn">▲ 過度推論</span></td><td>出自 2025 綜述的轉述，比例依腫瘤部位差異很大，本頁未採用此數字。</td></tr>
+        <tr><td>內容範圍</td><td><span class="chip v-fix">▲ 需補充</span></td><td>補入：ITACA 2025（521 位活動性癌症，比較打與不打）、TRISP 2023（顱內腫瘤）、McIntyre 2026（腦下垂體腫瘤）、Huang 2020 統合分析、AHA/ASA 2026 指引與 tenecteplase 現況、給藥前清單。</td></tr>
+        <tr><td>版面</td><td><span class="chip v-fix">▲ 已修正</span></td><td>原稿開頭有誤植文字（「脖子：」）、表 1 被移到附錄、部分標題為簡體字（「见附录」「参考文献」）；已整併並改為台灣用語。</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ===================== 09 測驗 ===================== -->
+<section id="quiz">
+  <div class="section-label">09 · 自我測驗 <span class="en">Self-check</span></div>
+  <h2>五題快速檢視</h2>
+  <div id="quiz-box"></div>
+  <div class="score" id="score"></div>
+</section>
+
+<!-- ===================== 10 文獻 ===================== -->
+<section id="refs">
+  <div class="section-label">10 · 參考文獻 <span class="en">References</span></div>
+  <h2>引用來源</h2>
+
+  <div class="ref-sub">統合分析與綜述</div>
+  <ul class="ref-list">
+    <li><span class="ref-num">[1]</span><span>Burini A, Paciaroni M, D'Anna L, et al. Intravenous thrombolysis in the context of stroke and cancer. <i>J Thromb Thrombolysis.</i> 2025;58(7):774-784. <span class="doi">DOI: 10.1007/s11239-025-03156-5</span> ✔ 已查核</span></li>
+    <li><span class="ref-num">[2]</span><span>Mosconi MG, Capponi A, Paciaroni M. Systemic thrombolysis in patients with acute stroke and active cancer: a systematic review and meta-analysis. <i>Intern Emerg Med.</i> 2023;18(6):1843-1850. <span class="doi">DOI: 10.1007/s11739-023-03312-w</span> ✔ 已查核</span></li>
+    <li><span class="ref-num">[3]</span><span>Huang S, Lu X, Tang LV, Hu Y. Efficacy and safety of intravenous thrombolysis for acute ischemic stroke in cancer patients: a systematic review and meta-analysis. <i>Am J Transl Res.</i> 2020;12(8):4795-4806. PMID 32913551 ✔ 已查核（新增）</span></li>
+    <li><span class="ref-num">[4]</span><span>Aloizou AM, Palaiodimou L, Aloizou D, et al. Acute reperfusion treatment and secondary prevention of cancer-related stroke: comprehensive overview and proposal of clinical algorithm. <i>Ther Adv Neurol Disord.</i> 2023;16. <span class="doi">DOI: 10.1177/17562864231180717</span></span></li>
+  </ul>
+
+  <div class="ref-sub">癌症 vs 非癌症（世代與登錄研究）</div>
+  <ul class="ref-list">
+    <li><span class="ref-num">[5]</span><span>Owusu-Guha J, Guha A, Miller PE, et al. Contemporary utilization patterns and outcomes of thrombolytic administration for ischemic stroke among patients with cancer. <i>Int J Stroke.</i> 2021;16(2):150-162. <span class="doi">DOI: 10.1177/1747493019895709</span> ✔ 已查核（年份已更正）</span></li>
+    <li><span class="ref-num">[6]</span><span>Weeda ER, Bohm N. Association between comorbid cancer and outcomes among admissions for acute ischemic stroke receiving systemic thrombolysis. <i>Int J Stroke.</i> 2019;14(1):48-52. <span class="doi">DOI: 10.1177/1747493018778135</span>（年份已更正）</span></li>
+    <li><span class="ref-num">[7]</span><span>Murthy SB, Karanth S, Shah S, et al. Thrombolysis for acute ischemic stroke in patients with cancer: a population study. <i>Stroke.</i> 2013;44(12):3573-3576. <span class="doi">DOI: 10.1161/STROKEAHA.113.003058</span>（&gt;10 年）</span></li>
+    <li><span class="ref-num">[8]</span><span>Sobolewski P, Brola W, Szczuchniak W, et al. Safety of intravenous thrombolysis for acute ischaemic stroke including concomitant neoplastic disease sufferers – experience from Poland. <i>Int J Clin Pract.</i> 2015;69(6):666-673. <span class="doi">DOI: 10.1111/ijcp.12586</span></span></li>
+    <li><span class="ref-num">[9]</span><span>Mosconi MG 等。義大利單中心活動性癌症溶栓世代研究（14 vs 248）。<i>Neurol Sci.</i> 2022;43:4003-4006.（新增：原稿轉引之原始來源；完整標題本次未取得）</span></li>
+    <li><span class="ref-num">[10]</span><span>Cancelloni V, Merlino G, Costamagna G, et al. Intravenous thrombolysis in patients with acute ischaemic stroke and active cancer (the ITACA-stroke study). <i>J Neurol.</i> 2025;272(11):723. <span class="doi">DOI: 10.1007/s00415-025-13458-6</span> ✔ 已查核（新增）</span></li>
+    <li><span class="ref-num">[11]</span><span>Inohara T, Liang L, Kosinski AS, et al. Thrombolytic therapy in older acute ischemic stroke patients with gastrointestinal malignancy or recent bleeding. <i>Eur Stroke J.</i> 2020;5(1):47-55. <span class="doi">DOI: 10.1177/2396987319871784</span> ✔ 已查核</span></li>
+    <li><span class="ref-num">[12]</span><span>Yoshimoto T, Toyoda K, Yoshimura S, et al. Outcomes in ischemic and hemorrhagic stroke patients with cancer: the Japan Stroke Data Bank. <i>J Neurol Sci.</i> 2024;466:123234. <span class="doi">DOI: 10.1016/j.jns.2024.123234</span>（數字未查核）</span></li>
+  </ul>
+
+  <div class="ref-sub">顱內腫瘤</div>
+  <ul class="ref-list">
+    <li><span class="ref-num">[13]</span><span>Murthy SB, Moradiya Y, Shah S, et al. In-hospital outcomes of thrombolysis for acute ischemic stroke in patients with primary brain tumors. <i>J Clin Neurosci.</i> 2015;22(3):474-478. <span class="doi">DOI: 10.1016/j.jocn.2014.09.016</span> ✔ 已查核</span></li>
+    <li><span class="ref-num">[14]</span><span>Seystahl K, Martinez-Majander N, Salerno A, et al. Intravenous thrombolysis with or without endovascular treatment for suspected ischemic stroke in patients with intracranial tumors. <i>Neurology.</i> 2023;101(12):e1241-e1255. <span class="doi">DOI: 10.1212/WNL.0000000000207624</span> ✔ 已查核（新增）</span></li>
+    <li><span class="ref-num">[15]</span><span>McIntyre MK, Chen H, Gandhi D, et al. Intravenous thrombolysis for ischemic stroke patients with pituitary neoplasms: a nationwide study and scoping review. <i>NeuroSci.</i> 2026;7(1):19. <span class="doi">DOI: 10.3390/neurosci7010019</span> ✔ 已查核（新增）</span></li>
+    <li><span class="ref-num">[16]</span><span>Schwarzbach CJ, Ebert A, Hennerici MG, et al. Off-label use of IV t-PA in patients with intracranial neoplasm and cavernoma. <i>Ther Adv Neurol Disord.</i> 2018;11. <span class="doi">DOI: 10.1177/1756285617753423</span> ✔ 已查核</span></li>
+    <li><span class="ref-num">[17]</span><span>Etgen T, Steinich I, Gsottschneider L. Thrombolysis for ischemic stroke in patients with brain tumors. <i>J Stroke Cerebrovasc Dis.</i> 2014;23(2):361-366. <span class="doi">DOI: 10.1016/j.jstrokecerebrovasdis.2013.05.004</span>（內容未查核）</span></li>
+  </ul>
+
+  <div class="ref-sub">抗凝與腫瘤出血（非 tPA 研究）</div>
+  <ul class="ref-list">
+    <li><span class="ref-num">[18]</span><span>Donato J, Campigotto F, Uhlmann EJ, et al. Intracranial hemorrhage in patients with brain metastases treated with therapeutic enoxaparin: a matched cohort study. <i>Blood.</i> 2015;126(4):494-499. <span class="doi">DOI: 10.1182/blood-2015-02-626788</span> ✔ 已查核</span></li>
+    <li><span class="ref-num">[19]</span><span>Muster V, Gary T. Contrasts in glioblastoma—venous thromboembolism versus bleeding risk. <i>Cells.</i> 2021;10(6):1414. <span class="doi">DOI: 10.3390/cells10061414</span></span></li>
+    <li><span class="ref-num">[20]</span><span>Porfidia A, Giordano M, Sturiale CL, et al. Risk of intracranial bleeding in patients with primary brain cancer receiving therapeutic anticoagulation for venous thromboembolism: a meta-analysis. <i>Brain Behav.</i> 2020;10(6):e01638. <span class="doi">DOI: 10.1002/brb3.1638</span> ✔ 已查核（新增）</span></li>
+  </ul>
+
+  <div class="ref-sub">指引</div>
+  <ul class="ref-list">
+    <li><span class="ref-num">[21]</span><span>Powers WJ, Rabinstein AA, Ackerson T, et al. Guidelines for the early management of patients with acute ischemic stroke: 2019 update to the 2018 guidelines. <i>Stroke.</i> 2019;50(12):e344-e418. <span class="doi">DOI: 10.1161/STR.0000000000000211</span></span></li>
+    <li><span class="ref-num">[22]</span><span>Prabhakaran S, et al. 2026 Guideline for the early management of patients with acute ischemic stroke: a guideline from the American Heart Association/American Stroke Association. <i>Stroke.</i> 2026. <span class="doi">DOI: 10.1161/STR.0000000000000513</span>（癌症條文分級未取得原文）</span></li>
+    <li><span class="ref-num">[23]</span><span>Berge E, Whiteley W, Audebert H, et al. European Stroke Organisation (ESO) guidelines on intravenous thrombolysis for acute ischaemic stroke. <i>Eur Stroke J.</i> 2021;6(1):I-LXII. <span class="doi">DOI: 10.1177/2396987321989865</span></span></li>
+  </ul>
+  <p style="margin-top:16px;font-size:.8rem;color:var(--text-faint);">「已查核」僅表示與檢索到的摘要、全文或指引一致；標為「未能查核」的數字請勿直接用於教學或發表。本頁所有結論來自觀察性研究，臨床決策請依最新指引、院內流程與個案評估。</p>
+</section>
+
+<footer>
+  N-Teaching 神經科教學研究部 · 本頁面為住院醫師／專科護理師教學用整理資料，非臨床診斷依據 · <a href="index.html">返回首頁</a>
+</footer>
+
+<script>
+/* 自我測驗：要新增題目，複製一個 {...} 區塊再修改文字即可 */
+var QUIZ = [
+  { q: "72 歲男性，3 年前大腸癌術後、目前無化放療，發病 2 小時 NIHSS 9，血小板與 INR 正常、無出血。關於 IV 血栓溶解，何者最正確？",
+    opts: ["有癌症病史，一律不可溶栓", "依一般適應症與禁忌症評估即可；多數研究未見癌症病人出血增加", "只能用 tenecteplase", "必須先會診腫瘤科才能給藥"],
+    a: 1, why: "已緩解、非治療中的癌症與一般病人相近；指引並未把癌症本身列為禁忌。會診腫瘤科可幫助判斷餘命，但不應延誤給藥。" },
+  { q: "下列何者是「有 tPA 直接資料、且出血風險達統計意義升高」的族群？",
+    opts: ["腦膜瘤", "惡性原發性腦瘤（如膠質母細胞瘤）", "已緩解的乳癌", "腦下垂體腺瘤"],
+    a: 1, why: "Murthy 2015（NIS）：惡性原發性腦瘤顱內出血 OR 2.33（1.49–3.65）、死亡 OR 2.51。腦膜瘤可考慮但 sICH 約 7%；腦下垂體腫瘤資料互相矛盾。" },
+  { q: "黑色素瘤腦轉移「出血風險高」最主要的證據來源是？",
+    opts: ["大型 tPA 隨機試驗", "NIS 溶栓資料庫的黑色素瘤亞組", "腦轉移病人接受抗凝的世代研究與自然病程資料", "ESO 2021 指引的系統性回顧"],
+    a: 2, why: "Donato 2015 是治療劑量 enoxaparin 的配對世代研究：黑色素瘤／腎細胞癌相對肺癌的可測量 ICH HR 3.98。目前沒有直接的 tPA 資料，屬類推。" },
+  { q: "美國 NIS 資料中，轉移性癌症病人打 tPA 者顱內出血 12.8% vs 未打 2.8%。最適當的解讀是？",
+    opts: ["tPA 在轉移性癌症的出血風險是 4.6 倍", "比較對象是「打 vs 不打」，受選擇偏差與中風嚴重度影響，不能直接歸因於 tPA", "轉移性癌症是 tPA 的絕對禁忌", "應改用雙倍劑量"],
+    a: 1, why: "只有 2.7% 轉移性癌症病人接受 tPA；被治療的多是較嚴重的中風。同一研究中，凝血功能異常是溶栓後死亡的獨立預測因子（aOR 2.5）。" },
+  { q: "已知膠質母細胞瘤的病人突發右側無力，CTA 顯示左側 M1 阻塞。最合理的處置是？",
+    opts: ["給予 alteplase 0.9 mg/kg 後再評估", "避免 IV 血栓溶解，評估直接機械取栓", "改用 tenecteplase，因為在癌症病人較安全", "不做任何再灌流治療"],
+    a: 1, why: "軸內腫瘤依 AHA/ASA 屬可能有害；有大血管阻塞時可直接取栓，取栓在癌症病人未見顱內出血增加。Tenecteplase 在癌症族群沒有專門安全性資料。另須先排除腫瘤相關類中風。" }
+];
+var answered = 0, correct = 0;
+(function build(){
+  var box = document.getElementById("quiz-box");
+  QUIZ.forEach(function(item, qi){
+    var d = document.createElement("div"); d.className = "q";
+    var h = document.createElement("h4"); h.textContent = (qi+1) + ". " + item.q; d.appendChild(h);
+    item.opts.forEach(function(o, oi){
+      var b = document.createElement("button"); b.className = "opt"; b.type = "button"; b.textContent = o;
+      b.onclick = function(){
+        if (d.classList.contains("done")) return;
+        d.classList.add("done"); answered++;
+        var btns = d.querySelectorAll(".opt");
+        btns[item.a].classList.add("right");
+        if (oi === item.a) { correct++; } else { b.classList.add("wrong"); }
+        document.getElementById("score").textContent = "目前答對 " + correct + " / " + answered + "（共 " + QUIZ.length + " 題）";
+      };
+      d.appendChild(b);
+    });
+    var w = document.createElement("div"); w.className = "why"; w.textContent = "解析：" + item.why; d.appendChild(w);
+    box.appendChild(d);
+  });
+})();
+</script>
+</body>
+</html>

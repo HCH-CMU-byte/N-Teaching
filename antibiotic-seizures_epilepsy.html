@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="nt:category" content="epilepsy">
+<meta name="nt:label" content="Antibiotic Seizures">
+<meta name="nt:icon" content="💊">
+<meta name="nt:summary" content="哪些抗生素會誘發癲癇發作、風險到底多高、是濃度還是劑量決定、機轉為何，以及為什麼處理不只是停藥。每個數字都回到原始研究核對，並附 cefepime 腎功能劑量表與 carbapenem–valproate 交互作用的處理原則。">
+<meta name="nt:tags" content="抗生素, cefepime, 碳青黴烯, 藥物誘發癲癇, 非抽搐性癲癇重積">
+<meta name="nt:order" content="4">
+<meta name="nt:updated" content="2026-12-18">
+<title>抗生素誘發的癲癇發作：風險、濃度、機轉與處理｜HCH-FYH Neurology</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700;900&family=Noto+Sans+TC:wght@400;500;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* 色票：與首頁（index.html）同一組深色色票 */
+:root{
+  --bg:#0d1117; --bg-card:#161b22; --bg-hover:#1c2128;
+  --border:rgba(255,255,255,.10); --border-strong:rgba(255,255,255,.20);
+  --text:#e6edf3; --dim:#8b949e; --faint:#6e7681;
+  --amber:#e3b341; --blue:#58a6ff; --green:#39d353; --red:#f0616f; --purple:#bc8cff;
+  --amber-bg:rgba(227,179,65,.10); --blue-bg:rgba(88,166,255,.10); --green-bg:rgba(57,211,83,.10);
+  --red-bg:rgba(240,97,111,.10); --purple-bg:rgba(188,140,255,.10);
+  --serif:'Noto Serif TC',serif; --sans:'Noto Sans TC',sans-serif; --mono:'IBM Plex Mono',monospace;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth; scroll-padding-top:64px;}
+body{margin:0; background:var(--bg); color:var(--text); font-family:var(--sans); line-height:1.75; -webkit-font-smoothing:antialiased;}
+a{color:var(--blue);}
+.wrap{max-width:920px; margin:0 auto; padding:0 24px;}
+
+/* ---- 頁內章節導覽（站台導覽由統一頁首提供） ---- */
+.topnav{position:sticky; top:0; z-index:100; background:rgba(13,17,23,.94); backdrop-filter:blur(8px); border-bottom:1px solid var(--border); padding:8px 28px;}
+.topnav .links{display:flex; gap:2px; max-width:1100px; margin:0 auto; overflow-x:auto; scrollbar-width:none;}
+.topnav a{color:var(--dim); text-decoration:none; font-size:.84rem; padding:6px 12px; border-radius:6px; white-space:nowrap;}
+.topnav a:hover{background:var(--bg-hover); color:var(--text);}
+
+/* ---- Hero ---- */
+.hero{padding:64px 24px 44px; border-bottom:1px solid var(--border); background:radial-gradient(900px 300px at 12% -10%, rgba(88,166,255,.12), transparent 60%), radial-gradient(700px 260px at 100% 0, rgba(188,140,255,.10), transparent 60%);}
+.hero-in{max-width:920px; margin:0 auto;}
+.eyebrow{font-family:var(--mono); font-size:.76rem; letter-spacing:.1em; text-transform:uppercase; color:var(--blue); display:flex; align-items:center; gap:10px; margin-bottom:16px;}
+.eyebrow::before{content:""; width:26px; height:1px; background:var(--blue);}
+.hero h1{font-family:var(--serif); font-weight:900; font-size:clamp(1.6rem,4vw,2.4rem); line-height:1.38; margin:0 0 16px;}
+.hero p.lede{color:var(--dim); font-size:1.02rem; max-width:68ch; margin:0 0 26px;}
+.stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px;}
+.stat{background:var(--bg-card); border:1px solid var(--border); border-radius:12px; padding:16px 18px;}
+.stat b{display:block; font-family:var(--mono); font-size:1.7rem; font-weight:600; color:var(--text); line-height:1.2;}
+.stat span{font-size:.82rem; color:var(--dim);}
+
+/* ---- 區塊 ---- */
+section.block{padding:54px 0; border-bottom:1px solid var(--border);}
+.label{font-family:var(--mono); font-size:.76rem; letter-spacing:.08em; text-transform:uppercase; color:var(--blue); margin-bottom:10px; display:flex; gap:10px; align-items:center;}
+.label .n{background:var(--blue-bg); color:var(--blue); border:1px solid rgba(88,166,255,.3); border-radius:6px; padding:1px 8px;}
+h2{font-family:var(--serif); font-size:clamp(1.3rem,2.6vw,1.8rem); margin:0 0 10px; font-weight:800;}
+h3{font-family:var(--serif); font-size:1.15rem; margin:34px 0 10px;}
+p.intro{color:var(--dim); max-width:72ch; margin:0 0 26px;}
+p{margin:0 0 12px;}
+ul{padding-left:20px; margin:6px 0 12px;} li{margin-bottom:4px;}
+
+/* ---- 卡片／標籤 ---- */
+.grid{display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(260px,1fr));}
+.card{background:var(--bg-card); border:1px solid var(--border); border-radius:12px; padding:20px; border-top:3px solid var(--c,var(--blue));}
+.card h4{margin:0 0 8px; font-family:var(--serif); font-size:1.02rem; line-height:1.5;}
+.card p,.card li{font-size:.9rem; color:var(--dim);} .card p:last-child{margin-bottom:0;}
+.card .foot{margin-top:12px; padding-top:10px; border-top:1px dashed var(--border); font-family:var(--mono); font-size:.72rem; color:var(--faint); display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;}
+.c-blue{--c:var(--blue);} .c-amber{--c:var(--amber);} .c-green{--c:var(--green);} .c-red{--c:var(--red);} .c-purple{--c:var(--purple);}
+.badge{display:inline-block; font-family:var(--mono); font-size:.68rem; font-weight:600; padding:2px 9px; border-radius:999px; white-space:nowrap;}
+.g-a{background:var(--green-bg); color:var(--green); border:1px solid rgba(57,211,83,.3);}
+.g-b{background:var(--amber-bg); color:var(--amber); border:1px solid rgba(227,179,65,.3);}
+.g-c{background:var(--red-bg); color:var(--red); border:1px solid rgba(240,97,111,.3);}
+.callout{border-radius:12px; padding:16px 18px; margin:18px 0; font-size:.92rem; border:1px solid var(--border); background:var(--bg-card);}
+.callout h5{margin:0 0 6px; font-size:.92rem;} .callout p:last-child{margin:0;}
+.callout.red{background:var(--red-bg); border-color:rgba(240,97,111,.3);}
+.callout.amber{background:var(--amber-bg); border-color:rgba(227,179,65,.3);}
+.callout.green{background:var(--green-bg); border-color:rgba(57,211,83,.3);}
+.callout.blue{background:var(--blue-bg); border-color:rgba(88,166,255,.3);}
+
+/* ---- 查核紀錄 ---- */
+.check{background:#0a0e13; border:1px solid var(--border-strong); border-radius:16px; padding:22px 24px 8px;}
+.check h3{margin:0 0 6px;} .check .sub{color:var(--dim); font-size:.88rem; margin:0 0 16px;}
+.row{font-family:var(--mono); font-size:.82rem; line-height:1.85; border-top:1px solid var(--border); padding:14px 0;}
+.row div{display:flex; gap:10px; padding:2px 0;} .row .m{flex-shrink:0; width:14px;}
+.row .old{color:var(--faint);} .row .old .t{text-decoration:line-through; text-decoration-color:rgba(240,97,111,.6);} .row .old .m{color:var(--red);}
+.row .new{color:#d3ecdc;} .row .new .m{color:var(--green);}
+.row .unk{color:#f2dc9b;} .row .unk .m{color:var(--amber);}
+.row .src{color:var(--faint); font-size:.74rem; padding-left:24px;}
+details.fold{border-top:1px solid var(--border); padding:12px 0; font-size:.88rem;}
+details.fold summary{cursor:pointer; color:var(--text); font-weight:600;}
+details.fold ul{color:var(--dim); font-size:.86rem;}
+
+/* ---- 長條圖 ---- */
+.bars{display:grid; gap:10px; margin:14px 0;}
+.bar{display:grid; grid-template-columns:170px 1fr 48px; align-items:center; gap:12px; font-size:.88rem;}
+.bar .track{height:14px; background:var(--bg-hover); border-radius:7px; overflow:hidden;}
+.bar .fill{height:100%; border-radius:7px; background:var(--c,var(--blue)); width:0; transition:width .9s cubic-bezier(.2,.8,.2,1);}
+.bar b{font-family:var(--mono); text-align:right;}
+@media (max-width:560px){.bar{grid-template-columns:110px 1fr 40px;}}
+
+/* ---- 表格 ---- */
+.tw{overflow-x:auto; border:1px solid var(--border); border-radius:12px; background:var(--bg-card); margin:16px 0;}
+table{width:100%; border-collapse:collapse; font-size:.87rem; min-width:620px;}
+th,td{padding:11px 14px; border-bottom:1px solid var(--border); text-align:left; vertical-align:top;}
+th{font-family:var(--mono); font-size:.72rem; text-transform:uppercase; letter-spacing:.05em; color:var(--faint); background:rgba(255,255,255,.02);}
+tr:last-child td{border-bottom:none;} td{color:var(--dim);} td:first-child{color:var(--text);}
+.chip{display:inline-block; font-family:var(--mono); font-size:.68rem; font-weight:600; padding:2px 9px; border-radius:999px;}
+.chip.lo{background:var(--green-bg); color:var(--green);} .chip.mid{background:var(--amber-bg); color:var(--amber);} .chip.hi{background:var(--red-bg); color:var(--red);}
+
+/* ---- 階段 ---- */
+.phases{display:grid; grid-template-columns:repeat(4,1fr); gap:0; margin:6px 0;}
+.phase{background:var(--bg-card); border:1px solid var(--border); padding:16px 14px; font-size:.85rem; color:var(--dim);}
+.phase + .phase{border-left:none;} .phase:first-child{border-radius:12px 0 0 12px;} .phase:last-child{border-radius:0 12px 12px 0;}
+.phase h4{margin:0 0 6px; font-family:var(--serif); font-size:.98rem; color:var(--text);}
+.phase .t{font-family:var(--mono); font-size:.7rem; color:var(--blue); display:block; margin-bottom:6px;}
+@media (max-width:860px){.phases{grid-template-columns:1fr; gap:8px;} .phase{border-radius:12px !important; border-left:1px solid var(--border) !important;}}
+
+/* ---- 檢核清單 ---- */
+.cl{background:var(--bg-card); border:1px solid var(--border); border-radius:12px; padding:18px 20px;}
+.cl label{display:flex; gap:10px; align-items:flex-start; font-size:.9rem; color:var(--dim); padding:6px 0; cursor:pointer;}
+.cl input{margin-top:6px; accent-color:var(--green);}
+.cl input:checked + span{color:var(--text);}
+
+/* ---- 測驗 ---- */
+.qcard{background:var(--bg-card); border:1px solid var(--border); border-radius:14px; padding:20px; margin-bottom:14px;}
+.qcard h5{margin:0 0 12px; font-size:.97rem; font-weight:500; line-height:1.65;} .qcard h5 span{font-family:var(--mono); color:var(--blue); margin-right:8px;}
+.qopt{display:block; width:100%; text-align:left; font-family:var(--sans); font-size:.9rem; color:var(--text); background:var(--bg); border:1px solid var(--border); border-radius:10px; padding:10px 14px; margin-bottom:8px; cursor:pointer;}
+.qopt:hover{border-color:var(--blue);} .qopt.ok{border-color:var(--green); background:var(--green-bg);} .qopt.no{border-color:var(--red); background:var(--red-bg);}
+.exp{display:none; margin-top:10px; font-size:.88rem; color:var(--dim); border-left:3px solid var(--green); padding:8px 14px; background:var(--bg);} .qcard.done .exp{display:block;}
+.score{font-family:var(--mono); font-size:.85rem; color:var(--dim);}
+
+/* ---- 參考文獻 ---- */
+ol.refs{font-size:.84rem; color:var(--dim); padding-left:22px;} ol.refs li{margin-bottom:9px;}
+.rel{display:grid; gap:10px; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); margin-top:12px;}
+.rel a{display:block; background:var(--bg-card); border:1px solid var(--border); border-radius:10px; padding:14px 16px; text-decoration:none; color:var(--text); font-size:.9rem;}
+.rel a:hover{border-color:var(--blue); background:var(--bg-hover);}
+.rel a span{display:block; color:var(--dim); font-size:.8rem; margin-top:4px;}
+footer{padding:36px 24px 60px; color:var(--faint); font-size:.8rem; text-align:center;}
+</style>
+</head>
+<body>
+<script src="assets/site-header.js"></script>
+
+<nav class="topnav" aria-label="本頁章節">
+  <div class="links">
+    <a href="#check">證據查核</a><a href="#which">哪些抗生素</a><a href="#risk">風險多高</a><a href="#dose">劑量與濃度</a>
+    <a href="#mech">機轉</a><a href="#ddi">交互作用</a><a href="#mgmt">處理</a><a href="#prevent">預防</a>
+    <a href="#quiz">自我測驗</a><a href="#refs">參考文獻</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-in">
+    <div class="eyebrow">Epilepsy · Antibiotic Neurotoxicity</div>
+    <h1>抗生素誘發的癲癇發作：風險、濃度、機轉與處理</h1>
+    <p class="lede">依「哪些藥 → 風險多高 → 是劑量還是濃度 → 機轉 → 交互作用 → 處理」整理。每個數字都回到原始研究核對，標示證據強度；查不到出處的數字直接標示出來，請保守引用。</p>
+    <div class="stats">
+      <div class="stat"><b>87%</b><span>198 例 cefepime 神經毒性中合併腎功能不全；其中一半的人劑量超過腎功能上限</span></div>
+      <div class="stat"><b>31%</b><span>cefepime 神經毒性以非抽搐性癲癇重積（NCSE）表現，明顯抽搐只占 11%</span></div>
+      <div class="stat"><b>−44 mg/L</b><span>合併 carbapenem 後 valproate 血中濃度的平均下降幅度，加高劑量補不回來</span></div>
+    </div>
+  </div>
+</header>
+
+<!-- ================= 01 證據查核 ================= -->
+<section class="block" id="check">
+  <div class="wrap">
+    <div class="label"><span class="n">01</span>證據查核</div>
+    <h2>哪些常見說法需要修正</h2>
+    <p class="intro">灰色刪除線是常被引用但與原始研究不符、或過度推論的說法；綠色是查核後的內容；黃色是我找不到原始出處、無法核實的部分，教學時請標註為待查。</p>
+
+    <div class="check">
+      <h3>查核紀錄</h3><p class="sub">共 9 項修正、3 項無法核實，並補上原稿缺漏的 cefepime 腎功能劑量與濃度門檻。</p>
+
+      <div class="row">
+        <div class="old"><span class="m">−</span><span class="t">頭孢菌素是競爭性 GABA_A 拮抗，「因此致癲性通常比青黴素類更高」</span></div>
+        <div class="new"><span class="m">+</span><span>原始回顧只描述機轉不同（青黴素類作用於接近 picrotoxin 的通道孔、屬非競爭性；頭孢菌素為競爭性拮抗），並沒有據此比較兩類藥的臨床致癲性。實際臨床資料反而是高劑量 penicillin G 與 imipenem 被列在最高風險，單憑受體動力學推論強弱並不成立</span></div>
+        <div class="src">Wanleenuwat 2020 [1]</div>
+      </div>
+      <div class="row">
+        <div class="old"><span class="m">−</span><span class="t">penicillin G 的致癲性「與腦中濃度無關地偏高」</span></div>
+        <div class="new"><span class="m">+</span><span>說法與機轉相矛盾。青黴素類的致癲性正是濃度依賴的：血腦屏障受損或腎功能不全時腦中濃度升高，風險才上升。正確的說法是「在同劑量下 penicillin G 的本質致癲性高於取代型青黴素（ampicillin、amoxicillin）」</span></div>
+        <div class="src">Wanleenuwat 2020 [1]</div>
+      </div>
+      <div class="row">
+        <div class="old"><span class="m">−</span><span class="t">fluoroquinolone 世代研究「整體看不到風險增加，次族群 ≥65 歲 HR 1.29、CKD HR 1.43；以 macrolide 為對照整體 HR 0.89」</span></div>
+        <div class="new"><span class="m">+</span><span>原始研究（德國 InGef 健保資料庫 2016–2023，3,250,916 人）的對照藥是 <b>amoxicillin</b>，原稿未交代。整體 HR 1.10（95% CI 0.995–1.23），確實未達顯著；風險上升見於高齡、<b>無癲癇病史者</b>與 CKD 三個次族群（原稿漏了第二項）。改以 macrolide 為對照後，只有 CKD 次族群仍顯著：HR 1.65（95% CI 1.03–2.63）。原稿列的 1.29、1.43、0.89 三個數字在摘要中查無對應</span></div>
+        <div class="src">Tassopoulou 2026 [15]</div>
+      </div>
+      <div class="row">
+        <div class="old"><span class="m">−</span><span class="t">carbapenem–valproate：癲癇「多於開始 carbapenem 後 1–3 天發生」</span></div>
+        <div class="new"><span class="m">+</span><span>混淆了兩件事。1–3 天是<b>血中濃度開始下降</b>的時間（停藥後 1–2 週回升）；<b>癲癇發作</b>的中位數是用藥後 2.6 天（IQR 1.6–5.4 天）。濃度平均下降 43.98 mg/L（95% CI 39.78–48.18），合併治療期間發作頻率增加 26.3%</span></div>
+        <div class="src">Chai 2021 [14]；Petrucelli 2024 [6]</div>
+      </div>
+      <div class="row">
+        <div class="old"><span class="m">−</span><span class="t">metronidazole：CNS／PNS 不良事件發生率 0.05/1000 patient-days，CNS 事件中癲癇占 15%</span></div>
+        <div class="new"><span class="m">+</span><span>這兩個數字在所引研究的摘要中查無對應。可核實的族群資料是：加拿大 ≥66 歲、336,425 名初次使用者，100 天內神經事件 0.25%（腦病變／小腦症候群 0.2%、周邊神經病變 0.05%），以 clindamycin 為對照的校正 OR 1.43（1.26–1.63），且<b>看不到劑量反應關係</b>。該研究的結果定義裡沒有癲癇</span></div>
+        <div class="src">Daneman 2021 [17]；Lee 2023 [16]</div>
+      </div>
+      <div class="row">
+        <div class="old"><span class="m">−</span><span class="t">doripenem OR 0.44，所以 doripenem 較安全</span></div>
+        <div class="new"><span class="m">+</span><span>doripenem 的 95% CI 是 0.13–1.53、ertapenem 是 0.22–7.74，兩者都跨過 1，只能說「證據不足」而不是「較安全」。統合分析中真正達顯著的只有整體碳青黴烯（OR 1.87，1.35–2.59）與 imipenem（OR 3.50，2.23–5.49）</span></div>
+        <div class="src">Cannon 2014 [8]</div>
+      </div>
+      <div class="row">
+        <div class="old"><span class="m">−</span><span class="t">cefepime 神經毒性「症狀平均在開始用藥後 5 天出現」（無其他預後資訊）</span></div>
+        <div class="new"><span class="m">+</span><span>數字正確（平均 5 天、SD 4 天），但原稿漏掉兩項教學上重要的資料：33% 的人接受了抗癲癇藥物治療；13% 在同一次住院中死亡（作者明確表示無法歸因於 cefepime）</span></div>
+        <div class="src">Appa 2017 [5]</div>
+      </div>
+      <div class="row">
+        <div class="unk"><span class="m">?</span><span>FAERS 的 ROR 數列（imipenem-cilastatin 21.5 ＞ ertapenem 18.3 ＞ cefepime 15.0 …）與「抗生素相關不良事件中 1.29% 為癲癇」：原始摘要只寫「共 10 種抗生素與癲癇有顯著關聯、imipenem-cilastatin 的通報勝算比最高」，沒有列出數值。排序方向可用，<b>個別數值請勿直接引用</b></span></div>
+        <div class="src">Zou 2023 [3]</div>
+      </div>
+      <div class="row">
+        <div class="unk"><span class="m">?</span><span>「imipenem 風險差 ≤2 g/day 為 0.003、&gt;2 g/day 為 0.008」與「仿單頻率 imipenem 0.4%、meropenem 0.7%、ertapenem 0.5%」：統合分析摘要未載。另一篇回顧給的數字差距很大（imipenem 早期資料 3–33%、ertapenem 0.18%、meropenem 連續癇樣放電 0.19%），顯示這類「仿單發生率」隨年代與族群變動極大</span></div>
+        <div class="src">Cannon 2014 [8]；Wanleenuwat 2020 [1]</div>
+      </div>
+      <div class="row">
+        <div class="unk"><span class="m">?</span><span>「4,445 名臨床試驗病人中，癲癇見於 0.2% 的療程」（頭孢菌素整體）：未能取得原文核實，教學時請標為待查</span></div>
+        <div class="src">Esposito 2017 [4]</div>
+      </div>
+      <div class="row">
+        <div class="new"><span class="m">+</span><span><b>補充原稿缺漏</b>：cefepime 依肌酸酐清除率的仿單劑量表（見第 04 節）；cefepime 血中濃度與神經毒性的門檻（trough 低於 7.7 mg/L 未見神經毒性、≥38.1 mg/L 全部出現，建議目標 &lt;7.5 mg/L）；以及 isoniazid 中毒時 pyridoxine 的實際給法</span></div>
+        <div class="src">FDA Maxipime 仿單 2016 [18]；Boschung-Pasquier 2020 [19]</div>
+      </div>
+
+      <details class="fold">
+        <summary>原稿排版與用字需修正之處</summary>
+        <ul>
+          <li>數學標記殘留：「$80$–$150$ mg/kg」「IC_(50)」「40^(∘)C」應改為一般文字。</li>
+          <li>簡體字混入：「见附录」「来处理」「参考文献」已改為正體。</li>
+          <li>表 1 被放到附錄、與正文脫節，已改為就地呈現。</li>
+        </ul>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 02 哪些抗生素 ================= -->
+<section class="block" id="which">
+  <div class="wrap">
+    <div class="label"><span class="n">02</span>致病藥物</div>
+    <h2>哪些抗生素會誘發癲癇發作</h2>
+    <p class="intro">幾乎每一大類抗生素都有過報告，但證據等級普遍偏低（多為病例報告、病例系列與上市後通報）。以下依「臨床上值得警覺的程度」分層。</p>
+
+    <div class="grid">
+      <div class="card c-red">
+        <h4>β-內醯胺類：青黴素 <span class="badge g-b">證據 B</span></h4>
+        <p>高劑量 penicillin G 風險最高，尤其靜脈大劑量、腎功能不全或腦膜發炎時。piperacillin／tazobactam、ampicillin、amoxicillin、oxacillin 亦有報告。</p>
+        <p>表現可為意識混亂、肌陣攣、全身性發作或腦病變。</p>
+        <div class="foot"><span>取代型青黴素風險較低</span><span>[1][2]</span></div>
+      </div>
+      <div class="card c-red">
+        <h4>β-內醯胺類：頭孢菌素 <span class="badge g-b">證據 B</span></h4>
+        <p><b>cefepime 最常被報告</b>，典型是腦病變加肌陣攣，明顯抽搐反而少見。ceftazidime、cefazolin、cefotiam、ceftriaxone、cefotaxime 也有報告。</p>
+        <p>幾乎都發生在腎功能不全而劑量未調整的病人。</p>
+        <div class="foot"><span>NCSE 比例高，需 EEG</span><span>[1][5]</span></div>
+      </div>
+      <div class="card c-red">
+        <h4>碳青黴烯類 <span class="badge g-a">證據 A</span></h4>
+        <p>imipenem／cilastatin 的致癲性最被確認（對 GABA_A 受體親和力最強）。meropenem、ertapenem 次之；doripenem 資料太少。</p>
+        <p>真正的臨床重點常不是直接致癲，而是與 valproate 的交互作用（第 06 節）。</p>
+        <div class="foot"><span>統合分析 OR 3.50（imipenem）</span><span>[8]</span></div>
+      </div>
+      <div class="card c-amber">
+        <h4>Fluoroquinolones <span class="badge g-a">證據 A</span></h4>
+        <p>ciprofloxacin 的 7 位具 GABA 類似結構，動物實驗促癲性較強。但 2026 年 325 萬人的世代研究並未看到整體風險增加。</p>
+        <p>與 NSAID、theophylline 併用會協同降低發作閾值。</p>
+        <div class="foot"><span>CKD 族群仍可能上升</span><span>[12][13][15]</span></div>
+      </div>
+      <div class="card c-amber">
+        <h4>Metronidazole <span class="badge g-b">證據 B</span></h4>
+        <p>典型是 metronidazole 腦病變：構音困難、步態不穩、意識改變，MRI 可見雙側小腦齒狀核 T2／FLAIR 對稱高訊號，停藥後多可逆。癲癇是較少見的表現。</p>
+        <p>危險因子為肝硬化、CKD、靜脈給藥與低體重。</p>
+        <div class="foot"><span>劑量反應關係不明確</span><span>[9][16][17]</span></div>
+      </div>
+      <div class="card c-red">
+        <h4>Isoniazid（INH） <span class="badge g-b">證據 B</span></h4>
+        <p>最典型的「劑量相關」致癲藥物，過量時可造成對 benzodiazepine 反應不佳的頑固性癲癇重積，常伴嚴重代謝性酸中毒。</p>
+        <p><b>唯一有特異性解毒劑的一類</b>：pyridoxine。</p>
+        <div class="foot"><span>治療劑量下亦可因 B6 缺乏發作</span><span>[1][10]</span></div>
+      </div>
+      <div class="card c-amber">
+        <h4>Polymyxins（colistin、polymyxin B） <span class="badge g-c">證據 C</span></h4>
+        <p>可引起局部或全身性抽搐；重症、腎功能不全、合併鎮靜或麻醉藥物者風險更高。polymyxin B 不易被透析清除，更易累積。</p>
+        <div class="foot"><span>多為病例報告</span><span>[1][4]</span></div>
+      </div>
+      <div class="card c-purple">
+        <h4>間接致癲：macrolides、rifampicin <span class="badge g-b">證據 B</span></h4>
+        <p>clarithromycin、erythromycin 本身極少直接致癲，但抑制 CYP3A4 使 carbamazepine 中毒；azithromycin 不抑制 CYP3A4。rifampicin 則強力誘導代謝，使抗癲癇藥濃度下降而出現突破性發作。</p>
+        <div class="foot"><span>問題在濃度，不在藥本身</span><span>[1][2]</span></div>
+      </div>
+      <div class="card c-green">
+        <h4>沒有明確訊號者 <span class="badge g-b">證據 B</span></h4>
+        <p>aminoglycosides、glycopeptides（vancomycin）、tetracyclines、clindamycin、nitrofurantoin、fosfomycin、cotrimoxazole 在多數系統性回顧中沒有明確的癲癇關聯。linezolid 僅有零星報告，機轉未明。</p>
+        <div class="foot"><span>可作為替代用藥的候選</span><span>[1][2]</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 03 風險多高 ================= -->
+<section class="block" id="risk">
+  <div class="wrap">
+    <div class="label"><span class="n">03</span>風險量化</div>
+    <h2>風險到底有多高</h2>
+    <p class="intro">先記住背景值：抗生素相關癲癇是<b>少見事件</b>。感染本身、發燒、電解質異常與敗血症都會降低發作閾值，所以「用抗生素時抽搐」常是關聯而非因果。</p>
+
+    <div class="tw">
+      <table>
+        <thead><tr><th>藥物／類別</th><th>可核實的風險估計</th><th>證據</th><th>來源</th></tr></thead>
+        <tbody>
+          <tr><td>高劑量 penicillin G</td><td>逾 12,000 名住院病人中 3.2/1000（0.32%）出現發作；合併腎功能不全或癲癇病史者風險明顯更高</td><td><span class="chip hi">高</span></td><td>[2]</td></tr>
+          <tr><td>Cefepime 神經毒性</td><td>單中心推估至少 1/480 療程（2,403 療程中 5 例，無主動監測故為下限）；198 例彙整中 87% 腎功能不全、50% 劑量超過腎功能上限、平均第 5 天發生</td><td><span class="chip hi">高</span></td><td>[5]</td></tr>
+          <tr><td>Cefepime（有做 TDM 的族群）</td><td>319 名測得谷值的病人中 23.2% 出現神經毒性；神經毒性組谷值中位數 21.6 vs 無者 6.3 mg/L</td><td><span class="chip hi">高</span></td><td>[19]</td></tr>
+          <tr><td>碳青黴烯類（統合分析）</td><td>整體 OR 1.87（1.35–2.59），每 1000 人多 2 例；imipenem OR 3.50（2.23–5.49），每 1000 人多 4 例；meropenem 1.04（0.61–1.77）；ertapenem 1.32（0.22–7.74）；doripenem 0.44（0.13–1.53）。<b>imipenem 與 meropenem 直接比較無顯著差異</b></td><td><span class="chip mid">中</span></td><td>[8]</td></tr>
+          <tr><td>Fluoroquinolones</td><td>德國 3,250,916 人世代（對照 amoxicillin）：整體 HR 1.10（0.995–1.23），未達顯著；高齡、無癲癇病史者、CKD 次族群風險上升。改以 macrolide 為對照，僅 CKD 仍顯著（HR 1.65，1.03–2.63）</td><td><span class="chip lo">低</span></td><td>[15]</td></tr>
+          <tr><td>Metronidazole</td><td>≥66 歲、336,425 名初次使用者，100 天內神經事件 0.25%（CNS 0.2%、周邊神經病變 0.05%）；對照 clindamycin 校正 OR 1.43（1.26–1.63），無明顯劑量反應</td><td><span class="chip mid">中</span></td><td>[17]</td></tr>
+          <tr><td>上市後通報（FAERS）</td><td>共 10 種抗生素與癲癇有顯著通報關聯，imipenem-cilastatin 的通報勝算比最高。<b>ROR 只代表通報不比例，不能當發生率</b></td><td><span class="chip lo">低</span></td><td>[3]</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Cefepime 神經毒性長什麼樣子（198 例）</h3>
+    <p class="intro">教學上最常被誤解的一點：<b>多數人不是在抽搐，而是意識變差</b>。把 cefepime 腦病變當成「代謝性腦病變」或「敗血症腦病變」而繼續給藥，是最常見的延誤。</p>
+    <div class="bars" id="bars">
+      <div class="bar"><span>意識程度下降</span><div class="track"><i class="fill" data-w="80" style="--c:var(--red)"></i></div><b>80%</b></div>
+      <div class="bar"><span>定向感差／躁動</span><div class="track"><i class="fill" data-w="47" style="--c:var(--amber)"></i></div><b>47%</b></div>
+      <div class="bar"><span>肌陣攣</span><div class="track"><i class="fill" data-w="40" style="--c:var(--amber)"></i></div><b>40%</b></div>
+      <div class="bar"><span>非抽搐性癲癇重積</span><div class="track"><i class="fill" data-w="31" style="--c:var(--purple)"></i></div><b>31%</b></div>
+      <div class="bar"><span>明顯抽搐</span><div class="track"><i class="fill" data-w="11" style="--c:var(--blue)"></i></div><b>11%</b></div>
+      <div class="bar"><span>接受血液透析</span><div class="track"><i class="fill" data-w="14" style="--c:var(--green)"></i></div><b>14%</b></div>
+    </div>
+    <p style="font-size:.82rem; color:var(--faint);">資料來源：Appa 2017 系統性回顧，198 例。另有 33% 使用抗癲癇藥、13% 於同次住院死亡（作者指出無法歸因於 cefepime）。</p>
+
+    <div class="callout amber">
+      <h5>解讀三個陷阱</h5>
+      <p>1. <b>ROR 不是發生率</b>：會被媒體關注度與重症病人的用藥選擇（confounding by indication）放大。<br>
+      2. <b>新證據修正舊觀念</b>：fluoroquinolones 在 325 萬人世代研究中整體未增加癲癇風險，不應再以「一定會致癲」為由全面避用；imipenem 與 meropenem 的頭對頭比較也沒有統計差異。<br>
+      3. <b>關聯不等於因果</b>：感染、發燒、電解質異常、敗血症本身就會降低發作閾值。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 04 劑量與濃度 ================= -->
+<section class="block" id="dose">
+  <div class="wrap">
+    <div class="label"><span class="n">04</span>劑量與濃度</div>
+    <h2>是劑量相關，還是濃度相關？</h2>
+    <p class="intro">原則上是，但依賴的是<b>腦組織中的游離藥物濃度</b>，而不是每日毫克數。血腦屏障受損（腦膜炎、中風、腫瘤、創傷）與排除受阻（腎、肝功能不全）時，標準劑量也會造成中樞過度暴露。</p>
+
+    <div class="grid">
+      <div class="card c-blue">
+        <h4>Cefepime：一半的人劑量沒調，另一半調了還是中毒</h4>
+        <p>198 例中 87% 有腎功能不全、50% 的劑量超過依腎功能計算的上限。但另一半即使調整過仍中毒，顯示分布容積、清除率與連續性腎替代治療造成的藥動學變異才是關鍵，這也是重症 TDM 的理論基礎。</p>
+        <div class="foot"><span>平均第 5 天發生</span><span>[5][11]</span></div>
+      </div>
+      <div class="card c-blue">
+        <h4>碳青黴烯類</h4>
+        <p>統合分析顯示整體與 imipenem 的風險上升；原稿引用的劑量分層數字無法核實。臨床上仍以「腎功能不全＋中樞病變＋高劑量」為最高風險組合。</p>
+        <div class="foot"><span>劑量分層待查</span><span>[8]</span></div>
+      </div>
+      <div class="card c-amber">
+        <h4>Metronidazole</h4>
+        <p>傳統認為與高累積劑量、長療程有關，但低劑量短療程亦有人發病；族群研究看不到劑量反應。真正的危險因子是肝硬化、CKD、靜脈給藥與低體重。</p>
+        <div class="foot"><span>劑量不是重點</span><span>[16][17]</span></div>
+      </div>
+      <div class="card c-red">
+        <h4>Isoniazid：唯一清楚的劑量—反應</h4>
+        <p>攝入約 30 mg/kg 以上（成人約 2–3 g）可反覆抽搐；10–15 g 可能致死。治療劑量下也可能因 pyridoxine 缺乏而發作。</p>
+        <div class="foot"><span>劑量＝風險</span><span>[1][10]</span></div>
+      </div>
+    </div>
+
+    <h3>Cefepime 依腎功能的劑量調整（美國仿單，成人）</h3>
+    <div class="tw">
+      <table>
+        <thead><tr><th>肌酸酐清除率 CrCl（mL/min）</th><th>原為 500 mg q12h</th><th>原為 1 g q12h</th><th>原為 2 g q12h</th><th>原為 2 g q8h</th></tr></thead>
+        <tbody>
+          <tr><td>&gt;60（不需調整）</td><td>500 mg q12h</td><td>1 g q12h</td><td>2 g q12h</td><td>2 g q8h</td></tr>
+          <tr><td>30–60</td><td>500 mg q24h</td><td>1 g q24h</td><td>2 g q24h</td><td>2 g q12h</td></tr>
+          <tr><td>11–29</td><td>500 mg q24h</td><td>500 mg q24h</td><td>1 g q24h</td><td>2 g q24h</td></tr>
+          <tr><td>&lt;11</td><td>250 mg q24h</td><td>250 mg q24h</td><td>500 mg q24h</td><td>1 g q24h</td></tr>
+          <tr><td>腹膜透析（CAPD）</td><td>500 mg q48h</td><td>1 g q48h</td><td>2 g q48h</td><td>2 g q48h</td></tr>
+          <tr><td>血液透析</td><td colspan="4">第 1 天 1 g，之後每 24 小時 500 mg（發燒性嗜中性球低下症為 1 g q24h）；透析當天於透析後給藥，每天固定同一時間</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:.82rem; color:var(--faint);">依 2016 年版 Maxipime 美國仿單整理 [18]。仿單會改版，臨床使用前請核對院內最新版本與藥局建議；兒童劑量仿單未提供獨立資料，建議依成人表等比例調整。</p>
+
+    <div class="callout blue">
+      <h5>如果有辦法做 cefepime 血中濃度監測</h5>
+      <p>319 名重症病人的回溯研究中：谷值低於 <b>7.7 mg/L 未見神經毒性</b>；谷值 <b>≥38.1 mg/L 全部出現</b>神經副作用；神經毒性組的住院死亡率 35.1%，無神經毒性組 7.8%。作者建議高風險病人（尤其腎功能不全）常規 TDM，目標谷值 <b>&lt;7.5 mg/L</b>。另有重症持續輸注研究指出穩定濃度 ≥60 mg/L 與神經毒性獨立相關。[19]</p>
+    </div>
+
+    <div class="callout green">
+      <h5>電腦化 TDM 的實證</h5>
+      <p>導入電腦化治療藥物監測與依腎功能調整後，imipenem 相關癲癇由 3% 降到 0.2%。這是目前少數顯示「系統性介入可降低抗生素致癲」的資料。[2][11]</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 05 機轉 ================= -->
+<section class="block" id="mech">
+  <div class="wrap">
+    <div class="label"><span class="n">05</span>機轉</div>
+    <h2>目前所知的可能機轉</h2>
+    <p class="intro">核心是抑制性傳導被削弱、興奮性傳導被放大，再加上宿主因素（腎功能、血腦屏障、感染）把腦中濃度推高。</p>
+
+    <div class="grid">
+      <div class="card c-red">
+        <h4>1. GABA_A 受體拮抗（最核心）</h4>
+        <p>β-內醯胺環與 GABA 結構相似，可直接結合 GABA_A 受體。青黴素類屬非競爭性、作用於接近 picrotoxin 的通道孔；頭孢菌素為競爭性拮抗；碳青黴烯以 C-2 側鏈的鹼性與立體障礙決定強度，imipenem 對腦內 GABA_A 親和力最高。</p>
+        <p>結構活性關係很重要：青黴素 6-APA 與頭孢菌素 7-ACA 上的雜環取代會大幅增加致癲性；cephalexin 無雜環則無此作用。</p>
+        <div class="foot"><span>β-lactams</span><span>[1][4]</span></div>
+      </div>
+      <div class="card c-amber">
+        <h4>2. GABA 合成被阻斷</h4>
+        <p>INH 競爭性抑制 pyridoxine kinase、並直接結合 glutamate decarboxylase（GAD），使 pyridoxal-5-phosphate 與 GABA 生成下降。這解釋了為何補充 pyridoxine 是特異性解毒劑。</p>
+        <div class="foot"><span>Isoniazid</span><span>[1][10]</span></div>
+      </div>
+      <div class="card c-purple">
+        <h4>3. 麩胺酸／NMDA 系統被放大</h4>
+        <p>頭孢菌素、fluoroquinolones、碳青黴烯皆有 NMDA／AMPA 相關的促癲作用。quinolone 與內生性 kynurenic acid 結構相似；動物實驗中 NMDA 拮抗劑可抑制 quinolone 的促癲作用。</p>
+        <div class="foot"><span>多為動物實驗</span><span>[1]</span></div>
+      </div>
+      <div class="card c-blue">
+        <h4>4. 其他神經毒性路徑</h4>
+        <p>突觸前乙醯膽鹼釋放阻斷（polymyxins、aminoglycosides）、粒線體功能障礙、干擾神經蛋白質合成、氧化壓力與自由基生成（metronidazole、polymyxins）。</p>
+        <div class="foot"><span>機轉尚未定論</span><span>[1][4]</span></div>
+      </div>
+      <div class="card c-amber">
+        <h4>5. 藥動學交互作用（最常被忽略）</h4>
+        <p>藥物本身不直接致癲，卻讓原本控制良好的癲癇失控。carbapenem–valproate 是代表，macrolide–carbamazepine、rifampicin–酵素誘導型抗癲癇藥亦同。詳見第 06 節。</p>
+        <div class="foot"><span>臨床最實用</span><span>[6][14]</span></div>
+      </div>
+      <div class="card c-green">
+        <h4>6. 宿主與疾病因素</h4>
+        <p>感染與發燒引起的促發炎細胞激素、血腦屏障破壞、低血鈉、低血鎂、低血糖、尿毒症，都會與抗生素本身的作用疊加。腎功能不全時 cefepime 可有更高比例穿過血腦屏障。</p>
+        <div class="foot"><span>常是真正的主因</span><span>[1][9]</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 06 交互作用 ================= -->
+<section class="block" id="ddi">
+  <div class="wrap">
+    <div class="label"><span class="n">06</span>交互作用</div>
+    <h2>Carbapenem × Valproate：最該背起來的一組</h2>
+    <p class="intro">這是「抗生素本身不直接致癲、卻讓癲癇控制崩盤」的典型。對住院中以 valproate 控制癲癇的病人，選到碳青黴烯等於把血中濃度打掉一半。</p>
+
+    <div class="grid">
+      <div class="card c-red">
+        <h4>濃度掉多少、多快</h4>
+        <p>12 篇研究、633 人的統合分析：合併治療時 valproate 血中濃度平均下降 <b>43.98 mg/L</b>（95% CI 39.78–48.18）。開始碳青黴烯後 <b>1–3 天</b>內濃度即下降，停藥後 1–2 週才回升。合併期間發作頻率增加 26.3%。</p>
+        <div class="foot"><span>統合分析</span><span>[14]</span></div>
+      </div>
+      <div class="card c-red">
+        <h4>臨床後果有多常見</h4>
+        <p>兩家醫學中心、78 名病人、258 次住院事件：以 valproate 控制癲癇者，<b>46.3% 的事件發生癲癇</b>（中位數在用藥後 2.6 天，IQR 1.6–5.4）；其中 71% 在事件前 24 小時內 valproate 濃度低於 50 µg/mL。以 valproate 作情緒穩定者，50.8% 出現行為異常。</p>
+        <div class="foot"><span>回溯性研究</span><span>[6]</span></div>
+      </div>
+      <div class="card c-amber">
+        <h4>機轉</h4>
+        <p>碳青黴烯抑制 acylpeptide hydrolase，使 valproate-glucuronide 無法水解回原型藥；同時抑制腸道吸收與腸道菌的水解、抑制紅血球 p-glycoprotein 而把 valproate 困在紅血球內。</p>
+        <div class="foot"><span>多重機轉</span><span>[14]</span></div>
+      </div>
+      <div class="card c-green">
+        <h4>怎麼處理</h4>
+        <p><b>加高 valproate 劑量補不回濃度</b>，不要把時間花在調劑量。做法是：盡量換抗生素；若無法更換，改換或加上另一種抗癲癇藥、會診神經科，並密集監測濃度。</p>
+        <div class="foot"><span>實務建議</span><span>[6][14]</span></div>
+      </div>
+    </div>
+
+    <h3>其他常見組合</h3>
+    <div class="tw">
+      <table>
+        <thead><tr><th>組合</th><th>方向</th><th>結果與處理</th></tr></thead>
+        <tbody>
+          <tr><td>clarithromycin／erythromycin × carbamazepine</td><td>抑制 CYP3A4</td><td>carbamazepine 濃度上升而中毒。改用 azithromycin（不抑制 CYP3A4）或換抗生素；交互作用多在頭 5 天內出現</td></tr>
+          <tr><td>rifampicin × 酵素誘導型抗癲癇藥</td><td>誘導代謝</td><td>抗癲癇藥濃度下降，出現突破性發作。需 TDM 並預先調整</td></tr>
+          <tr><td>fluoroquinolone ＋ NSAID／theophylline</td><td>協同抑制 GABA_A 結合</td><td>協同降低發作閾值，以 fenbufen 類最明顯。高風險病人避免併用</td></tr>
+          <tr><td>polymyxin B × 血液透析</td><td>清除不佳</td><td>polymyxin B 不易被透析移除，易累積，需調整劑量</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 07 處理 ================= -->
+<section class="block" id="mgmt">
+  <div class="wrap">
+    <div class="label"><span class="n">07</span>處理</div>
+    <h2>處理方式只需停藥嗎？</h2>
+    <p class="intro">停藥是關鍵，而且多數可逆——在 cefepime 神經毒性這是「唯一確定有效的治療」。但停藥只是第一步，後面還有四件事。</p>
+
+    <div class="phases">
+      <div class="phase"><span class="t">STEP 1</span><h4>停用可疑抗生素</h4>發作多為自限性，及早停藥可顯著改善預後。cefepime 腦病變或 NCSE 停藥後可能需數天恢復。</div>
+      <div class="phase"><span class="t">STEP 2</span><h4>支持與排除其他病因</h4>氣道、氧合、血壓、血糖、體溫（高於 40°C 需積極降溫）。同時排除中樞感染、電解質與代謝異常——移除這些因素本身就能終止發作。</div>
+      <div class="phase"><span class="t">STEP 3</span><h4>止癲藥物</h4>第一線 benzodiazepine（靜脈 lorazepam 為首選，無靜脈路徑可肌肉注射 midazolam），正好對抗 GABA 拮抗機轉。第二線 phenobarbital 或 propofol。</div>
+      <div class="phase"><span class="t">STEP 4</span><h4>特異性處置</h4>INH 用 pyridoxine；cefepime、piperacillin 等腎排除藥物可用高效能血液透析加速移除。</div>
+    </div>
+
+    <div class="callout red">
+      <h5>phenytoin 不建議用於藥物誘發的癲癇</h5>
+      <p>它無法矯正瀰漫性的發作閾值下降，且在某些毒物模型中可能有害。[7]</p>
+    </div>
+
+    <h3>Isoniazid 中毒：pyridoxine 的實際給法</h3>
+    <div class="tw">
+      <table>
+        <thead><tr><th>情境</th><th>劑量</th><th>備註</th></tr></thead>
+        <tbody>
+          <tr><td>已知攝入量</td><td>每 1 g INH 給 1 g pyridoxine（靜脈）</td><td>以每分鐘約 1 g 的速度給到發作停止或達上限，其餘於 4–6 小時內輸完</td></tr>
+          <tr><td>攝入量不明（成人）</td><td>先給 5 g 靜脈注射</td><td>發作持續可依初始劑量重複給予</td></tr>
+          <tr><td>兒童</td><td>70 mg/kg（上限 5 g）</td><td>同上</td></tr>
+          <tr><td>無靜脈劑型</td><td>口服錠壓碎經鼻胃管給予</td><td>同時安排轉診</td></tr>
+          <tr><td>合併處置</td><td>benzodiazepine、矯正代謝性酸中毒、必要時血液透析</td><td>單用 benzodiazepine 常反應不佳；pyridoxine 本身可能暫時加重酸中毒</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:.82rem; color:var(--faint);">整理自毒物學處置共識與藥物誘發癲癇的回顧 [7][10]；實際使用請依院內毒物諮詢中心建議。</p>
+
+    <div class="callout amber">
+      <h5>別忘了安排 EEG</h5>
+      <p>頭孢菌素與碳青黴烯引起者相當比例是非抽搐性的（cefepime 系列中 31% 為 NCSE），因此<b>意識改變、譫妄、肌陣攣的病人應安排 EEG</b>，以區分 NCSE 與代謝性腦病變。metronidazole 腦病變的 EEG 多為非特異性瀰漫性慢波或節律性 theta，與累積劑量及預後無明顯相關。[2][5][9]</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 08 預防 ================= -->
+<section class="block" id="prevent">
+  <div class="wrap">
+    <div class="label"><span class="n">08</span>預防</div>
+    <h2>開藥前的風險檢核</h2>
+    <p class="intro">下列任一項成立時，應避免高致癲藥物、放慢輸注、依腎功能調整劑量，並密切監測意識狀態。可直接作為查房或交班的檢核表。</p>
+    <div class="cl">
+      <label><input type="checkbox"><span>腎功能不全或正在接受腎替代治療（最重要的單一因子）</span></label>
+      <label><input type="checkbox"><span>肝功能不全、肝硬化（metronidazole 尤其相關）</span></label>
+      <label><input type="checkbox"><span>中樞神經結構性病變：中風、腫瘤、創傷、術後、腦膜炎</span></label>
+      <label><input type="checkbox"><span>癲癇病史，或正在使用抗癲癇藥（特別是 valproate）</span></label>
+      <label><input type="checkbox"><span>重症、敗血症、高齡、低體重、低白蛋白</span></label>
+      <label><input type="checkbox"><span>電解質異常：低血鈉、低血鎂、低血糖、尿毒症</span></label>
+      <label><input type="checkbox"><span>合併其他神經毒性藥物，或 NSAID／theophylline</span></label>
+      <label><input type="checkbox"><span>以 valproate 控制癲癇者：是否可避開碳青黴烯？</span></label>
+    </div>
+    <div class="callout blue">
+      <h5>三個帶得走的重點</h5>
+      <p>1. 看到用 cefepime 的腎功能不全病人意識變差，先想到藥，不要先歸因於敗血症腦病變。<br>
+      2. 碳青黴烯配 valproate 就是在拆掉癲癇控制，換藥比調劑量有用。<br>
+      3. fluoroquinolones 的致癲說法已被大型世代研究修正，不必全面避用，但 CKD 病人仍應留意。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 09 測驗 ================= -->
+<section class="block" id="quiz">
+  <div class="wrap">
+    <div class="label"><span class="n">09</span>自我測驗</div>
+    <h2>五題自我測驗</h2>
+    <p class="intro">點選答案後會顯示解析。<span class="score" id="score">尚未作答</span></p>
+    <div id="quizbox"></div>
+  </div>
+</section>
+
+<!-- ================= 10 參考文獻 ================= -->
+<section class="block" id="refs">
+  <div class="wrap">
+    <div class="label"><span class="n">10</span>參考文獻</div>
+    <h2>參考文獻與延伸閱讀</h2>
+    <ol class="refs">
+      <li>Wanleenuwat P, Suntharampillai N, Iwanowski P. Antibiotic-induced epileptic seizures: mechanisms of action and clinical considerations. <i>Seizure</i>. 2020;81:167-174. doi:10.1016/j.seizure.2020.08.012</li>
+      <li>Sutter R, Rüegg S, Tschudin-Sutter S. Seizures as adverse events of antibiotic drugs: A systematic review. <i>Neurology</i>. 2015;85(15):1332-1341. doi:10.1212/WNL.0000000000002023</li>
+      <li>Zou D, Zhang R, Yu L, Hu T, Wu B. Seizures associated with antibiotics: a real-world disproportionality analysis of FAERS database. <i>Expert Opin Drug Saf</i>. 2023;22(11):1143-1148. doi:10.1080/14740338.2023.2234825</li>
+      <li>Esposito S, Canevini MP, Principi N. Complications associated with antibiotic administration: neurological adverse events and interference with antiepileptic drugs. <i>Int J Antimicrob Agents</i>. 2017;50(1):1-8. doi:10.1016/j.ijantimicag.2017.01.027</li>
+      <li>Appa AA, Jain R, Rakita RM, Hakimian S, Pottinger PS. Characterizing cefepime neurotoxicity: a systematic review. <i>Open Forum Infect Dis</i>. 2017;4(4):ofx170. doi:10.1093/ofid/ofx170</li>
+      <li>Petrucelli N, Hayes BD, Shelat N, Elshaboury RH, Pearson JC, Koehl JL. Evaluating clinical sequelae of the carbapenem-valproate interaction: a retrospective analysis. <i>Open Forum Infect Dis</i>. 2024;11(3):ofae130. doi:10.1093/ofid/ofae130</li>
+      <li>Chen HY, Albertson TE, Olson KR. Treatment of drug-induced seizures. <i>Br J Clin Pharmacol</i>. 2016;81(3):412-419. doi:10.1111/bcp.12720</li>
+      <li>Cannon JP, Lee TA, Clark NM, Setlak P, Grim SA. The risk of seizures among the carbapenems: a meta-analysis. <i>J Antimicrob Chemother</i>. 2014;69(8):2043-2055. doi:10.1093/jac/dku111</li>
+      <li>Ricci L, Motolese F, Tombini M, et al. Metronidazole encephalopathy EEG features: a case report with systematic review of the literature. <i>Brain Sci</i>. 2020;10(4):227. doi:10.3390/brainsci10040227</li>
+      <li>Basu B. Isoniazid toxicity: a treatable cause of status epilepticus. <i>J Pediatr Neurol</i>. 2009;7(3):315-316. doi:10.3233/jpn-2009-0305</li>
+      <li>Sjövall F, Lanckohr C, Bracht H. What's new in therapeutic drug monitoring of antimicrobials? <i>Intensive Care Med</i>. 2023;49(7):857-859. doi:10.1007/s00134-023-07060-5</li>
+      <li>Kim J, Ohtani H, Tsujimoto M, Sawada Y. Quantitative comparison of the convulsive activity of combinations of twelve fluoroquinolones with five nonsteroidal antiinflammatory agents. <i>Drug Metab Pharmacokinet</i>. 2009;24(2):167-174. doi:10.2133/dmpk.24.167</li>
+      <li>Segev S, Rehavi M, Rubinstein E. Quinolones, theophylline, and diclofenac interactions with the gamma-aminobutyric acid receptor. <i>Antimicrob Agents Chemother</i>. 1988;32(11):1624-1626. doi:10.1128/aac.32.11.1624</li>
+      <li>Chai PYC, Chang CT, Chen YH, Chen HY, Tam KW. Effect of drug interactions between carbapenems and valproate on serum valproate concentration: a systematic review and meta-analysis. <i>Expert Opin Drug Saf</i>. 2021;20(2):215-223. doi:10.1080/14740338.2021.1865307</li>
+      <li>Tassopoulou P, Vivirito A, Heinemann P, Rastegar A, Enders D, Douros A. Use of fluoroquinolones and risk of seizures: a population-based cohort study. <i>Clin Microbiol Infect</i>. 2026;32(3):459-465. doi:10.1016/j.cmi.2025.11.034</li>
+      <li>Lee SJ, Kim J, Lee KH, et al. Frequency and risk factor analysis for metronidazole-associated neurologic adverse events. <i>J Gen Intern Med</i>. 2024;39(6):912-920. doi:10.1007/s11606-023-08566-w</li>
+      <li>Daneman N, Cheng Y, Gomes T, et al. Metronidazole-associated neurologic events: a nested case-control study. <i>Clin Infect Dis</i>. 2021;72(12):2095-2100. doi:10.1093/cid/ciaa395</li>
+      <li>Maxipime (cefepime hydrochloride) 美國仿單，2016 年 2 月版，Dosage in renal impairment 與 Warnings and Precautions 5.2 Neurotoxicity。</li>
+      <li>Boschung-Pasquier L, Atkinson A, Kastner LK, et al. Cefepime neurotoxicity: thresholds and risk factors. A retrospective cohort study. <i>Clin Microbiol Infect</i>. 2020;26(3):333-339. doi:10.1016/j.cmi.2019.06.028</li>
+    </ol>
+
+    <h3>站內延伸閱讀</h3>
+    <div class="rel">
+      <a href="seizure_mimics.html">癲癇發作 vs. 類癲癇發作<span>急性抽搐的鑑別診斷路徑；抗生素誘發發作要先確認那真的是發作</span></a>
+      <a href="postictal-psychiatric-symptoms_epilepsy.html">癲癇發作後的精神症狀<span>發作後的意識混亂與精神症狀，和藥物性腦病變的區別</span></a>
+      <a href="epilepsy_psychiatry.html">癲癇與精神疾病<span>抗癲癇藥與精神科用藥的交互作用與選擇</span></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  HCH-FYH 神經科教學研究部 · 教學用途，臨床決策請以最新仿單與院內規範為準 · 最後更新 2026-12-18
+</footer>
+
+<script>
+/* 長條圖進場 */
+(function(){
+  var bars=document.querySelectorAll('#bars .fill');
+  function run(){bars.forEach(function(b){b.style.width=b.dataset.w+'%';});}
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){run();io.disconnect();}});},{threshold:.2});
+    io.observe(document.getElementById('bars'));
+  } else {run();}
+})();
+
+/* 自我測驗 */
+(function(){
+  var QS=[
+    {q:'一位 78 歲、eGFR 22 的病人因院內肺炎使用 cefepime，第 5 天開始意識變差、出現肌陣攣，但沒有明顯抽搐。最合理的下一步是什麼？',
+     o:['先加上 phenytoin 觀察反應','停用 cefepime 並安排 EEG','認定是敗血症腦病變，繼續原療程','先做腰椎穿刺排除中樞感染再決定是否停藥'],
+     a:1,
+     e:'cefepime 神經毒性的典型表現就是腦病變加肌陣攣，明顯抽搐只占 11%，而 31% 是非抽搐性癲癇重積。停藥是唯一確定有效的治療，EEG 用來區分 NCSE 與代謝性腦病變。排除中樞感染仍要做，但不應因此延後停藥。'},
+    {q:'關於碳青黴烯與 valproate 併用，下列何者正確？',
+     o:['把 valproate 劑量加倍通常可以把濃度補回來','血中濃度平均下降約 44 mg/L，加高劑量補不回來','交互作用要兩週後才會出現','只影響情緒穩定的適應症，不影響癲癇控制'],
+     a:1,
+     e:'統合分析顯示 valproate 濃度平均下降 43.98 mg/L，開始碳青黴烯後 1–3 天內即下降，且不同 valproate 劑量間濃度沒有差異。回溯研究中以 valproate 控制癲癇者有 46.3% 的住院事件發生癲癇，中位數在 2.6 天。處理原則是換藥或加藥，不是調高 valproate。'},
+    {q:'一位 CKD stage 4 的病人要用 fluoroquinolone，家屬擔心「這類藥會引起癲癇」。最符合現有證據的說明是？',
+     o:['這類藥一定會致癲，應全面避免','325 萬人的世代研究顯示整體未增加風險，但 CKD 族群仍可能上升','只有 ciprofloxacin 有風險，其他都安全','癲癇病史的人風險最高，無病史者完全沒有風險'],
+     a:1,
+     e:'德國 325 萬人的世代研究（對照 amoxicillin）整體 HR 1.10（0.995–1.23）未達顯著；改以 macrolide 為對照後，只有 CKD 次族群仍顯著（HR 1.65，1.03–2.63）。有趣的是風險上升的次族群包含「無癲癇病史者」，推測與適應症混淆有關。'},
+    {q:'關於 FAERS 的通報勝算比（ROR），下列何者正確？',
+     o:['可以當作發生率使用','數值越高代表該藥致癲機率越高','只反映通報不比例，會被媒體關注與重症用藥選擇放大','是隨機對照試驗的結果'],
+     a:2,
+     e:'ROR 是不比例通報的訊號，受通報偏差與 confounding by indication 影響很大，可用來「提示可能被低估的藥物」，但不能量化絕對風險。教學時務必和世代研究、統合分析的數字分開呈現。'},
+    {q:'INH 過量引起、對 benzodiazepine 反應不佳的癲癇重積，攝入量不明的成人應先給多少 pyridoxine？',
+     o:['100 mg 靜脈注射','1 g 口服','5 g 靜脈注射','依體重 70 mg/kg，無上限'],
+     a:2,
+     e:'已知攝入量時以 1 g pyridoxine 對 1 g INH 給予；攝入量不明的成人先給 5 g 靜脈注射，兒童 70 mg/kg（上限 5 g）。同時矯正代謝性酸中毒，必要時血液透析。70 mg/kg 是兒童劑量且有上限。'}
+  ];
+  var box=document.getElementById('quizbox'), done=0, right=0;
+  QS.forEach(function(item,i){
+    var d=document.createElement('div'); d.className='qcard';
+    var h='<h5><span>Q'+(i+1)+'</span>'+item.q+'</h5>';
+    item.o.forEach(function(o,j){h+='<button class="qopt" data-i="'+j+'">'+o+'</button>';});
+    h+='<div class="exp">'+item.e+'</div>';
+    d.innerHTML=h;
+    d.querySelectorAll('.qopt').forEach(function(btn){
+      btn.addEventListener('click',function(){
+        if(d.classList.contains('done')) return;
+        d.classList.add('done'); done++;
+        var pick=parseInt(btn.dataset.i,10);
+        if(pick===item.a){right++; btn.classList.add('ok');}
+        else{btn.classList.add('no'); d.querySelectorAll('.qopt')[item.a].classList.add('ok');}
+        document.getElementById('score').textContent='已作答 '+done+' / '+QS.length+'，答對 '+right+' 題';
+      });
+    });
+    box.appendChild(d);
+  });
+})();
+</script>
+</body>
+</html>

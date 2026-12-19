@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- ===== 首頁卡片資料（由 scripts/build_index.py 自動讀取）===== -->
+<meta name="nt:category" content="dementia">
+<meta name="nt:label" content="BPSD">
+<meta name="nt:icon" content="🌿">
+<meta name="nt:title" content="BPSD 非藥物照護與照顧者減負">
+<meta name="nt:summary" content="依症狀分類的非藥物處置實證，以及如何減輕照顧者的情緒、經濟與身體負荷；含 2025 Cochrane 音樂治療等新實證查核與台灣長照資源。">
+<meta name="nt:tags" content="BPSD, 非藥物, 照顧者負荷, 長照">
+<meta name="nt:order" content="6.5">
+<meta name="nt:updated" content="2026-12-18">
+<title>BPSD 非藥物照護與照顧者減負：近五年實證整理 | N-Teaching</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700;900&family=Noto+Sans+TC:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* ======================================================
+   配色：與「BPSD 治療高原期」頁相同，方便整站一致
+   想換顏色，只要改這一段的色碼即可
+   ====================================================== */
+:root{
+  --navy:#12232E; --navy-soft:#1B3040; --navy-line:#2B4356;
+  --paper:#FAF8F4; --paper-dim:#F1ECE3; --card:#FFFFFF;
+  --ink:#1E2730; --ink-soft:#5B6570; --ink-faint:#8A93A0;
+  --amber:#E2A33B; --amber-deep:#B97F1F; --amber-bg:#FBF1DE;
+  --sage:#5E9573; --sage-deep:#3E6E4E; --sage-bg:#E9F2EA;
+  --rust:#C1502E; --rust-deep:#963B20; --rust-bg:#FBEAE3;
+  --line:#E2DCCE; --radius:14px;
+  --serif:'Noto Serif TC', serif; --sans:'Noto Sans TC', sans-serif; --mono:'IBM Plex Mono', monospace;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth; scroll-padding-top:64px;}
+body{margin:0; font-family:var(--sans); background:var(--paper); color:var(--ink); line-height:1.75; -webkit-font-smoothing:antialiased;}
+a{color:inherit;}
+
+/* ---------- HERO ---------- */
+.hero{
+  background:
+    radial-gradient(1100px 420px at 15% -10%, rgba(94,149,115,.20), transparent 60%),
+    radial-gradient(900px 380px at 100% 0%, rgba(226,163,59,.14), transparent 55%),
+    var(--navy);
+  color:#F4EFE4; padding:68px 24px 56px;
+}
+.hero-inner{max-width:920px; margin:0 auto;}
+.eyebrow{font-family:var(--mono); font-size:.78rem; letter-spacing:.12em; color:var(--amber); display:flex; align-items:center; gap:10px; margin-bottom:18px;}
+.eyebrow::before{content:""; width:26px; height:1px; background:var(--amber);}
+.hero h1{font-family:var(--serif); font-weight:900; font-size:clamp(1.6rem,4vw,2.4rem); line-height:1.4; margin:0 0 18px; color:#FFFDF8;}
+.hero p.lede{font-size:1.03rem; color:#C9D2D8; max-width:72ch; margin:0 0 26px;}
+.hero-meta{display:flex; flex-wrap:wrap; gap:10px;}
+.hero-meta span{font-size:.8rem; font-family:var(--mono); border:1px solid var(--navy-line); color:#C9D2D8; padding:6px 12px; border-radius:999px; background:rgba(255,255,255,.03);}
+
+/* ---------- 頁內章節導覽（固定在畫面上方）---------- */
+.toc-bar{position:sticky; top:0; z-index:90; background:rgba(250,248,244,.96); backdrop-filter:blur(6px); border-bottom:1px solid var(--line);}
+.toc-inner{max-width:1180px; margin:0 auto; padding:0 16px; display:flex; gap:4px; overflow-x:auto; scrollbar-width:thin;}
+.toc-inner a{flex-shrink:0; font-size:.84rem; text-decoration:none; color:var(--ink-soft); padding:12px 12px; border-bottom:2px solid transparent; white-space:nowrap;}
+.toc-inner a:hover{color:var(--ink); border-bottom-color:var(--amber);}
+.toc-inner a.home{color:var(--amber-deep); font-weight:700;}
+
+/* ---------- LAYOUT ---------- */
+.wrap{max-width:960px; margin:0 auto; padding:0 24px;}
+section.block{padding:52px 0;}
+section.block.alt{background:var(--paper-dim);}
+.section-label{font-family:var(--mono); font-size:.78rem; letter-spacing:.1em; color:var(--amber-deep); display:flex; align-items:center; gap:10px; margin-bottom:12px;}
+.section-label .num{font-weight:600; background:var(--navy); color:var(--amber); border-radius:6px; padding:2px 8px;}
+h2.title{font-family:var(--serif); font-weight:800; font-size:clamp(1.3rem,2.6vw,1.8rem); margin:0 0 10px;}
+h3.sub{font-family:var(--serif); font-size:1.15rem; margin:34px 0 12px;}
+p.section-intro{color:var(--ink-soft); max-width:74ch; margin:0 0 28px;}
+
+/* ---------- 查核面板 ---------- */
+.diff-panel{background:var(--navy); border-radius:18px; padding:2px; box-shadow:0 18px 50px -20px rgba(18,35,46,.55);}
+.diff-panel-inner{background:#0F1D26; border-radius:16px; padding:26px 26px 8px;}
+.diff-head{display:flex; align-items:center; gap:12px; margin-bottom:14px; flex-wrap:wrap;}
+.diff-head h3{font-family:var(--serif); color:#F4EFE4; font-size:1.15rem; margin:0;}
+.diff-tag{font-family:var(--mono); font-size:.72rem; color:#0F1D26; background:var(--amber); padding:3px 10px; border-radius:999px; font-weight:600;}
+.diff-sub{color:#8FA0AC; font-size:.88rem; margin:0 0 14px; max-width:72ch;}
+.diff-row{font-size:.9rem; line-height:1.8; border-top:1px solid rgba(255,255,255,.08); padding:14px 0;}
+.diff-row .topic{font-family:var(--mono); font-size:.74rem; color:var(--amber); letter-spacing:.05em;}
+.diff-old, .diff-new{display:flex; gap:10px; align-items:flex-start; padding:3px 0;}
+.diff-old .mark{color:var(--rust); flex-shrink:0; font-family:var(--mono);}
+.diff-new .mark{color:var(--sage); flex-shrink:0; font-family:var(--mono);}
+.diff-old .txt{color:#8FA0AC; text-decoration:line-through; text-decoration-color:rgba(193,80,46,.6);}
+.diff-new .txt{color:#E9F2EA;}
+.diff-cite{color:#6B8290; font-size:.76rem; padding-left:24px; font-family:var(--mono);}
+
+/* ---------- 卡片 ---------- */
+.card-grid{display:grid; gap:18px; grid-template-columns:repeat(auto-fit, minmax(260px,1fr));}
+.card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:20px; display:flex; flex-direction:column; gap:8px;}
+.card-top{display:flex; justify-content:space-between; align-items:flex-start; gap:8px;}
+.card-icon{width:38px; height:38px; border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:1.1rem; flex-shrink:0;}
+.card-cat{font-family:var(--mono); font-size:.7rem; letter-spacing:.05em; color:var(--ink-faint);}
+.card h4{margin:0; font-family:var(--serif); font-size:1.04rem; line-height:1.5;}
+.card p{margin:0; color:var(--ink-soft); font-size:.92rem;}
+.card ul{margin:0; padding-left:18px; color:var(--ink-soft); font-size:.9rem;}
+.card ul li{margin:3px 0;}
+.card-foot{margin-top:auto; padding-top:10px; border-top:1px dashed var(--line); font-family:var(--mono); font-size:.74rem; color:var(--ink-faint);}
+.card.acc-sage{border-top:3px solid var(--sage);} .card.acc-amber{border-top:3px solid var(--amber);}
+.card.acc-rust{border-top:3px solid var(--rust);} .card.acc-navy{border-top:3px solid var(--navy);}
+.card-icon.i-sage{background:var(--sage-bg);} .card-icon.i-amber{background:var(--amber-bg);}
+.card-icon.i-rust{background:var(--rust-bg);} .card-icon.i-navy{background:var(--navy-soft);}
+a.card{text-decoration:none; transition:.18s;}
+a.card:hover{transform:translateY(-2px); box-shadow:0 14px 30px -18px rgba(18,35,46,.35);}
+
+/* ---------- 實證等級標籤 ---------- */
+.badge{display:inline-block; font-family:var(--mono); font-size:.68rem; font-weight:600; padding:1px 8px; border-radius:999px; white-space:nowrap; vertical-align:1px;}
+.badge.a{background:var(--sage-bg); color:var(--sage-deep);}
+.badge.b{background:var(--amber-bg); color:var(--amber-deep);}
+.badge.c{background:var(--rust-bg); color:var(--rust-deep);}
+.badge.fix{background:var(--navy); color:var(--amber);}
+.legend{display:flex; flex-wrap:wrap; gap:14px; font-size:.84rem; color:var(--ink-soft); margin:0 0 22px;}
+
+/* ---------- 表格 ---------- */
+.table-wrap{overflow-x:auto; border:1px solid var(--line); border-radius:12px; background:var(--card); margin:14px 0;}
+table.t{width:100%; border-collapse:collapse; font-size:.9rem; min-width:560px;}
+table.t th, table.t td{padding:11px 14px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top;}
+table.t th{font-family:var(--mono); font-size:.74rem; letter-spacing:.04em; color:var(--ink-faint); font-weight:600; background:var(--paper-dim);}
+table.t tr:last-child td{border-bottom:none;}
+table.t td.num{font-family:var(--mono); white-space:nowrap;}
+.note{font-size:.82rem; color:var(--ink-faint); margin:4px 0 0;}
+
+/* ---------- 長條圖（純 CSS，改數字只要改 width）---------- */
+.bars{display:flex; flex-direction:column; gap:8px; margin:14px 0;}
+.bar-row{display:grid; grid-template-columns:120px 1fr 56px; gap:10px; align-items:center; font-size:.88rem;}
+.bar-track{background:var(--paper-dim); border-radius:6px; height:18px; overflow:hidden;}
+.bar-fill{height:100%; background:linear-gradient(90deg,var(--sage),var(--sage-deep)); border-radius:6px;}
+.bar-fill.low{background:linear-gradient(90deg,var(--rust),var(--rust-deep));}
+.bar-row .v{font-family:var(--mono); font-size:.8rem; color:var(--ink-soft);}
+
+/* ---------- 森林圖 ---------- */
+.chart-wrap{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px; overflow-x:auto; margin:18px 0;}
+.chart-wrap svg{display:block; min-width:720px; max-width:100%; height:auto;}
+.fp-h{font-family:var(--sans); font-size:13px; font-weight:700; fill:var(--ink);}
+.fp-l{font-family:var(--sans); font-size:13px; fill:var(--ink-soft);}
+.fp-v{font-family:var(--mono); font-size:12px; fill:var(--ink-soft);}
+.fp-ax{font-family:var(--mono); font-size:11px; fill:var(--ink-faint);}
+.fp-ns{font-family:var(--sans); font-size:12px; fill:var(--ink-faint);}
+.fp-zero{stroke:var(--ink-faint); stroke-dasharray:4 4;}
+.fp-tick{stroke:var(--ink-faint);}
+.fp-ci{stroke-width:2.5;} .fp-ci.sig{stroke:var(--sage-deep);} .fp-ci.ns{stroke:var(--ink-faint);}
+.fp-pt.sig{fill:var(--sage-deep);} .fp-pt.ns{fill:#fff; stroke:var(--ink-faint); stroke-width:2;}
+
+/* ---------- 提示框 ---------- */
+.callout{border-radius:12px; padding:16px 20px; margin:16px 0; font-size:.93rem; border:1px solid transparent;}
+.callout h5{margin:0 0 6px; font-size:.95rem;}
+.callout.amber{background:var(--amber-bg); border-color:#EFD6A0; color:#5C4413;}
+.callout.rust{background:var(--rust-bg); border-color:#EABBAA; color:#6B2C17;}
+.callout.sage{background:var(--sage-bg); border-color:#BFDCC8; color:#2C4E38;}
+.callout ul{margin:6px 0 0; padding-left:20px;}
+.callout p{margin:0 0 6px;} .callout p:last-child{margin:0;}
+
+/* ---------- 步驟流程 ---------- */
+.stepper{position:relative; margin-top:18px;}
+.stepper::before{content:""; position:absolute; left:23px; top:10px; bottom:10px; width:2px; background:linear-gradient(var(--amber), var(--sage));}
+.step{position:relative; padding:0 0 30px 64px;}
+.step:last-child{padding-bottom:4px;}
+.step .dot{position:absolute; left:0; top:0; width:48px; height:48px; border-radius:50%; background:var(--navy); color:var(--amber); display:flex; align-items:center; justify-content:center; font-family:var(--serif); font-weight:800; font-size:1.1rem; border:3px solid var(--paper); box-shadow:0 0 0 2px var(--navy-line);}
+.step h4{font-family:var(--serif); font-size:1.08rem; margin:6px 0 6px;}
+.step p{margin:0; color:var(--ink-soft); font-size:.93rem;}
+
+/* ---------- 隨堂測驗 ---------- */
+details.quiz{border:1px solid var(--line); border-radius:12px; margin-bottom:12px; background:var(--card);}
+details.quiz summary{cursor:pointer; padding:15px 18px; font-weight:500; list-style:none;}
+details.quiz summary::-webkit-details-marker{display:none;}
+details.quiz summary::after{content:"▾"; float:right; color:var(--ink-faint);}
+details.quiz[open] summary::after{content:"▴";}
+details.quiz .qn{font-family:var(--mono); color:var(--amber-deep); font-size:.8rem; margin-right:8px;}
+details.quiz .ans{padding:14px 18px; border-top:1px solid var(--line); background:var(--paper-dim); font-size:.9rem; color:var(--ink-soft); border-radius:0 0 12px 12px;}
+details.quiz .ans b.tag{font-family:var(--mono); font-size:.74rem; color:var(--sage-deep); background:var(--sage-bg); padding:2px 9px; border-radius:999px; margin-right:6px;}
+
+/* ---------- 參考文獻 ---------- */
+ol.refs{font-size:.86rem; color:var(--ink-soft); padding-left:28px;}
+ol.refs li{padding:6px 0; border-bottom:1px dashed var(--line);}
+ol.refs a{color:var(--amber-deep); text-decoration:none; word-break:break-all;}
+ol.refs a:hover{text-decoration:underline;}
+ol.refs .flag{font-family:var(--mono); font-size:.68rem; margin-left:6px; padding:1px 7px; border-radius:999px;}
+ol.refs .flag.old{background:var(--amber-bg); color:var(--amber-deep);}
+ol.refs .flag.new{background:var(--sage-bg); color:var(--sage-deep);}
+
+footer.site-footer{background:var(--navy); color:#8FA0AC; padding:32px 24px; font-size:.85rem;}
+footer.site-footer .wrap{display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;}
+footer.site-footer a{color:var(--amber);}
+:focus-visible{outline:3px solid var(--amber); outline-offset:2px;}
+@media (max-width:640px){ .bar-row{grid-template-columns:90px 1fr 48px;} .diff-panel-inner{padding:20px 16px 6px;} }
+@media (prefers-reduced-motion: reduce){*{transition:none !important; scroll-behavior:auto !important;}}
+</style>
+</head>
+<body>
+<script src="assets/site-header.js"></script>
+
+<!-- ================= 頁首主視覺 ================= -->
+<header class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">教學單元 · 失智症精神行為症狀（BPSD）· 非藥物照護</div>
+    <h1>BPSD 的非藥物照護，與照顧者的情緒、經濟、身體三重負荷</h1>
+    <p class="lede">
+      本單元整理 2020–2026 神經科、精神科、老年醫學與失智症期刊中，BPSD 非藥物處置與照顧者支持的實證，
+      逐項核對原始數據與出處，修正錯誤、補上缺漏，並對照台灣長照資源。藥物處置與各失智類型的差異，
+      請見 <a href="bpsd_management.html" style="color:var(--amber)">跨類型 BPSD 管理</a> 與
+      <a href="bpsd-refractory-tx_dementia.html" style="color:var(--amber)">BPSD 治療高原期</a> 兩頁。
+    </p>
+    <div class="hero-meta">
+      <span>適用對象：住院醫師 / 專科護理師 / NP</span>
+      <span>實證區間：以 2020–2026 為主</span>
+      <span>最後更新：2026-12-18</span>
+    </div>
+  </div>
+</header>
+
+<!-- ================= 頁內章節導覽（會固定在畫面上方）================= -->
+<nav class="toc-bar" aria-label="本頁章節">
+  <div class="toc-inner">
+    <a class="home" href="index.html">⌂ 首頁</a>
+    <a href="#check">0 查核總結</a>
+    <a href="#principle">1 核心原則</a>
+    <a href="#assess">2 評估</a>
+    <a href="#symptom">3 依症狀處置</a>
+    <a href="#emotion">4 情緒負荷</a>
+    <a href="#money">5 經濟負荷</a>
+    <a href="#body">6 身體負荷</a>
+    <a href="#flow">7 整合流程</a>
+    <a href="#quiz">8 隨堂測驗</a>
+    <a href="#refs">參考文獻</a>
+  </div>
+</nav>
+
+<main id="main">
+
+<!-- ================= 0. 查核總結 ================= -->
+<section class="block" id="check">
+  <div class="wrap">
+    <div class="section-label"><span class="num">00</span>實證查核總結</div>
+    <h2 class="title">哪些數字可信、哪些要修正</h2>
+    <p class="section-intro">
+      原整理引用的 12 篇文獻都確實存在，主要數據（抗精神病藥風險、遠距介入效果量、台灣成本研究）經核對原文正確。
+      但有幾處誤植、過度推論或與新實證衝突，已在本頁修正。下列為最重要的修正，內文以 <span class="badge fix">已修正</span> 標示。
+    </p>
+
+    <div class="diff-panel"><div class="diff-panel-inner">
+      <div class="diff-head"><h3>主要修正與補充</h3><span class="diff-tag">12 項</span></div>
+      <p class="diff-sub">刪除線為原內容，綠色為依原始文獻或新實證修正後的內容。</p>
+
+      <div class="diff-row">
+        <div class="topic">音樂治療與躁動</div>
+        <div class="diff-old"><span class="mark">−</span><span class="txt">依個案偏好量身選曲，可顯著降低躁動。</span></div>
+        <div class="diff-new"><span class="mark">+</span><span class="txt">2025 年 Cochrane 回顧（30 篇 RCT）：音樂治療對躁動／攻擊「可能無效」（SMD −0.05，中度確定性）；但可稍微改善憂鬱（SMD −0.23）與整體行為問題。仍可作為低風險選項，但不宜當作躁動的主要對策。</span></div>
+        <div class="diff-cite">van der Steen 2025 [14]</div>
+      </div>
+
+      <div class="diff-row">
+        <div class="topic">「近五年」範圍</div>
+        <div class="diff-old"><span class="mark">−</span><span class="txt">以下整理近五年（2020–2026）期刊……</span></div>
+        <div class="diff-new"><span class="mark">+</span><span class="txt">12 篇中有 4 篇早於 2020 年（2014、2016、2017、2019），多為台灣成本與照顧者研究。內容仍有參考價值，但已在文獻列表標示年份，並補上 2019–2025 的新證據。</span></div>
+      </div>
+
+      <div class="diff-row">
+        <div class="topic">美國社區與機構照護成本</div>
+        <div class="diff-old"><span class="mark">−</span><span class="txt">社區輕／中／重度 16,177／20,643／32,213；機構 43,299／55,253／86,221 美元 [8]</span></div>
+        <div class="diff-new"><span class="mark">+</span><span class="txt">已刪除。這組數字在引用文獻中查無出處，且「中度 20,643」與台灣研究的中度成本 US$20,643 完全相同，疑為誤植。改以已查證的 NYUCI 15 年節省 9.96 億美元說明。</span></div>
+      </div>
+
+      <div class="diff-row">
+        <div class="topic">數位介入與憂鬱</div>
+        <div class="diff-old"><span class="mark">−</span><span class="txt">數位課程＋面對面支持團體的混合模式，對憂鬱的減輕效果最好 [6]；機器人介入未顯著。</span></div>
+        <div class="diff-new"><span class="mark">+</span><span class="txt">文獻 [6] 的數位介入對照顧者憂鬱「未達顯著」（P=.06），也沒有比較混合模式；摘要中未提及機器人分析。對憂鬱有效的是文獻 [5] 的「量身訂製」遠距介入（SMD −0.26）。</span></div>
+      </div>
+
+      <div class="diff-row">
+        <div class="topic">台灣 32 小時心理教育課程</div>
+        <div class="diff-old"><span class="mark">−</span><span class="txt">前瞻性研究顯示負荷與心理症狀顯著且持續改善。</span></div>
+        <div class="diff-new"><span class="mark">+</span><span class="txt">屬單組前後測設計，沒有對照組；53 組中只有 34 組（64.2%）完成所有追蹤。結果方向正面，但證據等級低，無法確認是課程造成的改善。</span></div>
+        <div class="diff-cite">Hsu 2017 [4]</div>
+      </div>
+
+      <div class="diff-row">
+        <div class="topic">行為症狀與成本、負荷</div>
+        <div class="diff-old"><span class="mark">−</span><span class="txt">行為症狀（NPI）對成本並無獨立影響。</span></div>
+        <div class="diff-new"><span class="mark">+</span><span class="txt">正確，但只講了一半：同一研究團隊的追蹤研究顯示，功能退化（ADL）決定「成本」，行為症狀（NPI）則決定「照顧者負荷」。處理 BPSD 減輕的是照顧者的負荷，不是帳單。</span></div>
+        <div class="diff-cite">Ku 2016 [10]；Ku 2019 [11]</div>
+      </div>
+
+      <div class="diff-row">
+        <div class="topic">照顧者支持能延緩入住機構？</div>
+        <div class="diff-old"><span class="mark">−</span><span class="txt">所有能延緩入住機構的照顧者支持，都是最有效的財務保護。</span></div>
+        <div class="diff-new"><span class="mark">+</span><span class="txt">NYUCI 確實延緩入住（原始 RCT 中位數 557 天，來自 Mittelman 2006，非明尼蘇達模型本身）；但英國 START 試驗 6 年追蹤顯示，照顧者憂鬱焦慮持續改善，入住機構時間卻沒有差異。效果依方案設計而異。</span></div>
+        <div class="diff-cite">Mittelman 2006 [17]；Livingston 2020 [18]</div>
+      </div>
+
+      <div class="diff-row">
+        <div class="topic">非正式照護成本公式</div>
+        <div class="diff-old"><span class="mark">−</span><span class="txt">非正式照護成本的計算方式為：（公式空白）；年總成本 US14,609……</span></div>
+        <div class="diff-new"><span class="mark">+</span><span class="txt">補回計算方式（每週照護時數 × 依性別與教育程度分層的時薪 × 52 週），修正貨幣符號（US$），並補充原研究只計算 65 歲以下照顧者、未計入「看顧時數」，因此是低估值。全體樣本的非正式照護占比為 38.9%。</span></div>
+        <div class="diff-cite">Ku 2016 [10]</div>
+      </div>
+
+      <div class="diff-row">
+        <div class="topic">科技輔具的出處</div>
+        <div class="diff-old"><span class="mark">−</span><span class="txt">GPS、動作感測器、用藥提醒可延長留在自宅的時間 [9]；輕度優先社區式、中重度優先居家式服務 [9]。</span></div>
+        <div class="diff-new"><span class="mark">+</span><span class="txt">文獻 [9] 是台灣長照使用率研究，科技輔具只在討論段引用他人回顧，並非該研究的發現；「輕度用社區式、中重度用居家式」是觀察到的使用型態，不是建議。</span></div>
+      </div>
+
+      <div class="diff-row">
+        <div class="topic">抗精神病藥風險數據</div>
+        <div class="diff-old"><span class="mark">−</span><span class="txt">出處引用 BMJ 社論 [2]。</span></div>
+        <div class="diff-new"><span class="mark">+</span><span class="txt">數字經核對原始研究正確（目前使用 90 天內：肺炎 HR 2.19、急性腎損傷 1.72、靜脈栓塞 1.62、中風 1.61）。補上原始出處與漏列的骨折 1.43、心肌梗塞 1.28、心衰竭 1.27；多數風險在用藥第一週最高。</span></div>
+        <div class="diff-cite">Mok 2024 [13]</div>
+      </div>
+
+      <div class="diff-row">
+        <div class="topic">去抑制的效果量</div>
+        <div class="diff-old"><span class="mark">−</span><span class="txt">非藥物 d=0.49 大於藥物 d=0.27 [1]。</span></div>
+        <div class="diff-new"><span class="mark">+</span><span class="txt">數字正確，原始出處為 Burley 2022 系統性回顧；但所有研究都只把去抑制當次要結果，且納入非隨機研究，兩者不宜直接比較。</span></div>
+        <div class="diff-cite">Burley 2022 [16]</div>
+      </div>
+
+      <div class="diff-row">
+        <div class="topic">台灣政策現況</div>
+        <div class="diff-old"><span class="mark">−</span><span class="txt">僅提到長照 2.0。</span></div>
+        <div class="diff-new"><span class="mark">+</span><span class="txt">衛福部 2026 年 10 月公布「失智照護政策 3.0（2026–2035）」，配合長照 3.0 提早上路，強調全齡（含年輕型失智）、全病程與家庭經濟支持。</span></div>
+        <div class="diff-cite">衛福部 2026 [20]</div>
+      </div>
+    </div></div>
+  </div>
+</section>
+
+<!-- ================= 1. 核心原則 ================= -->
+<section class="block alt" id="principle">
+  <div class="wrap">
+    <div class="section-label"><span class="num">01</span>核心原則</div>
+    <h2 class="title">非藥物介入是第一線，不是輔助</h2>
+    <p class="section-intro">
+      國際指引一致建議 BPSD 以非藥物介入為第一線，藥物保留給嚴重、危及安全或非藥物無效的情況 [1]。
+      理由不只是療效，更是安全：英格蘭 CPRD 資料庫 173,910 名失智者的配對世代研究，比較 35,339 名初次使用抗精神病藥者與未使用者 [13]。
+    </p>
+
+    <div class="table-wrap">
+      <table class="t">
+        <thead><tr><th>不良結果（開始用藥後 90 天內）</th><th>風險比 HR（95% CI）</th><th>教學重點</th></tr></thead>
+        <tbody>
+          <tr><td>肺炎</td><td class="num">2.19（2.10–2.28）</td><td>風險最高；6 個月內約每 9 人用藥多 1 例肺炎</td></tr>
+          <tr><td>急性腎損傷</td><td class="num">1.72（1.61–1.84）</td><td>注意脫水、合併利尿劑</td></tr>
+          <tr><td>靜脈血栓栓塞</td><td class="num">1.62（1.46–1.80）</td><td>臥床、活動量少者更需警覺</td></tr>
+          <tr><td>中風</td><td class="num">1.61（1.52–1.71）</td><td>即仿單黑框警語所指之腦血管事件</td></tr>
+          <tr><td>骨折</td><td class="num">1.43（1.35–1.52）</td><td>鎮靜、姿勢性低血壓致跌倒 <span class="badge fix">補列</span></td></tr>
+          <tr><td>心肌梗塞</td><td class="num">1.28（1.15–1.42）</td><td><span class="badge fix">補列</span></td></tr>
+          <tr><td>心衰竭</td><td class="num">1.27（1.18–1.37）</td><td><span class="badge fix">補列</span></td></tr>
+          <tr><td>心室性心律不整</td><td class="num">未增加</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">多數不良結果在用藥第一週風險最高。因此「先評估、先非藥物、用藥要短、定期重新評估」是目前共識 [2,13]。</p>
+
+    <div class="card-grid" style="margin-top:26px;">
+      <div class="card acc-sage">
+        <div class="card-top"><div class="card-icon i-sage">✅</div><span class="badge a">證據最強</span></div>
+        <h4>目前證據最一致的非藥物策略</h4>
+        <ul>
+          <li>按摩與觸摸、多專業照護、戶外活動（躁動／攻擊，Watt 2019 網絡統合分析，163 篇 RCT）[15]</li>
+          <li>認知刺激、特定行為管理治療</li>
+          <li>照顧者與機構員工的「持續性」教育訓練 [2]</li>
+        </ul>
+      </div>
+      <div class="card acc-amber">
+        <div class="card-top"><div class="card-icon i-amber">💰</div><span class="card-cat">COST</span></div>
+        <h4>為什麼也是經濟議題</h4>
+        <p>BPSD 約占失智症總照護成本 30%；全球失智症年成本約 1.3 兆美元（WHO 2019 年估計）[1]。非藥物照護同時兼顧尊嚴與成本。</p>
+      </div>
+      <div class="card acc-rust">
+        <div class="card-top"><div class="card-icon i-rust">⚠️</div><span class="card-cat">LIMITS</span></div>
+        <h4>誠實面對限制</h4>
+        <p>非藥物研究普遍品質不一、介入內容異質性高；以淡漠、攻擊、去抑制、精神病症狀、遊走為主要結果的研究很少，成本效益研究更缺乏 [1,2]。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 2. 評估 ================= -->
+<section class="block" id="assess">
+  <div class="wrap">
+    <div class="section-label"><span class="num">02</span>先評估，再介入</div>
+    <h2 class="title">行為是未被滿足的需求</h2>
+    <p class="section-intro">介入前先以人為中心的方式描述行為、發生情境與後果，並排除可逆的生理原因 [1]。</p>
+
+    <div class="card-grid">
+      <div class="card acc-navy">
+        <div class="card-top"><div class="card-icon i-navy">🔗</div><span class="card-cat">FRAMEWORK</span></div>
+        <h4>ABC 模式</h4>
+        <p>前因（Antecedent）→ 行為（Behavior）→ 後果（Consequence），找出誘發與維持行為的因素。</p>
+      </div>
+      <div class="card acc-navy">
+        <div class="card-top"><div class="card-icon i-navy">🔎</div><span class="card-cat">FRAMEWORK</span></div>
+        <h4>DICE</h4>
+        <p>描述（Describe）、調查（Investigate）、擬定（Create）、評估（Evaluate），適合團隊與家屬共同使用。</p>
+      </div>
+      <div class="card acc-navy">
+        <div class="card-top"><div class="card-icon i-navy">🧠</div><span class="card-cat">MODEL</span></div>
+        <h4>PLST 與 NDB 模式</h4>
+        <p>壓力閾值漸降模式（PLST）：失智者可承受的壓力逐漸降低；未滿足需求導向行為模式（NDB）：行為反映未被滿足的需求。</p>
+      </div>
+    </div>
+
+    <div class="callout amber">
+      <h5>🩺 必須先排除的可逆原因</h5>
+      <p>疼痛、飢餓或口渴、便秘、感染（尤其泌尿道與肺炎）、聽力與視力障礙、藥物副作用、環境噪音或光線不足。攻擊行為常見的前兆，就是這些因素加上無聊、孤獨、憂鬱與溝通方式不當 [1]。急性改變時要想到譫妄。</p>
+    </div>
+
+    <h3 class="sub">評估工具與盛行率</h3>
+    <div class="table-wrap">
+      <table class="t">
+        <thead><tr><th>症狀</th><th>常用評估工具</th><th>AD 盛行率（Zhao 2016）</th><th>原整理引用值</th></tr></thead>
+        <tbody>
+          <tr><td>整體</td><td>NPI（神經精神評估量表，台灣臨床最常用）</td><td class="num">—</td><td>—</td></tr>
+          <tr><td>躁動</td><td>CMAI、Pittsburgh Agitation Scale</td><td class="num">易怒 36%</td><td class="num">30–76%（依場域）</td></tr>
+          <tr><td>攻擊</td><td>RAGE</td><td class="num">40%</td><td class="num">約 40%</td></tr>
+          <tr><td>焦慮</td><td>RAID、GAI</td><td class="num">39%</td><td class="num">39%</td></tr>
+          <tr><td>淡漠</td><td>AES</td><td class="num">49%</td><td class="num">54%</td></tr>
+          <tr><td>憂鬱</td><td>CSDD（康乃爾失智憂鬱量表）、GDS</td><td class="num">42%</td><td class="num">39%</td></tr>
+          <tr><td>睡眠障礙</td><td>睡眠日誌、PSQI（照顧者代答）</td><td class="num">39%</td><td>—</td></tr>
+          <tr><td>妄想／幻覺</td><td>NPI 分項</td><td class="num">31%／16%</td><td>DLB 視幻覺可達約 80%</td></tr>
+          <tr><td>去抑制</td><td>NPI 分項</td><td class="num">17%</td><td>—（bvFTD 早期即常見）</td></tr>
+          <tr><td>遊走／異常動作</td><td>RAWS</td><td class="num">32%</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">盛行率因族群、病程與場域差異很大。原整理中淡漠 54%、憂鬱 39% 與 Zhao 2016 統合分析（48 篇研究）略有不同，兩者都在合理範圍 [19]。原文在睡眠段也寫「路易氏體失智症可達 80%」，該數字實指 DLB 視幻覺，已更正。</p>
+  </div>
+</section>
+
+<!-- ================= 3. 依症狀處置 ================= -->
+<section class="block alt" id="symptom">
+  <div class="wrap">
+    <div class="section-label"><span class="num">03</span>依症狀分類的非藥物處置</div>
+    <h2 class="title">九類症狀，分別怎麼做</h2>
+    <div class="legend">
+      <span><span class="badge a">A</span> 系統性回顧／統合分析，結果大致一致</span>
+      <span><span class="badge b">B</span> 少數 RCT 或結果分歧</span>
+      <span><span class="badge c">C</span> 觀察性、小型研究或專家意見</span>
+    </div>
+
+    <div class="card-grid">
+      <div class="card acc-amber">
+        <div class="card-top"><div class="card-icon i-amber">🌀</div><span class="card-cat">AGITATION</span></div>
+        <h4>1. 躁動</h4>
+        <ul>
+          <li>按摩、觸摸、多專業照護、戶外活動 <span class="badge a">A</span> [15]</li>
+          <li>依喜好、作息與生命史量身設計活動（剪報、園藝、摺衣）<span class="badge b">B</span> [1]</li>
+          <li>員工溝通訓練、失智照護地圖（DCM）：長照機構可降低嚴重躁動約 6 個月，需有經驗者督導 <span class="badge b">B</span> [1]</li>
+          <li>治療性機器寵物（如 Paro）效果小；玩偶治療趨勢正向 <span class="badge b">B</span></li>
+          <li>個人化音樂：對躁動可能無效 <span class="badge c">C</span> <span class="badge fix">已修正</span> [14]</li>
+        </ul>
+      </div>
+      <div class="card acc-rust">
+        <div class="card-top"><div class="card-icon i-rust">✋</div><span class="card-cat">AGGRESSION</span></div>
+        <h4>2. 攻擊行為</h4>
+        <ul>
+          <li>按摩與治療性觸摸（撫摸、揉捏），減少言語與肢體攻擊 <span class="badge a">A</span> [1,15]</li>
+          <li>洗澡、穿衣、如廁時的個別化轉移注意力 <span class="badge c">C</span> [1]</li>
+          <li>針對性員工訓練（預防與應對）<span class="badge b">B</span> [1]</li>
+        </ul>
+      </div>
+      <div class="card acc-sage">
+        <div class="card-top"><div class="card-icon i-sage">😟</div><span class="card-cat">ANXIETY</span></div>
+        <h4>3. 焦慮</h4>
+        <ul>
+          <li>單純心理治療（CBT、正念等）Cochrane 未見明確效果 <span class="badge b">B</span> [1]</li>
+          <li>音樂、遊戲、藝術、手工等刺激性活動：小至中度效果，確定性很低 <span class="badge c">C</span> [1,14]</li>
+        </ul>
+      </div>
+      <div class="card acc-sage">
+        <div class="card-top"><div class="card-icon i-sage">😶</div><span class="card-cat">APATHY</span></div>
+        <h4>4. 淡漠</h4>
+        <ul>
+          <li>多感官刺激、音樂、寵物、認知刺激、量身活動、懷舊治療 <span class="badge b">B</span> [1]</li>
+          <li>重複經顱磁刺激（rTMS）證據分歧，且有不良事件報告 <span class="badge c">C</span> [1]</li>
+          <li>FTD：結構化活動、重新引入舊嗜好（見<a href="bpsd_management.html">跨類型頁</a>）</li>
+        </ul>
+      </div>
+      <div class="card acc-sage">
+        <div class="card-top"><div class="card-icon i-sage">🌧️</div><span class="card-cat">DEPRESSION</span></div>
+        <h4>5. 憂鬱</h4>
+        <ul>
+          <li>音樂治療：稍微改善憂鬱（SMD −0.23，中度確定性）<span class="badge a">A</span> [14]</li>
+          <li>懷舊治療（個別或團體）效果最一致，中度效果 <span class="badge b">B</span> [1,3]</li>
+          <li>CBT 小效果；機器寵物小至中度；運動（太極、舞蹈、肌力平衡）結果分歧 <span class="badge b">B</span> [1]</li>
+        </ul>
+      </div>
+      <div class="card acc-amber">
+        <div class="card-top"><div class="card-icon i-amber">🚪</div><span class="card-cat">DISINHIBITION</span></div>
+        <h4>6. 去抑制／不當性行為</h4>
+        <ul>
+          <li>特殊照護單位與照護模式、員工教育訓練 <span class="badge c">C</span> [1,16]</li>
+          <li>轉移注意力、不易脫下的衣物、屏風遮蔽、對員工與家屬的心理教育</li>
+          <li>非藥物 d=0.49 vs 藥物 d=0.27，但去抑制皆為次要結果，不宜直接比較 <span class="badge fix">已修正</span> [16]</li>
+        </ul>
+      </div>
+      <div class="card acc-navy">
+        <div class="card-top"><div class="card-icon i-navy">🌙</div><span class="card-cat">SLEEP</span></div>
+        <h4>7. 夜間與睡眠障礙</h4>
+        <ul>
+          <li>多成分睡眠管理：睡眠衛生、白天日照、運動與活動、睡前儀式、夜間如廁照護 <span class="badge b">B</span> [1]</li>
+          <li>光照治療可小至中度減少夜間覺醒次數，但整體睡眠品質未改善 <span class="badge b">B</span> [1]</li>
+          <li>藥物選擇見<a href="insomnia-nonbzd-pharmacotherapy_dementia.html">失智失眠非 BZD 藥物</a></li>
+        </ul>
+      </div>
+      <div class="card acc-navy">
+        <div class="card-top"><div class="card-icon i-navy">👁️</div><span class="card-cat">PSYCHOSIS</span></div>
+        <h4>8. 妄想與幻覺</h4>
+        <ul>
+          <li>非藥物證據薄弱；治療性寵物對妄想結果不一致，對幻覺無效 <span class="badge c">C</span> [1]</li>
+          <li>DCM 與 VIPS 人為中心照護模式顯示初步成效 <span class="badge c">C</span> [1]</li>
+          <li>無明顯痛苦或安全顧慮時優先心理社會介入；必要時與藥物併行（DLB 用藥須特別小心，見<a href="bpsd_management.html">跨類型頁</a>）</li>
+        </ul>
+      </div>
+      <div class="card acc-rust">
+        <div class="card-top"><div class="card-icon i-rust">🚶</div><span class="card-cat">WANDERING</span></div>
+        <h4>9. 遊走</h4>
+        <ul>
+          <li>有意義的活動可減少坐立不安（單純身體活動無效）<span class="badge b">B</span> [1]</li>
+          <li>布簾屏障、門片偽裝，減少進入管制區 <span class="badge c">C</span> [1]</li>
+          <li>智慧家庭感測器、GPS 定位：照顧者覺得有用，但延長居家時間的直接證據有限 <span class="badge c">C</span> <span class="badge fix">已修正</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout sage" style="margin-top:24px;">
+      <h5>📌 有效介入的共通點</h5>
+      <ul>
+        <li>依個人偏好與生命史「量身訂製」是最一致的有效元素</li>
+        <li>照護技能要持續培養與督導，單次訓練效果很快消退</li>
+        <li>所有介入都要定期檢視、評估與修正 [1]</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 4. 情緒負荷 ================= -->
+<section class="block" id="emotion">
+  <div class="wrap">
+    <div class="section-label"><span class="num">04</span>照顧者端 · 情緒負荷</div>
+    <h2 class="title">量身訂製、有足夠劑量的支持才有效</h2>
+    <p class="section-intro">下圖把各研究的效果量統一成「正值＝改善」。綠色實心點代表統計顯著，空心灰點代表未達顯著。效果量 0.2 左右屬小效果，0.5 屬中效果。</p>
+
+    <div class="chart-wrap">
+<svg viewBox="0 0 900 524" width="900" role="img" aria-label="照顧者與失智者端非藥物介入效果量（SMD，正值代表改善）"><line x1="396.7" y1="30" x2="396.7" y2="488" class="fp-zero"/><line x1="330.0" y1="488" x2="330.0" y2="494" class="fp-tick"/><text x="330.0" y="510" text-anchor="middle" class="fp-ax">-0.2</text><line x1="396.7" y1="488" x2="396.7" y2="494" class="fp-tick"/><text x="396.7" y="510" text-anchor="middle" class="fp-ax">0</text><line x1="463.3" y1="488" x2="463.3" y2="494" class="fp-tick"/><text x="463.3" y="510" text-anchor="middle" class="fp-ax">0.2</text><line x1="530.0" y1="488" x2="530.0" y2="494" class="fp-tick"/><text x="530.0" y="510" text-anchor="middle" class="fp-ax">0.4</text><line x1="596.7" y1="488" x2="596.7" y2="494" class="fp-tick"/><text x="596.7" y="510" text-anchor="middle" class="fp-ax">0.6</text><line x1="663.3" y1="488" x2="663.3" y2="494" class="fp-tick"/><text x="663.3" y="510" text-anchor="middle" class="fp-ax">0.8</text><line x1="730.0" y1="488" x2="730.0" y2="494" class="fp-tick"/><text x="730.0" y="510" text-anchor="middle" class="fp-ax">1</text><text x="390.7" y="24" text-anchor="end" class="fp-ax">← 較差</text><text x="402.7" y="24" class="fp-ax">較好 →</text><text x="10" y="58" class="fp-h">照顧者端：遠距介入（22 篇 RCT，n=2,132）[5]</text><text x="24" y="88" class="fp-l">照顧者負荷</text><line x1="403.3" y1="84" x2="480.0" y2="84" class="fp-ci sig"/><rect x="438.3" y="79" width="10" height="10" class="fp-pt sig"/><text x="738" y="88" class="fp-v">0.14 (0.02–0.25)</text><text x="24" y="114" class="fp-l">憂鬱</text><line x1="420.0" y1="110" x2="486.7" y2="110" class="fp-ci sig"/><rect x="448.3" y="105" width="10" height="10" class="fp-pt sig"/><text x="738" y="114" class="fp-v">0.17 (0.07–0.27)</text><text x="24" y="140" class="fp-l">壓力</text><line x1="410.0" y1="136" x2="520.0" y2="136" class="fp-ci sig"/><rect x="458.3" y="131" width="10" height="10" class="fp-pt sig"/><text x="738" y="140" class="fp-v">0.20 (0.04–0.37)</text><text x="24" y="166" class="fp-l">焦慮</text><line x1="386.7" y1="162" x2="486.7" y2="162" class="fp-ci ns"/><rect x="431.7" y="157" width="10" height="10" class="fp-pt ns"/><text x="738" y="166" class="fp-v">0.12 (-0.03–0.27)</text><text x="24" y="192" class="fp-l">憂鬱｜量身訂製型</text><line x1="440.0" y1="188" x2="530.0" y2="188" class="fp-ci sig"/><rect x="478.3" y="183" width="10" height="10" class="fp-pt sig"/><text x="738" y="192" class="fp-v">0.26 (0.13–0.40)</text><text x="24" y="218" class="fp-l">憂鬱｜標準化型</text><line x1="376.7" y1="214" x2="470.0" y2="214" class="fp-ci ns"/><rect x="418.3" y="209" width="10" height="10" class="fp-pt ns"/><text x="738" y="218" class="fp-v">0.08 (-0.06–0.22)</text><text x="10" y="250" class="fp-h">照顧者端：數位心理介入（16 篇，n=750）[6]</text><text x="24" y="280" class="fp-l">照顧者負荷</text><line x1="420.0" y1="276" x2="513.3" y2="276" class="fp-ci sig"/><rect x="461.7" y="271" width="10" height="10" class="fp-pt sig"/><text x="738" y="280" class="fp-v">0.21 (0.07–0.35)</text><text x="24" y="306" class="fp-l">自我效能</text><line x1="446.7" y1="302" x2="600.0" y2="302" class="fp-ci sig"/><rect x="518.3" y="297" width="10" height="10" class="fp-pt sig"/><text x="738" y="306" class="fp-v">0.38 (0.15–0.61)</text><text x="24" y="332" class="fp-l">生活品質</text><line x1="486.7" y1="328" x2="700.0" y2="328" class="fp-ci sig"/><rect x="588.3" y="323" width="10" height="10" class="fp-pt sig"/><text x="738" y="332" class="fp-v">0.59 (0.27–0.91)</text><text x="24" y="358" class="fp-l">憂鬱（P=.06，未達顯著）</text><text x="404.7" y="358" class="fp-ns">未提供效果量</text><text x="10" y="390" class="fp-h">失智者端：音樂治療（Cochrane 2025，30 篇 RCT）[14]</text><text x="24" y="420" class="fp-l">憂鬱</text><line x1="410.0" y1="416" x2="536.7" y2="416" class="fp-ci sig"/><rect x="468.3" y="411" width="10" height="10" class="fp-pt sig"/><text x="738" y="420" class="fp-v">0.23 (0.04–0.42)</text><text x="24" y="446" class="fp-l">整體行為問題</text><line x1="403.3" y1="442" x2="596.7" y2="442" class="fp-ci sig"/><rect x="495.0" y="437" width="10" height="10" class="fp-pt sig"/><text x="738" y="446" class="fp-v">0.31 (0.02–0.60)</text><text x="24" y="472" class="fp-l">躁動／攻擊</text><line x1="340.0" y1="468" x2="486.7" y2="468" class="fp-ci ns"/><rect x="408.3" y="463" width="10" height="10" class="fp-pt ns"/><text x="738" y="472" class="fp-v">0.05 (-0.17–0.27)</text></svg>
+    </div>
+    <p class="note">資料來源：Zhu 2024 [5]、Hua 2026 [6]、van der Steen 2025 [14]。原始 SMD 中負荷、憂鬱、壓力等為負值代表改善，本圖已轉為正值方便閱讀。</p>
+
+    <h3 class="sub">各類照顧者介入的證據</h3>
+    <div class="card-grid">
+      <div class="card acc-sage">
+        <div class="card-top"><div class="card-icon i-sage">📱</div><span class="badge a">A</span></div>
+        <h4>遠距與數位介入</h4>
+        <p>可降低負荷、壓力，提升自我效能與生活品質，效果量小。對憂鬱有效的是量身訂製型；標準化課程對憂鬱無顯著效果。2 個月內的短期方案、網站或 App 皆有效 [5,6]。</p>
+      </div>
+      <div class="card acc-sage">
+        <div class="card-top"><div class="card-icon i-sage">🧩</div><span class="badge a">A</span></div>
+        <h4>START 因應策略（英國）</h4>
+        <p>8 次手冊化的個別因應訓練，由受督導的心理系畢業生執行。6 年追蹤：照顧者焦慮憂鬱分數持續較低，且未增加成本；但入住機構時間無差異 [18]。<span class="badge fix">補充</span></p>
+      </div>
+      <div class="card acc-amber">
+        <div class="card-top"><div class="card-icon i-amber">👪</div><span class="badge b">B</span></div>
+        <h4>NYUCI 家庭諮商（美國）</h4>
+        <p>6 次個別與家庭諮商＋每週支持團體＋隨時電話諮詢。原始 RCT 延緩入住機構中位數 557 天 [17]；明尼蘇達模型推估 15 年社區居住者多約 5%、在機構死亡者減少 19.3%，直接照護成本節省約 9.96 億美元 [8]。</p>
+      </div>
+      <div class="card acc-amber">
+        <div class="card-top"><div class="card-icon i-amber">🗂️</div><span class="badge b">B</span></div>
+        <h4>照護管理（德國 GAIN 試驗）</h4>
+        <p>到宅需求評估＋規則式專家系統擬定照護計畫＋每 4 週電話追蹤 6 個月（192 位照顧者）。付費者觀點具成本效益，社會觀點則 ICER 約 €331,000/QALY；QALY 僅增 0.004 且未達顯著。作者建議改採照顧者與失智者並行的雙元介入 [7]。</p>
+      </div>
+      <div class="card acc-rust">
+        <div class="card-top"><div class="card-icon i-rust">🇹🇼</div><span class="badge c">C</span></div>
+        <h4>台灣 32 小時心理教育課程</h4>
+        <p>失智症知識、資源、溝通、環境調整與行為處理，並每月支持團體。負荷、心理症狀與心理層面生活品質改善可延續至 9 個月，身體層面未改善。單組設計、完成率 64%，需保守解讀 [4]。</p>
+      </div>
+      <div class="card acc-navy">
+        <div class="card-top"><div class="card-icon i-navy">💡</div><span class="card-cat">TAKE-HOME</span></div>
+        <h4>臨床怎麼用</h4>
+        <ul>
+          <li>短時數、單次、純支持性團體多半無效</li>
+          <li>優先選擇量身訂製、可重複使用的課程</li>
+          <li>評估失智者時，同步評估照顧者</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 5. 經濟負荷 ================= -->
+<section class="block alt" id="money">
+  <div class="wrap">
+    <div class="section-label"><span class="num">05</span>照顧者端 · 經濟負荷</div>
+    <h2 class="title">先看清成本結構，再找可以使力的地方</h2>
+    <p class="section-intro">台灣南部社區型研究（231 組失智者與照顧者，2014 年幣值）[10]：</p>
+
+    <div class="table-wrap">
+      <table class="t">
+        <thead><tr><th>嚴重度</th><th>年總成本（新台幣）</th><th>約合美元（PPP）</th><th>醫療成本占比</th><th>非正式照護占比</th></tr></thead>
+        <tbody>
+          <tr><td>輕度</td><td class="num">218,644</td><td class="num">US$14,609</td><td class="num">39.2%</td><td class="num">約 42%</td></tr>
+          <tr><td>中度</td><td class="num">308,947</td><td class="num">US$20,643</td><td class="num">—</td><td class="num">—</td></tr>
+          <tr><td>重度</td><td class="num">439,972</td><td class="num">US$29,398</td><td class="num">17.3%</td><td class="num">約 43%</td></tr>
+          <tr><td><b>全體</b></td><td class="num">—</td><td class="num">—</td><td class="num">28.2%</td><td class="num">38.9%（社會照護 32%）</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout amber">
+      <h5>🧮 非正式照護成本怎麼算 <span class="badge fix">已補回</span></h5>
+      <p><b>年非正式照護成本 ＝ 每週協助 ADL／IADL 時數 × 依性別與教育程度分層的平均時薪 × 52 週</b>（機會成本法）。</p>
+      <p>原研究只計入 65 歲以下照顧者，且未計入「看顧」時數，所以家庭實際負擔被低估。德國研究則估計非正式照護約占社會觀點總成本的 90% [7]。</p>
+    </div>
+
+    <h3 class="sub">長照 2.0 服務實際使用率（台中彰化，737 位社區失智者）[9]</h3>
+    <p style="color:var(--ink-soft); margin:0 0 6px;">只有 <b>33%</b> 使用居家及社區式服務；使用者中 <b>78%</b> 只用了一種服務。</p>
+    <div class="bars">
+      <div class="bar-row"><span>輔具</span><div class="bar-track"><div class="bar-fill" style="width:39.1%"></div></div><span class="v">39.1%</span></div>
+      <div class="bar-row"><span>居家服務</span><div class="bar-track"><div class="bar-fill" style="width:18.9%"></div></div><span class="v">18.9%</span></div>
+      <div class="bar-row"><span>日間照顧</span><div class="bar-track"><div class="bar-fill" style="width:10.3%"></div></div><span class="v">10.3%</span></div>
+      <div class="bar-row"><span>照顧者支持</span><div class="bar-track"><div class="bar-fill" style="width:9.3%"></div></div><span class="v">9.3%</span></div>
+      <div class="bar-row"><span>喘息服務</span><div class="bar-track"><div class="bar-fill low" style="width:2.2%"></div></div><span class="v">2.2%</span></div>
+    </div>
+    <p class="note">百分比為 244 位使用者中使用各項服務的比例。資料為 2015–2018 年，喘息服務近年使用情形可能已不同。</p>
+
+    <h3 class="sub">可以實際操作的減負策略</h3>
+    <div class="card-grid">
+      <div class="card acc-sage">
+        <div class="card-top"><div class="card-icon i-sage">🏃</div><span class="card-cat">FUNCTION</span></div>
+        <h4>維持身體功能＝控制成本</h4>
+        <p>功能退化（ADL）是所有成本上升的主要因素；復健、職能治療、延緩失能是降低長期財務負擔最有效的投資 [10,11]。</p>
+      </div>
+      <div class="card acc-sage">
+        <div class="card-top"><div class="card-icon i-sage">🧯</div><span class="card-cat">BURDEN</span></div>
+        <h4>處理 BPSD＝減輕負荷</h4>
+        <p>行為症狀不決定成本，卻是照顧者負荷最主要的預測因子。研究建議「行為處理訓練＋對低收入照顧者的財務補助」並行 [11]。</p>
+      </div>
+      <div class="card acc-amber">
+        <div class="card-top"><div class="card-icon i-amber">🔄</div><span class="card-cat">SHIFT</span></div>
+        <h4>正式服務是「成本轉移」</h4>
+        <p>使用正式服務者，非正式照護成本較低，但社會照護與總成本較高 [10]。對家庭是用補助換回時間與收入；對政策端則需評估是否值得。</p>
+      </div>
+      <div class="card acc-rust">
+        <div class="card-top"><div class="card-icon i-rust">💊</div><span class="card-cat">AVOID</span></div>
+        <h4>避免不必要的抗精神病藥</h4>
+        <p>肺炎、中風、血栓、腎損傷都會變成住院與急診支出。限制用藥、優先非藥物、定期重新評估，兼顧臨床與財務 [13]。</p>
+      </div>
+    </div>
+
+    <h3 class="sub">台灣可連結的資源</h3>
+    <div class="card-grid">
+      <div class="card acc-navy"><div class="card-top"><div class="card-icon i-navy">☎️</div><span class="card-cat">HOTLINE</span></div><h4>1966 長照專線</h4><p>申請長照需要等級評估、居家服務、日照、喘息、輔具與交通接送。</p></div>
+      <div class="card acc-navy"><div class="card-top"><div class="card-icon i-navy">📞</div><span class="card-cat">HOTLINE</span></div><h4>失智症關懷專線 0800-474-580</h4><p>台灣失智症協會「失智時，我幫您」，提供照顧諮詢與資源轉介。</p></div>
+      <div class="card acc-navy"><div class="card-top"><div class="card-icon i-navy">🏥</div><span class="card-cat">SERVICE</span></div><h4>失智共同照護中心與社區服務據點</h4><p>個案管理、確診後追蹤、認知促進與照顧者課程；長照 2.0 起 50 歲以上失智者即可使用。</p></div>
+      <div class="card acc-navy"><div class="card-top"><div class="card-icon i-navy">🧭</div><span class="card-cat">POLICY 2026</span></div><h4>失智照護政策 3.0（2026–2035）</h4><p>全齡（含年輕型）、全病程、全支持；目標 2035 年確診率、服務涵蓋率、指定人員失智識能各達 80% [20]。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 6. 身體負荷 ================= -->
+<section class="block" id="body">
+  <div class="wrap">
+    <div class="section-label"><span class="num">06</span>照顧者端 · 身體負荷</div>
+    <h2 class="title">睡眠是身體負荷的樞紐</h2>
+    <p class="section-intro">
+      美國 209 組失智者與照顧者的分析：失智者主觀睡眠品質越差，照顧者憂鬱分數越高（PSQI 每增 1 分，CES-D 增加 0.39 分，p=0.029）；
+      睡眠困擾越嚴重，照顧者的掌控感越差，且女性照顧者受影響更大 [12]。所以處理失智者的睡眠，就是減輕照顧者身體與情緒負荷最直接的方法。
+    </p>
+    <div class="card-grid">
+      <div class="card acc-sage">
+        <div class="card-top"><div class="card-icon i-sage">🛁</div><span class="card-cat">ADL</span></div>
+        <h4>日常照護時減少受傷</h4>
+        <p>攻擊常發生在洗澡、穿衣、如廁等需要身體接觸的時刻；此時用個別化的轉移注意力技巧，可降低攻擊與照顧者受傷機會 [1]。</p>
+      </div>
+      <div class="card acc-sage">
+        <div class="card-top"><div class="card-icon i-sage">🤲</div><span class="card-cat">LOW COST</span></div>
+        <h4>照顧者可自己做的技巧</h4>
+        <p>按摩與治療性觸摸同時降低言語與肢體攻擊，是照顧者可自行操作的低成本方法 [1,15]。</p>
+      </div>
+      <div class="card acc-amber">
+        <div class="card-top"><div class="card-icon i-amber">🛠️</div><span class="card-cat">ENVIRONMENT</span></div>
+        <h4>輔具與環境調整</h4>
+        <p>視覺屏障、門片偽裝、定位與動作感測器，可減少「人力盯人」的體力消耗；輔具是台灣長照最常被使用的服務 [1,9]。</p>
+      </div>
+      <div class="card acc-navy">
+        <div class="card-top"><div class="card-icon i-navy">🛏️</div><span class="card-cat">SCREEN</span></div>
+        <h4>把照顧者睡眠納入評估</h4>
+        <p>照顧者睡眠中斷來自隨時保護個案的警覺、反覆擔憂，以及夜間照護工作本身。建議在常規失智照護中同步評估照顧者睡眠 [12]。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 7. 整合流程 ================= -->
+<section class="block alt" id="flow">
+  <div class="wrap">
+    <div class="section-label"><span class="num">07</span>整合流程</div>
+    <h2 class="title">門診與病房可直接套用的七個步驟</h2>
+    <div class="stepper">
+      <div class="step"><div class="dot">1</div><h4>評估</h4><p>ABC／DICE／需求導向模式；NPI 加上症狀專用量表；排除疼痛、便秘、感染、感官障礙、藥物副作用與譫妄；同步評估對自己、照顧者與他人的風險 [1]。</p></div>
+      <div class="step"><div class="dot">2</div><h4>量身擬定非藥物方案</h4><p>依症狀選擇：按摩觸摸、量身活動、懷舊、音樂（以情緒與整體行為為目標）、認知與感官刺激、睡眠管理、環境調整與科技輔具 [1,3,14,15]。</p></div>
+      <div class="step"><div class="dot">3</div><h4>照顧者同步介入</h4><p>有足夠時數的心理教育與支持團體，或量身訂製的遠距／數位方案；需要時安排家庭諮商 [4–6,8,18]。</p></div>
+      <div class="step"><div class="dot">4</div><h4>連結資源</h4><p>1966 長照專線、失智共照中心、居家服務、日照、喘息服務、輔具、交通接送、照顧者支持；主動說明喘息服務，因為使用率最低 [9]。</p></div>
+      <div class="step"><div class="dot">5</div><h4>財務面</h4><p>經濟弱勢家庭優先轉介補助並搭配行為處理訓練 [11]；以復健維持功能來控制成本 [10]；考慮照顧者與失智者並行的照護管理 [7]。</p></div>
+      <div class="step"><div class="dot">6</div><h4>藥物檢視</h4><p>定期檢視抗精神病藥是否仍需要，縮短療程，特別注意用藥初期的肺炎與中風風險 [2,13]。減藥步驟見 <a href="bpsd-refractory-tx_dementia.html">BPSD 治療高原期</a>。</p></div>
+      <div class="step"><div class="dot">7</div><h4>持續評估與調整</h4><p>所有介入都要定期檢視成效並修正，訓練要持續而非一次性 [1]。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 8. 隨堂測驗 ================= -->
+<section class="block" id="quiz">
+  <div class="wrap">
+    <div class="section-label"><span class="num">08</span>隨堂測驗</div>
+    <h2 class="title">五題自我檢核</h2>
+
+    <details class="quiz">
+      <summary><span class="qn">Q1</span>依 2025 年 Cochrane 回顧，音樂治療對失智者哪一項結果有最可信的改善？</summary>
+      <div class="ans"><b class="tag">答案</b>憂鬱（SMD −0.23，中度確定性）。對躁動／攻擊則可能無效（SMD −0.05）。所以若目標是躁動，應優先考慮按摩觸摸、量身活動與照護人員訓練 [14,15]。</div>
+    </details>
+    <details class="quiz">
+      <summary><span class="qn">Q2</span>失智者開始使用抗精神病藥後 90 天內，相對風險最高的不良結果是？</summary>
+      <div class="ans"><b class="tag">答案</b>肺炎（HR 2.19），其次為急性腎損傷（1.72）、靜脈血栓栓塞（1.62）、中風（1.61）。多數風險在第一週最高 [13]。</div>
+    </details>
+    <details class="quiz">
+      <summary><span class="qn">Q3</span>台灣研究中，什麼因素決定失智照護「成本」？什麼因素決定照顧者「負荷」？</summary>
+      <div class="ans"><b class="tag">答案</b>成本主要由功能退化（ADL）決定；照顧者負荷主要由行為症狀（NPI）決定。自覺經濟狀況較好的照顧者，負荷也較低 [10,11]。</div>
+    </details>
+    <details class="quiz">
+      <summary><span class="qn">Q4</span>遠距照顧者介入對照顧者憂鬱的效果，在哪一種形式較明顯？</summary>
+      <div class="ans"><b class="tag">答案</b>量身訂製型（SMD −0.26，顯著）；標準化型（−0.08）未達顯著。整體對焦慮也未達顯著 [5]。</div>
+    </details>
+    <details class="quiz">
+      <summary><span class="qn">Q5</span>台灣社區失智者使用長照服務的研究中，最常用與最少用的服務各是什麼？</summary>
+      <div class="ans"><b class="tag">答案</b>最常用是輔具（39.1%），最少用是喘息服務（2.2%）。只有 33% 的失智者使用服務，其中 78% 只用一種 [9]。</div>
+    </details>
+
+    <h3 class="sub">延伸閱讀</h3>
+    <div class="card-grid">
+      <a class="card acc-navy" href="bpsd_management.html"><div class="card-top"><div class="card-icon i-navy">💬</div><span class="card-cat">BPSD</span></div><h4>跨失智症類型 BPSD 管理</h4><p>AD／DLB／FTD／VaD 症狀側寫、藥物選擇與安全性監測。</p><div class="card-foot">前往專頁 →</div></a>
+      <a class="card acc-navy" href="bpsd-refractory-tx_dementia.html"><div class="card-top"><div class="card-icon i-navy">💊</div><span class="card-cat">BPSD</span></div><h4>BPSD 治療高原期</h4><p>藥效不佳或副作用限制劑量時：重新評估、藥物微調與減藥。</p><div class="card-foot">前往專頁 →</div></a>
+      <a class="card acc-navy" href="anorexia_food_refusal.html"><div class="card-top"><div class="card-icon i-navy">🍽️</div><span class="card-cat">FEEDING</span></div><h4>食慾不振與拒食</h4><p>失智者拒食的鑑別與實證處置。</p><div class="card-foot">前往專頁 →</div></a>
+      <a class="card acc-navy" href="delirium-prognosis_dementia.html"><div class="card-top"><div class="card-icon i-navy">⚡</div><span class="card-cat">DELIRIUM</span></div><h4>譫妄與預後</h4><p>行為急性改變時，先想到譫妄。</p><div class="card-foot">前往專頁 →</div></a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 參考文獻 ================= -->
+<section class="block alt" id="refs">
+  <div class="wrap">
+    <div class="section-label"><span class="num">REF</span>參考文獻</div>
+    <h2 class="title">參考文獻</h2>
+    <p class="note" style="margin-bottom:12px;">[1]–[12] 為原整理引用（皆已確認存在）；[13]–[20] 為本次查核新增。標示「2020 年前」者仍可參考，但不屬近五年證據。</p>
+    <ol class="refs">
+      <li>Brooks D, Mitchell LK, Dissanayaka NN. Non-pharmacological interventions to reduce behavioral and psychological symptoms of dementia. Adv Psychiatry Behav Health. 2025;5(1):237-248. <a href="https://doi.org/10.1016/j.ypsc.2025.03.004">doi:10.1016/j.ypsc.2025.03.004</a></li>
+      <li>Kheirbek RE, LaFon C. Use of antipsychotics in adults with dementia [editorial]. BMJ. 2024;385:q819. <a href="https://doi.org/10.1136/bmj.q819">doi:10.1136/bmj.q819</a></li>
+      <li>Lin YY, Yao CT, Lin TY, Li CH. A study of reminiscence activities program on dementia behavioral problems care for long-term care older adults in Taiwan. Educ Gerontol. 2022;48(12):598-609. <a href="https://doi.org/10.1080/03601277.2022.2063506">doi:10.1080/03601277.2022.2063506</a></li>
+      <li>Hsu CC, Wang YM, Huang CR, et al. Sustained benefit of a psycho-educational training program for dementia caregivers in Taiwan. Int J Gerontol. 2017;11(1):31-35. <a href="https://doi.org/10.1016/j.ijge.2016.05.004">doi:10.1016/j.ijge.2016.05.004</a><span class="flag old">2020 年前</span></li>
+      <li>Zhu L, Xing Y, Jia H, et al. Effects of telehealth interventions on the caregiver burden and mental health for caregivers of people with dementia: a systematic review and meta-analysis. Aging Ment Health. 2024;28(11):1427-1439. <a href="https://doi.org/10.1080/13607863.2024.2371480">doi:10.1080/13607863.2024.2371480</a></li>
+      <li>Hua M, Su J, Zhang F, et al. Effects of digital psychological interventions for family caregivers of people with dementia: a systematic review and meta-analysis. Age Ageing. 2026;55(1):afaf373. <a href="https://doi.org/10.1093/ageing/afaf373">doi:10.1093/ageing/afaf373</a></li>
+      <li>Pfaff M, Hoffmann W, Boekholt M, et al. Cost-effectiveness of a digitally supported care management program for caregivers of people with dementia. Value Health. 2025;28(4):527-535. <a href="https://doi.org/10.1016/j.jval.2025.01.011">doi:10.1016/j.jval.2025.01.011</a></li>
+      <li>Long KH, Moriarty JP, Mittelman MS, Foldes SS. Estimating the potential cost savings from the New York University Caregiver Intervention in Minnesota. Health Aff. 2014;33(4):596-604. <a href="https://doi.org/10.1377/hlthaff.2013.1257">doi:10.1377/hlthaff.2013.1257</a><span class="flag old">2020 年前</span></li>
+      <li>Wang WF, Su YY, Jhang KM, Chen CM. Patterns of home- and community-based services in older adults with dementia: an analysis of the long-term care system in Taiwan. BMC Geriatr. 2021;21(1). <a href="https://doi.org/10.1186/s12877-021-02231-9">doi:10.1186/s12877-021-02231-9</a></li>
+      <li>Ku LJE, Pai MC, Shih PY. Economic impact of dementia by disease severity: exploring the relationship between stage of dementia and cost of care in Taiwan. PLoS One. 2016;11(2):e0148779. <a href="https://doi.org/10.1371/journal.pone.0148779">doi:10.1371/journal.pone.0148779</a><span class="flag old">2020 年前</span></li>
+      <li>Ku LJE, Chang SM, Pai MC, Hsieh HM. Predictors of caregiver burden and care costs for older persons with dementia in Taiwan. Int Psychogeriatr. 2019;31(6):885-894. <a href="https://doi.org/10.1017/S1041610218001382">doi:10.1017/S1041610218001382</a><span class="flag old">2020 年前</span></li>
+      <li>McPhillips MV, Donnelly E, Dong F, et al. Caregiver outcomes related to sleep disturbances in persons living with cognitive impairment. Geriatr Nurs. 2026;68:103869. <a href="https://doi.org/10.1016/j.gerinurse.2026.103869">doi:10.1016/j.gerinurse.2026.103869</a></li>
+      <li>Mok PLH, Carr MJ, Guthrie B, et al. Multiple adverse outcomes associated with antipsychotic use in people with dementia: population based matched cohort study. BMJ. 2024;385:e076268. <a href="https://doi.org/10.1136/bmj-2023-076268">doi:10.1136/bmj-2023-076268</a><span class="flag new">新增</span></li>
+      <li>van der Steen JT, et al. Music-based therapeutic interventions for people with dementia. Cochrane Database Syst Rev. 2025;3:CD003477.pub5. <a href="https://doi.org/10.1002/14651858.CD003477.pub5">doi:10.1002/14651858.CD003477.pub5</a><span class="flag new">新增</span></li>
+      <li>Watt JA, Goodarzi Z, Veroniki AA, et al. Comparative efficacy of interventions for aggressive and agitated behaviors in dementia: a systematic review and network meta-analysis. Ann Intern Med. 2019;171(9):633-642.<span class="flag new">新增</span></li>
+      <li>Burley CV, Burns K, Brodaty H. Pharmacological and nonpharmacological approaches to reduce disinhibited behaviors in dementia: a systematic review. Int Psychogeriatr. 2022;34(4):335-351.<span class="flag new">新增</span></li>
+      <li>Mittelman MS, Haley WE, Clay OJ, Roth DL. Improving caregiver well-being delays nursing home placement of patients with Alzheimer disease. Neurology. 2006;67(9):1592-1599.<span class="flag new">新增</span></li>
+      <li>Livingston G, Manela M, O'Keeffe A, et al. Clinical effectiveness of the START (STrAtegies for RelaTives) psychological intervention for family carers and the effects on the cost of care for people with dementia: 6-year follow-up of a randomised controlled trial. Br J Psychiatry. 2020;216(1):35-42.<span class="flag new">新增</span></li>
+      <li>Zhao QF, Tan L, Wang HF, et al. The prevalence of neuropsychiatric symptoms in Alzheimer's disease: systematic review and meta-analysis. J Affect Disord. 2016;190:264-271.<span class="flag new">新增</span></li>
+      <li>衛生福利部長期照顧司。失智照護政策 3.0（2026–2035）新聞稿。2026 年 10 月 15 日。<a href="https://mohw.gov.tw/cp-16-88207-1.html">mohw.gov.tw/cp-16-88207-1.html</a><span class="flag new">新增</span></li>
+    </ol>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>N-Teaching · 神經科教學研究部｜本頁為教學用途，不構成個別病人之醫療建議。</span>
+    <a href="index.html">回首頁 ⌂</a>
+  </div>
+</footer>
+</body>
+</html>

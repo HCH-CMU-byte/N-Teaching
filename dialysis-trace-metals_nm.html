@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>慢性洗腎患者的微量金屬異常：盛行率、機轉共識與神經學後果</title>
+<style>
+:root{
+  --bg:#0f1319;--bg-card:#19202b;--bg-card-hover:#202939;--border:#2c3546;
+  --text:#e9edf4;--text-dim:#9aa6b9;--text-faint:#647087;
+  --blue:#62aef0;--blue-dim:#2c5080;
+  --coral:#f0866b;--coral-dim:#7b4136;
+  --gold:#e3b24c;--gold-dim:#86692b;
+  --green:#5cc79b;--green-dim:#265c48;
+  --purple:#a98ee6;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;scroll-padding-top:70px;}
+body{background:var(--bg);color:var(--text);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",-apple-system,sans-serif;line-height:1.75;font-size:16px;}
+.en{font-family:Georgia,"Times New Roman",serif;font-style:italic;color:var(--text-dim);font-size:.86em;}
+a{color:var(--gold);text-decoration:none;} a:hover{text-decoration:underline;}
+
+.topnav{position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:12px 28px;
+  background:rgba(15,19,25,.93);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);flex-wrap:wrap;gap:8px;}
+.brand{display:flex;align-items:center;}
+.logo-mark{width:30px;height:30px;border-radius:7px;background:linear-gradient(135deg,var(--blue),var(--coral));display:flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:800;color:#0f1319;}
+.brand:hover{text-decoration:none;}
+.nav-links{display:flex;gap:2px;flex-wrap:wrap;align-items:center;}
+.nav-links a{color:var(--text-dim);font-size:.86rem;padding:7px 11px;border-radius:6px;transition:all .15s;}
+.nav-links a:hover{color:var(--text);background:var(--bg-card);text-decoration:none;}
+.nav-links a.home{color:var(--gold);}
+
+.hero{padding:60px 28px 38px;max-width:980px;margin:0 auto;border-bottom:1px solid var(--border);}
+.eyebrow{display:inline-flex;gap:8px;color:var(--blue);font-size:.82rem;letter-spacing:.05em;border:1px solid var(--blue-dim);padding:4px 12px;border-radius:20px;margin-bottom:18px;}
+.hero h1{font-size:2rem;font-weight:800;line-height:1.4;background:linear-gradient(90deg,var(--text) 45%,var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent;}
+.hero .subtitle{margin-top:14px;color:var(--text-dim);max-width:760px;}
+.hero-meta{display:flex;gap:26px;margin-top:24px;flex-wrap:wrap;}
+.hero-meta div{font-size:.8rem;color:var(--text-faint);} .hero-meta b{color:var(--text);display:block;font-size:1.05rem;}
+
+section{max-width:980px;margin:0 auto;padding:50px 28px;border-bottom:1px solid var(--border);}
+.section-label{color:var(--gold);font-size:.78rem;letter-spacing:.08em;font-weight:700;display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+.section-label::before{content:"";width:22px;height:2px;background:var(--gold);}
+h2{font-size:1.45rem;font-weight:700;margin-bottom:8px;} h2 .en{display:block;font-size:.72rem;margin-top:3px;font-weight:400;}
+h3{font-size:1.08rem;font-weight:700;margin:28px 0 10px;} h3 .en{font-size:.72rem;font-weight:400;}
+p{color:var(--text-dim);margin-bottom:14px;} p b,li b{color:var(--text);font-weight:600;}
+ul,ol{margin:10px 0 16px 22px;color:var(--text-dim);} li{margin-bottom:7px;}
+.lede{margin-bottom:22px;}
+
+.chip{display:inline-flex;align-items:center;gap:3px;font-size:.7rem;font-weight:700;padding:2px 8px;border-radius:5px;vertical-align:middle;margin:0 2px;white-space:nowrap;}
+.g-rct{background:rgba(92,199,155,.13);color:var(--green);border:1px solid var(--green-dim);}
+.g-meta{background:rgba(98,174,240,.13);color:var(--blue);border:1px solid var(--blue-dim);}
+.g-cohort{background:rgba(227,178,76,.13);color:var(--gold);border:1px solid var(--gold-dim);}
+.g-guide{background:rgba(240,134,107,.12);color:var(--coral);border:1px solid var(--coral-dim);}
+.g-cons{background:rgba(169,142,230,.13);color:var(--purple);border:1px solid #50407f;}
+.g-expert{background:rgba(154,166,185,.12);color:var(--text-dim);border:1px solid var(--border);}
+.v-ok{background:rgba(92,199,155,.13);color:var(--green);border:1px solid var(--green-dim);}
+.v-fix{background:rgba(240,134,107,.12);color:var(--coral);border:1px solid var(--coral-dim);}
+.v-warn{background:rgba(227,178,76,.13);color:var(--gold);border:1px solid var(--gold-dim);}
+.v-na{background:rgba(154,166,185,.12);color:var(--text-dim);border:1px solid var(--border);}
+.legend{display:flex;gap:14px 20px;flex-wrap:wrap;margin:16px 0;padding:13px 16px;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;font-size:.78rem;color:var(--text-dim);}
+
+.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:18px;}
+.card{background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:18px;transition:all .18s;}
+.card:hover{border-color:var(--gold-dim);background:var(--bg-card-hover);transform:translateY(-2px);}
+.card .icon{font-size:1.4rem;display:block;margin-bottom:8px;}
+.card .cat{font-size:.7rem;color:var(--blue);letter-spacing:.05em;font-weight:700;margin-bottom:4px;}
+.card h4{font-size:.98rem;margin-bottom:6px;} .card p{font-size:.85rem;margin-bottom:0;}
+.card .foot{margin-top:11px;font-size:.74rem;color:var(--text-faint);border-top:1px solid var(--border);padding-top:9px;}
+
+.table-wrap{overflow-x:auto;margin:16px 0;border:1px solid var(--border);border-radius:8px;}
+table{width:100%;border-collapse:collapse;font-size:.85rem;min-width:700px;}
+th{background:rgba(227,178,76,.08);color:var(--gold);text-align:left;padding:10px 13px;font-size:.76rem;border-bottom:1px solid var(--border);}
+td{padding:10px 13px;border-bottom:1px solid var(--border);color:var(--text-dim);vertical-align:top;} tr:last-child td{border-bottom:none;} td b{color:var(--text);}
+
+.callout{background:rgba(98,174,240,.06);border:1px solid var(--blue-dim);border-left:3px solid var(--blue);border-radius:6px;padding:15px 18px;margin:18px 0;color:var(--text-dim);font-size:.9rem;}
+.callout b{color:var(--blue);}
+.callout.warn{background:rgba(240,134,107,.06);border-color:var(--coral-dim);border-left-color:var(--coral);} .callout.warn b{color:var(--coral);}
+
+.flow{display:flex;flex-wrap:wrap;gap:0;align-items:stretch;margin:18px 0;}
+.flow-step{flex:1 1 150px;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:13px 14px;min-width:140px;}
+.flow-step .n{font-size:.7rem;color:var(--gold);font-weight:700;letter-spacing:.05em;}
+.flow-step h5{font-size:.9rem;margin:3px 0;} .flow-step p{font-size:.78rem;margin:0;}
+.flow-arrow{display:flex;align-items:center;color:var(--text-faint);padding:0 6px;}
+
+.svgbox{background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:14px;margin:18px 0;overflow-x:auto;}
+.svgbox svg{display:block;margin:0 auto;max-width:100%;height:auto;}
+.svgbox .cap{font-size:.78rem;color:var(--text-faint);text-align:center;margin-top:8px;}
+
+.q{background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:18px;margin:14px 0;}
+.q h4{font-size:.96rem;margin-bottom:10px;line-height:1.6;}
+.q .opt{display:block;width:100%;text-align:left;background:var(--bg);color:var(--text-dim);border:1px solid var(--border);border-radius:7px;padding:9px 13px;margin-bottom:7px;cursor:pointer;font-size:.88rem;font-family:inherit;transition:all .15s;}
+.q .opt:hover{border-color:var(--gold-dim);color:var(--text);}
+.q .opt.right{border-color:var(--green);color:var(--green);background:rgba(92,199,155,.08);}
+.q .opt.wrong{border-color:var(--coral);color:var(--coral);background:rgba(240,134,107,.08);}
+.q .why{display:none;margin-top:10px;font-size:.84rem;color:var(--text-dim);border-top:1px dashed var(--border);padding-top:10px;}
+.q.done .why{display:block;}
+.score{margin-top:12px;font-size:.9rem;color:var(--gold);font-weight:700;}
+
+.ref-list{list-style:none;margin:0;padding:0;}
+.ref-list li{padding:11px 0;border-bottom:1px solid var(--border);font-size:.82rem;color:var(--text-dim);display:flex;gap:11px;} .ref-list li:last-child{border-bottom:none;}
+.ref-num{color:var(--gold);font-weight:700;flex-shrink:0;min-width:34px;}
+.ref-list .doi{color:var(--text-faint);font-size:.76rem;}
+.ref-sub{font-size:.78rem;color:var(--blue);margin:22px 0 4px;font-weight:700;letter-spacing:.04em;}
+
+footer{max-width:980px;margin:0 auto;padding:34px 28px 60px;color:var(--text-faint);font-size:.8rem;}
+@media(max-width:700px){.hero h1{font-size:1.5rem;}section{padding:38px 18px;}}
+</style>
+</head>
+<body>
+<script src="assets/site-header.js"></script>
+<nav class="topnav">
+  <a href="index.html" class="brand"><span class="logo-mark">N</span></a>
+  <div class="nav-links">
+    <a href="index.html" class="home">← 首頁</a>
+    <a href="#summary">三個問題的答案</a>
+    <a href="#prevalence">盛行率</a>
+    <a href="#mechanism">機轉共識</a>
+    <a href="#neuro">神經學重點</a>
+    <a href="#outcome">失智・中風・巴金森・死亡</a>
+    <a href="#practice">臨床做法</a>
+    <a href="#check">可信度查核</a>
+    <a href="#quiz">自我測驗</a>
+    <a href="#refs">參考文獻</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="eyebrow">● 神經肌肉 · 腎臟與神經 <span class="en">Trace Elements in Dialysis</span></div>
+  <h1>慢性洗腎患者的微量金屬異常：盛行率、機轉共識與神經學後果</h1>
+  <p class="subtitle">除了鈉、鉀、鈣、磷之外，洗腎病人的鋅、硒、銅、錳、鋁、鎘、鉛等金屬濃度異常常見嗎？腎臟科對機轉有沒有共識？這些異常和失智、中風、巴金森症候群與死亡有沒有關係？本頁逐項核對原始文獻與指引（KDIGO 2017、KDOQI 2020、ISO 23500-3），並標示每個數字的查核結果。</p>
+  <div class="hero-meta">
+    <div><b>6.0%</b>日本單中心 166 位血液透析病人血鋅正常</div>
+    <div><b>OR 0.86／十分位</b>血硒愈低死亡愈高（n = 1,278）</div>
+    <div><b>HR 1.72</b>台灣 937 位血液透析：高血鎘與死亡</div>
+    <div><b>≤ 0.01 mg/L</b>透析用水鋁上限（ISO 23500-3）</div>
+  </div>
+</div>
+
+<!-- ===================== 01 摘要 ===================== -->
+<section id="summary">
+  <div class="section-label">01 · 重點摘要 <span class="en">Key Answers</span></div>
+  <h2>三個問題的答案<span class="en">Three questions, three answers</span></h2>
+  <p class="lede">證據以橫斷面與觀察性世代研究為主，沒有以「矯正某一金屬」為介入、以失智或中風為終點的隨機對照試驗。各元素的「異常」定義也依檢體（血清、全血、紅血球）與參考值而異。</p>
+  <div class="legend">
+    <span><span class="chip g-rct">隨機試驗 RCT</span></span>
+    <span><span class="chip g-meta">統合分析 Meta</span></span>
+    <span><span class="chip g-cohort">世代／登錄 Cohort</span></span>
+    <span><span class="chip g-expert">橫斷面／病例 Cross-sectional</span></span>
+    <span><span class="chip g-guide">指引 Guideline</span></span>
+    <span><span class="chip g-cons">專家意見 Expert</span></span>
+  </div>
+  <div class="card-grid">
+    <div class="card">
+      <span class="icon">📊</span>
+      <div class="cat">問題一 · 常見嗎？</div>
+      <h4>常見，而且是「雙向失衡」</h4>
+      <p>必需元素（<b>鋅、硒</b>，部分研究含錳、銅）偏低；經腎排泄的元素（<b>鎘、鉛、鎳、鍶、鉬、鈷</b>，部分研究含鋁）偏高。日本 166 位血液透析病人僅 6.0% 血鋅正常。</p>
+      <div class="foot"><span class="chip g-expert">Cross-sectional</span> 方向一致，比例依定義而異</div>
+    </div>
+    <div class="card">
+      <span class="icon">🧩</span>
+      <div class="cat">問題二 · 機轉有共識嗎？</div>
+      <h4>「框架」有共識，「個別元素的因果」沒有</h4>
+      <p>攝取減少、透析清除、水與透析液暴露、殘餘腎功能喪失這四個決定因素普遍被接受；但某一元素異常是否<b>造成</b>疾病、該不該篩檢與補充，仍無共識。唯一確立的因果是<b>鋁與透析性腦病變</b>。</p>
+      <div class="foot"><span class="chip g-cons">Expert</span> <span class="chip g-guide">Guideline</span></div>
+    </div>
+    <div class="card">
+      <span class="icon">🧠</span>
+      <div class="cat">問題三 · 與失智、中風、巴金森、死亡</div>
+      <h4>族群風險確實較高，但金屬多半不是主因</h4>
+      <p>洗腎族群中風住院為一般人的 4–10 倍、巴金森症候群約 1.7–1.8 倍。金屬與<b>死亡</b>的關聯以<b>低硒</b>與<b>高鎘</b>最一致；與神經疾病有明確機轉者只有<b>鋁（失智）</b>與<b>錳（巴金森症候群）</b>。</p>
+      <div class="foot"><span class="chip g-cohort">Cohort</span> 證據品質：低至中</div>
+    </div>
+  </div>
+  <div class="callout">
+    <b>一句話帶走：</b>洗腎病人出現認知退化、動作障礙或中風時，先處理<b>血管與血流動力學</b>（透析中低血壓、高血壓、白質病變），再針對<b>有線索</b>的病人查特定金屬（鋁、錳、鋅、銅）；不建議全面普篩所有金屬。
+  </div>
+  <p style="margin-top:14px;font-size:.88rem">相關頁面：<a href="dialysis-hand-neuropathy_nm.html">洗腎患者的手部神經病變</a>・<a href="intradialytic-hypotension_nm.html">洗腎中低血壓：機轉、定義、風險評估與近十年實證</a></p>
+</section>
+
+<!-- ===================== 02 盛行率 ===================== -->
+<section id="prevalence">
+  <div class="section-label">02 · 盛行率 <span class="en">How Common Are the Abnormalities</span></div>
+  <h2>異常是常態，而不是例外<span class="en">Low essentials, high nephrotoxic/retained elements</span></h2>
+  <p class="lede">病例對照研究的方向大致一致：必需元素偏低、靠腎臟排泄的元素偏高。下表整理常見方向與主要原因。</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th style="width:15%">元素</th><th style="width:14%">常見方向</th><th>主要原因</th><th style="width:28%">神經學相關性</th></tr></thead>
+      <tbody>
+        <tr><td><b>鋅 Zn</b></td><td>↓ 偏低</td><td>攝取少（限蛋白、食慾差）、低白蛋白（鋅多與白蛋白結合）、透析流失</td><td>味覺異常、食慾差；補太多會造成<b>銅缺乏</b>脊髓神經病變</td></tr>
+        <tr><td><b>硒 Se</b></td><td>↓ 偏低</td><td>攝取少、透析流失</td><td>與死亡相關最一致；神經學直接影響不明</td></tr>
+        <tr><td><b>銅 Cu</b></td><td>↓ 或 ↑（研究互相矛盾）</td><td>發炎時血漿銅藍蛋白上升使血銅偏高；營養不良或補鋅使其偏低</td><td>銅缺乏：脊髓病變（類似 B12 缺乏）、周邊神經病變、貧血與白血球低下</td></tr>
+        <tr><td><b>錳 Mn</b></td><td>血清 ↓、全血 ↑（依檢體）</td><td>主要存於紅血球；排泄主要經膽汁，肝病或靜脈營養時蓄積</td><td>蒼白球蓄積 → 錳中毒性巴金森症候群</td></tr>
+        <tr><td><b>鋁 Al</b></td><td>現代多僅輕度 ↑</td><td>過去來自透析用水與含鋁磷結合劑；逆滲透水處理後大幅下降</td><td>透析性腦病變（失智、言語障礙、肌躍、癲癇）、骨軟化、小球性貧血</td></tr>
+        <tr><td><b>鎘 Cd、鉛 Pb</b></td><td>↑ 偏高</td><td>環境與吸菸暴露、腎排泄喪失；鉛與鎘主要存於紅血球</td><td>與死亡相關（鎘較一致）；神經學資料少</td></tr>
+        <tr><td><b>鍶 Sr、鎳 Ni、鈷 Co、鉬 Mo</b></td><td>↑ 偏高</td><td>多反映<b>水質或透析液</b>與管路，跨中心差異大</td><td>較像「水質品質指標」，臨床意義不明</td></tr>
+        <tr><td><b>鎂 Mg</b>（原始整理稿未提）</td><td>↓ 或 ↑ 皆常見</td><td>依透析液鎂濃度、飲食、氫離子幫浦抑制劑（PPI）與含鎂瀉劑</td><td>低鎂：抽搐、心律不整；高鎂：肌無力、反射消失、意識變差</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>鋅缺乏的實際比例<span class="en"> Zinc deficiency, Shimizu 2020</span></h3>
+  <p>日本單中心研究以血清鋅 &lt;60 μg/dL 為臨床缺乏、60–80 μg/dL 為亞臨床缺乏。這篇研究的主角其實是<b>腹膜透析</b>，血液透析組是對照。<span class="chip v-ok">✔ 已查核</span></p>
+  <div class="svgbox">
+<svg viewBox="0 0 760 250" width="760" role="img" aria-label="鋅缺乏比例長條圖" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif">
+<text x="12" y="22" fill="#9aa6b9" font-size="12">各族群血清鋅分布（%）</text>
+<g font-size="12.5">
+<text x="12" y="66" fill="#e9edf4">血液透析全體 n = 166</text>
+<rect x="210" y="50" width="232" height="26" fill="#f0866b"/><text x="326" y="68" fill="#0f1319" font-size="12" text-anchor="middle" font-weight="700">46.4%</text>
+<rect x="442" y="50" width="238" height="26" fill="#e3b24c"/><text x="561" y="68" fill="#0f1319" font-size="12" text-anchor="middle" font-weight="700">47.6%</text>
+<rect x="680" y="50" width="30" height="26" fill="#5cc79b"/><text x="718" y="68" fill="#5cc79b" font-size="12">6.0%</text>
+<text x="12" y="116" fill="#e9edf4">腹膜透析 n = 47</text>
+<rect x="210" y="100" width="298" height="26" fill="#f0866b"/><text x="359" y="118" fill="#0f1319" font-size="12" text-anchor="middle" font-weight="700">59.6%</text>
+<rect x="508" y="100" width="202" height="26" fill="#e3b24c"/><text x="609" y="118" fill="#0f1319" font-size="12" text-anchor="middle" font-weight="700">40.4%</text>
+<text x="718" y="118" fill="#9aa6b9" font-size="12">0%</text>
+<text x="12" y="166" fill="#e9edf4">配對血液透析 n = 47</text>
+<rect x="210" y="150" width="351" height="26" fill="#f0866b"/><text x="385" y="168" fill="#0f1319" font-size="12" text-anchor="middle" font-weight="700">70.2%</text>
+<rect x="561" y="150" width="149" height="26" fill="#e3b24c"/><text x="635" y="168" fill="#0f1319" font-size="12" text-anchor="middle" font-weight="700">29.8%</text>
+<text x="718" y="168" fill="#9aa6b9" font-size="12">0%</text>
+</g>
+<rect x="210" y="208" width="14" height="14" fill="#f0866b"/><text x="230" y="220" fill="#9aa6b9" font-size="12">臨床缺乏 &lt;60 μg/dL</text>
+<rect x="390" y="208" width="14" height="14" fill="#e3b24c"/><text x="410" y="220" fill="#9aa6b9" font-size="12">亞臨床 60–80 μg/dL</text>
+<rect x="570" y="208" width="14" height="14" fill="#5cc79b"/><text x="590" y="220" fill="#9aa6b9" font-size="12">正常 80–130 μg/dL</text>
+</svg>
+    <div class="cap">腹膜透析 vs 配對血液透析的臨床缺乏比例差異未達統計意義（p = 0.39）。資料來源：Shimizu 2020, Nutrients。</div>
+  </div>
+
+  <h3>為什麼各研究的「異常率」差很多<span class="en"> Measurement caveats</span></h3>
+  <div class="card-grid">
+    <div class="card"><span class="icon">🧪</span><div class="cat">檢體不同</div><h4>血清 vs 全血</h4><p>錳、鉛、鎘主要存於紅血球。同一研究群的資料顯示錳在<b>血清偏低、全血偏高</b>，結論可以完全相反。</p></div>
+    <div class="card"><span class="icon">🩸</span><div class="cat">干擾因素</div><h4>貧血、低白蛋白、發炎</h4><p>全血值受血球容積影響；鋅隨白蛋白下降；銅與發炎一起上升。單次抽血容易誤判。採血器具也可能汙染鎳、鉻。</p></div>
+    <div class="card"><span class="icon">📏</span><div class="cat">參考值</div><h4>沒有透析族群專屬參考範圍</h4><p>目前多拿健康人當比較組，因此「盛行率很高」可以確定，但精確數字依檢體與判讀標準而定。</p></div>
+  </div>
+</section>
+
+<!-- ===================== 03 機轉 ===================== -->
+<section id="mechanism">
+  <div class="section-label">03 · 病理機轉 <span class="en">What Is Agreed, What Is Not</span></div>
+  <h2>四個決定因素：有共識<span class="en">The consensus framework</span></h2>
+  <div class="flow">
+    <div class="flow-step"><div class="n">01</div><h5>攝取減少</h5><p>尿毒性厭食、限蛋白與限鉀飲食</p></div>
+    <div class="flow-arrow">＋</div>
+    <div class="flow-step"><div class="n">02</div><h5>透析清除</h5><p>未與蛋白結合的部分易被移除（如鋅、硒）</p></div>
+    <div class="flow-arrow">＋</div>
+    <div class="flow-step"><div class="n">03</div><h5>水與透析液暴露</h5><p>每週接觸大量透析液，水中微量雜質被放大</p></div>
+    <div class="flow-arrow">＋</div>
+    <div class="flow-step"><div class="n">04</div><h5>殘餘腎功能喪失</h5><p>失去經腎排泄途徑，鎘、鉛、鋁等蓄積</p></div>
+  </div>
+  <p>一次血液透析約使用 120 L 透析液，每週三次就是數百公升，遠多於每週飲水量，這也是透析用水必須有獨立水質標準的原因。<span class="chip v-na">○ 原稿「每週 600 L vs 飲水 14 L」的確切數字未能查核</span></p>
+
+  <h3>沒有共識的部分<span class="en"> Areas of disagreement</span></h3>
+  <div class="card-grid">
+    <div class="card"><span class="icon">❓</span><div class="cat">因果</div><h4>單一元素是否致病</h4><p>2010 年綜述認為「透析病人微量元素異常會造成不良結局」仍屬<b>未證實</b>的假說。</p><div class="foot"><span class="chip g-cons">Expert</span> Rucker 2010</div></div>
+    <div class="card"><span class="icon">🔄</span><div class="cat">陰性結果</div><h4>大型前瞻世代與假設相反</h4><p>1,278 位新開始血液透析、25 種元素、追蹤 2 年：低鋅、低錳、高鉛、高砷、高汞<b>都沒有</b>獨立預測死亡、心血管事件、感染或住院。</p><div class="foot"><span class="chip g-cohort">Cohort</span> Tonelli 2018</div></div>
+    <div class="card"><span class="icon">↕️</span><div class="cat">方向</div><h4>銅與錳的方向互相矛盾</h4><p>銅在葡萄牙世代偏低，其他研究偏高；錳因檢體而異。代表「異常」本身可能部分是量測問題。</p><div class="foot"><span class="chip g-expert">Cross-sectional</span></div></div>
+    <div class="card"><span class="icon">💊</span><div class="cat">治療</div><h4>補充或螯合沒有硬終點證據</h4><p>KDOQI 2020 建議<b>不要常規補充硒或鋅</b>，因為缺乏改善營養、發炎或微量元素狀態的證據。螯合治療多為病例層級。</p><div class="foot"><span class="chip g-guide">Guideline</span> KDOQI 2020</div></div>
+  </div>
+  <div class="callout">
+    <b>最有共識的可介入點是水質。</b>鋁腦病變的歷史證明：把透析用水處理好，就能消除金屬相關的神經毒性。鍶、鎳、鈷等偏高往往反映水處理或管路，應交由透析室的水質監測處理，而不是當成病人的病。
+  </div>
+</section>
+
+<!-- ===================== 04 神經學重點 ===================== -->
+<section id="neuro">
+  <div class="section-label">04 · 神經學重點 <span class="en">Element-specific Neurological Syndromes</span></div>
+  <h2>神經科需要認得的五種情況<span class="en">What the neurologist should recognize</span></h2>
+  <p class="lede">原始整理稿著重在流行病學，這一節補上臨床上真正會遇到、且有明確機轉的神經學表現。</p>
+  <div class="card-grid">
+    <div class="card">
+      <span class="icon">🗣️</span><div class="cat">鋁 Aluminium</div>
+      <h4>透析性腦病變（dialysis encephalopathy）</h4>
+      <p>早期常以<b>言語障礙</b>（口吃、構音與言語失用）開始，接著<b>肌躍、癲癇、進行性失智</b>；腦波可見額葉為主的高振幅慢波或棘慢波陣發。1970 年代芝加哥一次群聚：20 人發病、19 人死亡，與自來水處理方式改變後鋁升高的時期吻合。</p>
+      <div class="foot"><span class="chip g-expert">Case series</span> Alfrey 1976、Dunea 1978 · 現已罕見，但含鋁藥物或水處理失誤仍可發生</div>
+    </div>
+    <div class="card">
+      <span class="icon">🚶</span><div class="cat">錳 Manganese</div>
+      <h4>錳中毒性巴金森症候群</h4>
+      <p>兩側對稱的動作遲緩、僵直、姿勢不穩、「雞步」步態，對 levodopa 反應差；MRI <b>T1 雙側蒼白球高訊號</b>。慢性腎衰竭病人可在沒有外來暴露下發生。血錳與影像、症狀相關性不佳。</p>
+      <div class="foot"><span class="chip g-cons">Expert</span> Kwakye 2015 · 鑑別：肝病、全靜脈營養也會有 T1 蒼白球高訊號</div>
+    </div>
+    <div class="card">
+      <span class="icon">🦵</span><div class="cat">銅 Copper（常與鋅有關）</div>
+      <h4>銅缺乏脊髓神經病變</h4>
+      <p>步態不穩、本體感覺喪失，MRI 頸胸髓後柱 T2 高訊號，外觀像亞急性合併變性（B12 缺乏）；常伴貧血與白血球低下。<b>長期補鋅</b>會抑制腸道銅吸收，是可預防的原因。</p>
+      <div class="foot"><span class="chip g-expert">Case series</span> Kumar 2006 · 補鋅的洗腎病人出現步態或血球異常時要驗血銅與銅藍蛋白</div>
+    </div>
+    <div class="card">
+      <span class="icon">🧲</span><div class="cat">釓 Gadolinium（MRI 顯影劑）</div>
+      <h4>腎因性全身纖維化與腦內沉積</h4>
+      <p>洗腎病人是腎因性全身纖維化（NSF）的高風險族群。目前多使用 ACR 第二類（巨環類為主）顯影劑，風險已很低；已在洗腎者，宜在顯影後盡快安排透析。</p>
+      <div class="foot"><span class="chip g-guide">Guideline</span> ACR Manual on Contrast Media</div>
+    </div>
+    <div class="card">
+      <span class="icon">⚡</span><div class="cat">鎂 Magnesium（原稿未提）</div>
+      <h4>低鎂與高鎂都會影響神經肌肉</h4>
+      <p>低鎂：手足抽搐、震顫、癲癇、心律不整；高鎂：反射消失、肌無力、嗜睡。日本 142,555 位血液透析病人的登錄資料顯示血鎂與死亡呈 J 型關係。</p>
+      <div class="foot"><span class="chip g-cohort">Cohort</span> Sakaguchi 2014</div>
+    </div>
+    <div class="card">
+      <span class="icon">🧠</span><div class="cat">鐵 Iron</div>
+      <h4>腦內鐵沉積：研究中</h4>
+      <p>定量磁化率影像（QSM）研究發現透析病人部分深部灰質鐵沉積增加，且與認知分數相關，但都是小型橫斷面研究，臨床意義未定。</p>
+      <div class="foot"><span class="chip g-expert">Cross-sectional</span> 證據品質：極低</div>
+    </div>
+  </div>
+  <div class="callout warn">
+    <b>別漏掉：</b>洗腎病人若同時使用鋰鹽，透析會清除鋰，劑量與血中濃度需要和精神科、腎臟科一起調整；嚴重鋰中毒反而是血液透析的適應症。
+  </div>
+</section>
+
+<!-- ===================== 05 預後 ===================== -->
+<section id="outcome">
+  <div class="section-label">05 · 與神經疾病及死亡的關聯 <span class="en">Dementia, Stroke, Parkinsonism, Mortality</span></div>
+  <h2>族群風險高，金屬只是其中一環<span class="en">Population risk is high; metals explain little of it</span></h2>
+
+  <h3>失智與認知功能</h3>
+  <ul>
+    <li>洗腎病人認知障礙常見，各研究盛行率約 <b>20–70%</b>，約為同齡者的 2 倍，以執行功能與處理速度受損為主。<span class="chip g-cons">Expert</span></li>
+    <li>主流解釋是<b>反覆的腦灌流不足</b>（透析中低血壓）、小血管病變與白質病變、尿毒素與血腦障壁功能異常，而不是金屬。</li>
+    <li>台灣健保資料：52,332 位血液透析 vs 3,292 位腹膜透析，以傾向分數校正並考慮死亡競爭風險後，失智風險沒有差異（sHR 1.09，95% CI 0.94–1.26）。<span class="chip g-cohort">Cohort</span> <span class="chip v-ok">✔ 已查核</span></li>
+    <li>與金屬直接相關、有因果證據的只有<b>鋁</b>（歷史上的透析性腦病變）。</li>
+  </ul>
+
+  <h3>中風</h3>
+  <ul>
+    <li>美國透析病人住院中風相對風險：缺血性 <b>4.3–10.1 倍</b>、出血性 <b>4.1–6.7 倍</b>（依性別與種族分組）。<span class="chip g-cohort">Cohort</span> <span class="chip v-ok">✔ 已查核</span></li>
+    <li>機轉以動脈硬化加速、高血壓、透析中低血壓、心房顫動、透析時使用肝素與尿毒性出血傾向為主；大型元素世代中鉛、砷、汞與心血管複合終點沒有獨立關聯。</li>
+  </ul>
+
+  <h3>巴金森病與巴金森症候群</h3>
+  <ul>
+    <li>台灣末期腎病世代：巴金森病校正後風險約 1.7 倍。<span class="chip g-cohort">Cohort</span> <span class="chip v-na">○ 數字未能查核</span></li>
+    <li>台灣慢性腎衰竭世代（2,862 人 vs 14,310 人）：3 年內發生巴金森症候群 HR <b>1.81</b>（1.21–2.71）。這篇是<b>慢性腎衰竭</b>而非專指洗腎病人。<span class="chip g-cohort">Cohort</span> <span class="chip v-ok">✔ 已查核</span></li>
+    <li>尿毒症合併<b>雙側基底核病變</b>的急性巴金森症候群或動作障礙，多見於糖尿病合併洗腎的病人，被認為與代謝性與血管性因素有關；錳是可能的貢獻者之一，但不能解釋全部。<span class="chip g-expert">Case series</span></li>
+  </ul>
+
+  <h3>死亡率：證據相對最一致的部分</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th style="width:14%">元素</th><th style="width:16%">方向</th><th>主要量化結果</th><th style="width:20%">來源與等級</th></tr></thead>
+      <tbody>
+        <tr><td><b>硒</b></td><td>低 → 死亡 ↑</td><td>每十分位 OR <b>0.86</b>（99.2% CI 0.80–0.93）；也與全因住院相關（OR 0.92）。</td><td>Tonelli 2018 <span class="chip g-cohort">Cohort</span> <span class="chip v-ok">✔</span></td></tr>
+        <tr><td><b>銅</b></td><td>高 → 死亡 ↑？</td><td>每十分位 OR 1.07（99.2% CI 1.00–1.15），屬<b>探索性</b>分析，信賴區間下緣剛好是 1，訊號很弱。</td><td>Tonelli 2018 <span class="chip g-cohort">Cohort</span> <span class="chip v-warn">▲ 說得太滿</span></td></tr>
+        <tr><td><b>鎘</b></td><td>高 → 死亡 ↑</td><td>最高十分位 OR 1.89（1.06–3.38，探索性）。台灣 937 位血液透析：高 vs 低血鎘（&gt;0.521 vs &lt;0.286 μg/L），36 個月全因死亡 HR <b>1.72</b>（1.14–2.63），從未吸菸者仍成立。美國慢性腎臟病族群（NHANES）亦呈相同方向。</td><td>Tonelli 2018、Hsu 2015、Zhang 2023 <span class="chip g-cohort">Cohort</span></td></tr>
+        <tr><td><b>鋅</b></td><td>低 → 死亡 ↑？</td><td>台灣 111 人世代：低鋅預測感染住院與死亡；加拿大 1,278 人世代校正後未見。結論不一致。</td><td>Yang 2012、Tonelli 2018 <span class="chip g-cohort">Cohort</span></td></tr>
+        <tr><td><b>鎂</b></td><td>低或高 → 死亡 ↑</td><td>J 型關係（日本 142,555 人）。</td><td>Sakaguchi 2014 <span class="chip g-cohort">Cohort</span></td></tr>
+        <tr><td><b>鉛、砷、汞、錳</b></td><td>—</td><td>未見與死亡、心血管事件、感染或住院的獨立關聯（與事前假設相反）。</td><td>Tonelli 2018 <span class="chip g-cohort">Cohort</span> <span class="chip v-ok">✔</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:.86rem">這些都是觀察性關聯：低硒、高鎘可能同時代表營養不良、發炎或吸菸，不能直接解讀為「補硒或排鎘就能降低死亡」。</p>
+</section>
+
+<!-- ===================== 06 臨床做法 ===================== -->
+<section id="practice">
+  <div class="section-label">06 · 臨床做法 <span class="en">Guidelines and Practical Approach</span></div>
+  <h2>何時該驗、驗什麼<span class="en">Targeted, not universal, testing</span></h2>
+
+  <h3>指引怎麼說</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th style="width:24%">來源</th><th>內容</th><th style="width:14%">等級</th></tr></thead>
+      <tbody>
+        <tr><td><b>KDIGO 2017 CKD-MBD</b></td><td>接受降磷治療的成人，建議<b>不要長期使用含鋁磷結合劑</b>；CKD 5D 病人應避免透析液鋁汙染，以預防鋁中毒。</td><td><span class="chip g-guide">1C</span></td></tr>
+        <tr><td><b>KDOQI 2020 營養</b></td><td>CKD 1–5D 成人，建議<b>不要常規補充硒或鋅</b>；缺乏改善營養、發炎或微量元素狀態的證據。</td><td><span class="chip g-guide">建議</span></td></tr>
+        <tr><td><b>KDOQI 2003 骨病</b>（較舊）</td><td>洗腎病人至少每年驗一次血鋁，使用含鋁藥物者每 3 個月一次；有症狀或血鋁偏高時以 deferoxamine 試驗評估。</td><td><span class="chip g-cons">專家意見</span></td></tr>
+        <tr><td><b>ISO 23500-3:2019 / AAMI</b></td><td>透析用水上限（mg/L）：鋁 0.01、銅 0.1、鋅 0.1、鉛 0.005、鎘 0.001、汞 0.0002、砷 0.005、鉻 0.014、硒 0.09、鋇 0.1。</td><td><span class="chip g-guide">標準</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:.86rem">台灣透析院所的水質監測規定請以衛生福利部與台灣腎臟醫學會現行規範為準。<span class="chip v-na">○ 本次未逐條核對國內規範</span></p>
+
+  <h3>臨床情境：選擇性檢測</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th style="width:32%">臨床線索</th><th>可考慮檢查</th><th style="width:16%">證據</th></tr></thead>
+      <tbody>
+        <tr><td>言語障礙、肌躍、癲癇、快速認知退化；曾用含鋁藥物</td><td>血鋁、腦波；同時查透析用水紀錄</td><td><span class="chip g-guide">指引</span></td></tr>
+        <tr><td>對稱性巴金森症候群、步態異常，對 levodopa 反應差</td><td>全血錳、腦部 MRI T1（蒼白球）；查肝功能與靜脈營養史</td><td><span class="chip g-cons">專家</span></td></tr>
+        <tr><td>長期補鋅後出現步態不穩、感覺性運動失調、貧血或白血球低下</td><td>血銅、銅藍蛋白、血鋅；頸胸髓 MRI；排除 B12 缺乏</td><td><span class="chip g-expert">病例</span></td></tr>
+        <tr><td>味覺喪失、食慾差、傷口難癒合、反覆感染</td><td>血鋅（同時看白蛋白）</td><td><span class="chip g-expert">橫斷面</span></td></tr>
+        <tr><td>抽搐、震顫、心律不整、肌無力</td><td>血鎂（與鈣一起判讀）、用藥（PPI、含鎂瀉劑或制酸劑）</td><td><span class="chip g-cohort">世代</span></td></tr>
+        <tr><td>吸菸或有職業／環境暴露史</td><td>血鎘、血鉛（目前無介入證據，作為風險評估）</td><td><span class="chip g-cohort">世代</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout">
+    <b>神經科會診時的順序：</b>① 先看血壓與透析中低血壓、心房顫動、白質病變與藥物（鎮靜劑、抗組織胺、gabapentinoid 在腎衰竭容易蓄積）；② 再依上表線索查特定金屬；③ 若懷疑水質問題（同一透析室多人出現類似症狀），立即通知透析室與感控／水質負責人。
+  </div>
+</section>
+
+<!-- ===================== 07 查核 ===================== -->
+<section id="check">
+  <div class="section-label">07 · 內容可信度查核 <span class="en">Credibility Check</span></div>
+  <h2>原始整理稿中哪些可信、哪些要修正<span class="en">What holds up, what needs correction</span></h2>
+  <p class="lede">原始整理稿為 AI 檢索工具產生的回答。主軸（雙向失衡常見、機轉只有框架性共識、金屬與死亡以低硒與高鎘較一致、鋁與錳是神經毒性的代表）可信，大部分數字與原文一致。主要問題是：<b>幾處把數字或研究掛錯引用</b>、把探索性結果講得太確定、兩篇 2025 年的引用找不到，並漏掉鎂、銅缺乏與釓顯影劑等神經科常遇到的議題。</p>
+  <div class="legend">
+    <span><span class="chip v-ok">✔ 已查核</span> 與文獻一致</span>
+    <span><span class="chip v-fix">▲ 需修正</span> 與文獻不符或缺漏</span>
+    <span><span class="chip v-warn">▲ 過度推論</span> 方向對但說得太滿</span>
+    <span><span class="chip v-na">○ 未能查核</span> 本次未取得原文</span>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th style="width:32%">原稿的說法</th><th style="width:14%">結果</th><th>說明</th></tr></thead>
+      <tbody>
+        <tr><td>「日本 HD 世代（n = 166）臨床缺乏 46.4%、亞臨床 47.6%、正常 6.0%；配對 HD 組臨床缺乏率更高達 70.2%」</td><td><span class="chip v-fix">▲ 需修正</span></td><td>166 人的數字正確。但這篇主角是<b>腹膜透析</b>（47 人，臨床缺乏 59.6%），70.2% 是與之配對的 47 位血液透析病人，兩組差異<b>未達顯著</b>。原稿把研究描述成血液透析世代，前後矛盾。</td></tr>
+        <tr><td>Tonelli 2018：1,278 人、25 種元素、2 年；硒每十分位 OR 0.86；低鋅、低錳、高鉛砷汞無關</td><td><span class="chip v-ok">✔ 已查核</span></td><td>與摘要一致。</td></tr>
+        <tr><td>「低硒、高銅、高鎘 → 死亡」為「目前證據最強」</td><td><span class="chip v-warn">▲ 過度推論</span></td><td>銅（OR 1.07，CI 1.00–1.15）與鎘屬<b>探索性</b>分析；銅的訊號很弱。原稿列出的「>95 百分位 OR 3.68」本次未能查核。</td></tr>
+        <tr><td>「HD 937 人，血鎘 >0.521 vs <0.286 μg/L，3 年死亡 +70%」引用 [7]</td><td><span class="chip v-fix">▲ 引用需修正</span></td><td>數字正確（HR 1.72），但出處是<b>台灣長庚 Hsu 2015（Medicine）</b>，不是 [7] 的 NHANES 研究。原稿「PD 306 人」的研究本次未能核對樣本數。</td></tr>
+        <tr><td>NHANES 慢性腎臟病（n = 1,825）尿鎘最高四分位 HR 1.75、血鎘 1.59</td><td><span class="chip v-na">○ 未能查核</span></td><td>論文存在（Zhang 2023），個別數值未取得全文。</td></tr>
+        <tr><td>葡萄牙研究：93 vs 50 人、14 種元素、每週 600 L、硒 71 vs 104 μg/L、鋁 14.7 vs 9.5、蛋白結合率（鍶 77%、錳 71%、硒 25%、鋅 12–17%）、透析液鍶 25–466 μg/L</td><td><span class="chip v-na">○ 未能查核</span></td><td>Almeida 2020 全文未開放。同一研究群 2022 年的摘要（13 種元素）方向一致：硒、銅、鋅偏低，錳血清偏低但全血偏高。<b>鋅「僅 12–17% 與蛋白結合」與一般認知（約 70% 與白蛋白結合）相反</b>，教學時不宜引用。</td></tr>
+        <tr><td>Seliger 2003：缺血性 RR 4.3–10.1、出血性 4.1–6.7</td><td><span class="chip v-ok">✔ 已查核</span></td><td>一致；為依性別與種族分組的範圍，年代較舊（&gt;20 年）。</td></tr>
+        <tr><td>Lin 2015：校正年齡、性別、都市化與社經地位後，HD vs PD 失智 sHR 1.09（0.94–1.26）</td><td><span class="chip v-fix">▲ 小幅修正</span></td><td>1.09（0.94–1.26）是<b>傾向分數</b>模型；只校正年齡、性別、都市化與社經地位的模型是 1.06（0.92–1.23）。結論相同。原稿據此推論「金屬暴露背景才是關鍵」屬過度推論。</td></tr>
+        <tr><td>Lin 2012：慢性腎衰竭 3 年內巴金森症候群 1.81 倍</td><td><span class="chip v-ok">✔ 已查核</span></td><td>HR 1.81（1.21–2.71）。族群為慢性腎衰竭，非專指洗腎。</td></tr>
+        <tr><td>「ESRD 相關巴金森症候群多數呈雙側基底核病變……」引用 [12]</td><td><span class="chip v-fix">▲ 引用需修正</span></td><td>[12] 是健保資料庫研究，沒有影像資料，無法支持此說法。雙側基底核病變的描述來自尿毒症病例系列文獻。</td></tr>
+        <tr><td>Wang 2014：巴金森病發生率 1.55 倍、校正 HR 1.73（1.39–2.15）、1 年內 HR 2.04</td><td><span class="chip v-na">○ 未能查核</span></td><td>論文存在，數值本次未取得摘要原文。</td></tr>
+        <tr><td>Dunea 1978：透析用水鋁峰值 300–400 μg/L、3–9 個月內死亡</td><td><span class="chip v-warn">▲ 部分查核</span></td><td>可確認：1972–1976 年 20 人發病、19 人死亡，與自來水淨化方式改變後鋁升高的時期吻合。300–400 μg/L 與「3–9 個月」未能核對。</td></tr>
+        <tr><td>[8] McIntyre &amp; Jain 2025 Nat Rev Nephrol：「≥55 歲可達 70%、開始 HD 後 12 個月白質病變幾乎全面進展」</td><td><span class="chip v-na">○ 未能查核</span></td><td>找不到這篇論文。「20–70%、約為同齡者 2 倍」可由其他 2025 年綜述佐證，本頁改用此說法。</td></tr>
+        <tr><td>[9] Liu 2025 Renal Failure：QSM，PD 與 HD 尾核鐵沉積，r = −0.453</td><td><span class="chip v-na">○ 未能查核</span></td><td>找不到這篇論文。查到一篇相近的 2025 年研究（Li 等，Front Aging Neurosci）只收腹膜透析，未與血液透析比較。本頁不引用具體數字。</td></tr>
+        <tr><td>內容範圍</td><td><span class="chip v-fix">▲ 需補充</span></td><td>補入：<b>鎂</b>（題目「鈉鉀鈣磷以外」卻未提）、<b>補鋅導致銅缺乏脊髓神經病變</b>、<b>鋁腦病變的臨床特徵與腦波</b>、<b>釓顯影劑</b>、<b>鋰鹽</b>、KDIGO 2017／KDOQI 2020 指引與 ISO 23500-3 水質標準。</td></tr>
+        <tr><td>版面</td><td><span class="chip v-fix">▲ 已修正</span></td><td>表 1 被移到附錄、「mug/dL」為 μg/dL 的亂碼、數字欄位出現「$25$」排版錯誤、多處簡體字（「见附录」「参考文献」「临床症状」「金属」）；已整併並改為台灣用語。</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ===================== 08 測驗 ===================== -->
+<section id="quiz">
+  <div class="section-label">08 · 自我測驗 <span class="en">Self-check</span></div>
+  <h2>五題快速檢視</h2>
+  <div id="quiz-box"></div>
+  <div class="score" id="score"></div>
+</section>
+
+<!-- ===================== 09 文獻 ===================== -->
+<section id="refs">
+  <div class="section-label">09 · 參考文獻 <span class="en">References</span></div>
+  <h2>引用來源</h2>
+
+  <div class="ref-sub">盛行率與機轉</div>
+  <ul class="ref-list">
+    <li><span class="ref-num">[1]</span><span>Rucker D, Thadhani R, Tonelli M. Trace element status in hemodialysis patients. <i>Semin Dial.</i> 2010;23(4):389-395. <span class="doi">DOI: 10.1111/j.1525-139X.2010.00746.x</span>（&gt;10 年）</span></li>
+    <li><span class="ref-num">[2]</span><span>Almeida A, Gajewska K, Duro M, Costa F, Pinto E. Trace element imbalances in patients undergoing chronic hemodialysis therapy – report of an observational study in a cohort of Portuguese patients. <i>J Trace Elem Med Biol.</i> 2020;62:126580. <span class="doi">DOI: 10.1016/j.jtemb.2020.126580</span> ○ 全文未能查核</span></li>
+    <li><span class="ref-num">[3]</span><span>Shaikh M, Channa NA, Wahryah AM, et al. Haemodialysis alters the serum metal contents in chronic kidney failure patients at Hyderabad and adjoining areas. <i>Biometals.</i> 2023;36(1):129-135. <span class="doi">DOI: 10.1007/s10534-022-00467-5</span></span></li>
+    <li><span class="ref-num">[4]</span><span>Shimizu S, Tei R, Okamura M, et al. Prevalence of zinc deficiency in Japanese patients on peritoneal dialysis: comparative study in patients on hemodialysis. <i>Nutrients.</i> 2020;12(3):764. <span class="doi">DOI: 10.3390/nu12030764</span> ✔ 已查核</span></li>
+  </ul>
+
+  <div class="ref-sub">預後與死亡</div>
+  <ul class="ref-list">
+    <li><span class="ref-num">[5]</span><span>Tonelli M, Wiebe N, Bello A, et al. Concentrations of trace elements and clinical outcomes in hemodialysis patients: a prospective cohort study. <i>Clin J Am Soc Nephrol.</i> 2018;13(6):907-915. <span class="doi">DOI: 10.2215/CJN.11451017</span> ✔ 已查核</span></li>
+    <li><span class="ref-num">[6]</span><span>Yang CY, Wu ML, Chou YY, et al. Essential trace element status and clinical outcomes in long-term dialysis patients: a two-year prospective observational cohort study. <i>Clin Nutr.</i> 2012;31(5):630-636. <span class="doi">DOI: 10.1016/j.clnu.2012.02.008</span>（&gt;10 年）</span></li>
+    <li><span class="ref-num">[7]</span><span>Zhang J, Wang X, Ma Z, et al. Associations of urinary and blood cadmium concentrations with all-cause mortality in US adults with chronic kidney disease: a prospective cohort study. <i>Environ Sci Pollut Res Int.</i> 2023;30(22):61659-61671. <span class="doi">DOI: 10.1007/s11356-023-26451-1</span></span></li>
+    <li><span class="ref-num">[8]</span><span>Hsu CW, Yen TH, Chen KH, et al. Effect of blood cadmium level on mortality in patients undergoing maintenance hemodialysis. <i>Medicine (Baltimore).</i> 2015;94(42):e1755. <span class="doi">DOI: 10.1097/MD.0000000000001755</span> ✔ 已查核（新增，原稿誤標為 [7]）</span></li>
+    <li><span class="ref-num">[9]</span><span>Sakaguchi Y, Fujii N, Shoji T, et al. Hypomagnesemia is a significant predictor of cardiovascular and non-cardiovascular mortality in patients undergoing hemodialysis. <i>Kidney Int.</i> 2014;85(1):174-181. <span class="doi">DOI: 10.1038/ki.2013.327</span>（新增）</span></li>
+  </ul>
+
+  <div class="ref-sub">失智、中風、巴金森</div>
+  <ul class="ref-list">
+    <li><span class="ref-num">[10]</span><span>Seliger SL, Gillen DL, Longstreth WT Jr, Kestenbaum B, Stehman-Breen CO. Elevated risk of stroke among patients with end-stage renal disease. <i>Kidney Int.</i> 2003;64(2):603-609. <span class="doi">DOI: 10.1046/j.1523-1755.2003.00101.x</span> ✔ 已查核（&gt;20 年）</span></li>
+    <li><span class="ref-num">[11]</span><span>Lin YT, Wu PH, Kuo MC, et al. Comparison of dementia risk between end stage renal disease patients with hemodialysis and peritoneal dialysis – a population based study. <i>Sci Rep.</i> 2015;5:8224. <span class="doi">DOI: 10.1038/srep08224</span> ✔ 已查核</span></li>
+    <li><span class="ref-num">[12]</span><span>Wang IK, Lin CL, Wu YY, et al. Increased risk of Parkinson's disease in patients with end-stage renal disease: a retrospective cohort study. <i>Neuroepidemiology.</i> 2014;42(4):204-210. <span class="doi">DOI: 10.1159/000358921</span> ○ 數值未能查核</span></li>
+    <li><span class="ref-num">[13]</span><span>Lin HL, Lin HC, Chen YH. Increased risks of parkinsonism in the 3 years after chronic renal failure. <i>Int J Clin Pract.</i> 2012;66(5):499-503. <span class="doi">DOI: 10.1111/j.1742-1241.2012.02896.x</span> ✔ 已查核</span></li>
+    <li><span class="ref-num">[14]</span><span>Kwakye GF, Paoliello MMB, Mukhopadhyay S, Bowman AB, Aschner M. Manganese-induced parkinsonism and Parkinson's disease: shared and distinguishable features. <i>Int J Environ Res Public Health.</i> 2015;12(7):7519-7540. <span class="doi">DOI: 10.3390/ijerph120707519</span></span></li>
+  </ul>
+
+  <div class="ref-sub">鋁腦病變與其他神經學議題</div>
+  <ul class="ref-list">
+    <li><span class="ref-num">[15]</span><span>Alfrey AC, LeGendre GR, Kaehny WD. The dialysis encephalopathy syndrome: possible aluminum intoxication. <i>N Engl J Med.</i> 1976;294(4):184-188. <span class="doi">DOI: 10.1056/NEJM197601222940402</span>（新增，經典文獻）</span></li>
+    <li><span class="ref-num">[16]</span><span>Dunea G, Mahurkar SD, Mamdani B, Smith EC. Role of aluminum in dialysis dementia. <i>Ann Intern Med.</i> 1978;88(4):502-504. <span class="doi">DOI: 10.7326/0003-4819-88-4-502</span> ✔ 部分查核（經典文獻）</span></li>
+    <li><span class="ref-num">[17]</span><span>Kumar N. Copper deficiency myelopathy (human swayback). <i>Mayo Clin Proc.</i> 2006;81(10):1371-1384. <span class="doi">DOI: 10.4065/81.10.1371</span>（新增）</span></li>
+  </ul>
+
+  <div class="ref-sub">指引與標準</div>
+  <ul class="ref-list">
+    <li><span class="ref-num">[18]</span><span>KDIGO 2017 Clinical Practice Guideline Update for the Diagnosis, Evaluation, Prevention, and Treatment of Chronic Kidney Disease–Mineral and Bone Disorder (CKD-MBD). <i>Kidney Int Suppl.</i> 2017;7(1):1-59. <span class="doi">DOI: 10.1016/j.kisu.2017.04.001</span>（新增）</span></li>
+    <li><span class="ref-num">[19]</span><span>Ikizler TA, Burrowes JD, Byham-Gray LD, et al. KDOQI clinical practice guideline for nutrition in CKD: 2020 update. <i>Am J Kidney Dis.</i> 2020;76(3 Suppl 1):S1-S107. <span class="doi">DOI: 10.1053/j.ajkd.2020.05.006</span>（新增）</span></li>
+    <li><span class="ref-num">[20]</span><span>National Kidney Foundation. K/DOQI clinical practice guidelines for bone metabolism and disease in chronic kidney disease. <i>Am J Kidney Dis.</i> 2003;42(4 Suppl 3):S1-S201.（新增，較舊）</span></li>
+    <li><span class="ref-num">[21]</span><span>ISO 23500-3:2019. Preparation and quality management of fluids for haemodialysis and related therapies — Part 3: Water for haemodialysis and related therapies.（新增；2024 年已有新版）</span></li>
+    <li><span class="ref-num">[22]</span><span>American College of Radiology. ACR Manual on Contrast Media.（新增，請以最新版為準）</span></li>
+  </ul>
+</section>
+
+<footer>
+  N-Teaching 神經科教學研究部 · 本頁面為住院醫師／專科護理師教學用整理資料，非臨床診斷依據 · <a href="index.html">返回首頁</a>
+</footer>
+
+<script>
+/* 自我測驗：要新增題目，複製一個 {...} 區塊再修改文字即可 */
+var QUIZ = [
+  { q: "65 歲血液透析病人 3 個月內出現口吃般的言語障礙、肌躍與兩次全身性癲癇，認知快速退化。最應優先考慮的金屬是？",
+    opts: ["鋅缺乏", "鋁蓄積（透析性腦病變）", "硒缺乏", "鍶過高"],
+    a: 1, why: "言語障礙起頭、合併肌躍、癲癇與失智，是鋁腦病變的典型組合。要查血鋁、腦波，並追查透析用水與含鋁藥物。" },
+  { q: "長期服用鋅補充劑的洗腎病人出現步態不穩、深部感覺喪失，血液檢查有貧血與白血球低下。下一步最合理的是？",
+    opts: ["增加鋅劑量", "驗血銅與銅藍蛋白，並考慮脊髓 MRI", "開始 levodopa", "安排鋁的 deferoxamine 試驗"],
+    a: 1, why: "過量鋅會抑制腸道銅吸收，造成銅缺乏脊髓神經病變，外觀像 B12 缺乏的亞急性合併變性，併有血球低下。停鋅並補銅。" },
+  { q: "加拿大 1,278 位新開始血液透析病人的前瞻世代中，哪一個元素與死亡的關聯最強、最一致？",
+    opts: ["低鋅", "高鉛", "低硒", "高汞"],
+    a: 2, why: "Tonelli 2018：硒每十分位 OR 0.86（99.2% CI 0.80–0.93）。低鋅、高鉛、高砷、高汞都沒有獨立關聯，與研究者事前假設相反。" },
+  { q: "洗腎病人出現對稱性巴金森症候群、對 levodopa 反應差，MRI T1 見雙側蒼白球高訊號。除了錳，還應排除哪一類原因？",
+    opts: ["肝病或全靜脈營養", "高血鈣", "鋅缺乏", "甲狀腺功能亢進"],
+    a: 0, why: "錳主要經膽汁排泄，肝病、門脈分流與含錳的靜脈營養都會造成 T1 蒼白球高訊號。" },
+  { q: "關於微量元素的補充，KDOQI 2020 營養指引的建議是？",
+    opts: ["所有洗腎病人都應每日補充鋅與硒", "不建議常規補充硒或鋅", "只對腹膜透析病人補鋅", "以螯合治療排除鎘"],
+    a: 1, why: "KDOQI 2020 建議 CKD 1–5D 成人不要常規補充硒或鋅，因為缺乏改善營養、發炎或微量元素狀態的證據。有臨床缺乏表現者才個別處理。" }
+];
+var answered = 0, correct = 0;
+(function build(){
+  var box = document.getElementById("quiz-box");
+  QUIZ.forEach(function(item, qi){
+    var d = document.createElement("div"); d.className = "q";
+    var h = document.createElement("h4"); h.textContent = (qi+1) + ". " + item.q; d.appendChild(h);
+    item.opts.forEach(function(o, oi){
+      var b = document.createElement("button"); b.className = "opt"; b.type = "button"; b.textContent = o;
+      b.onclick = function(){
+        if (d.classList.contains("done")) return;
+        d.classList.add("done"); answered++;
+        var btns = d.querySelectorAll(".opt");
+        btns[item.a].classList.add("right");
+        if (oi === item.a) { correct++; } else { b.classList.add("wrong"); }
+        document.getElementById("score").textContent = "目前答對 " + correct + " / " + answered + "（共 " + QUIZ.length + " 題）";
+      };
+      d.appendChild(b);
+    });
+    var w = document.createElement("div"); w.className = "why"; w.textContent = "解析：" + item.why; d.appendChild(w);
+    box.appendChild(d);
+  });
+})();
+</script>
+</body>
+</html>

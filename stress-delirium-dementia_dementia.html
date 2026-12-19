@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="nt:category" content="dementia">
+<meta name="nt:label" content="Stress &amp; Cognition">
+<meta name="nt:icon" content="🌪️">
+<meta name="nt:summary" content="天災、情緒刺激、睡眠障礙、經濟壓力與憂慮，能否引發長者譫妄或加速失智？逐項整理證據強度、核實原始數字，並說明「壓力」在譫妄診斷中的正確位置。">
+<meta name="nt:tags" content="譫妄, 失智症, 心理壓力, 睡眠, 生活事件">
+<meta name="nt:order" content="11">
+<meta name="nt:updated" content="2026-12-18">
+<title>壓力事件、睡眠與經濟困境：會引發長者譫妄或失智嗎？｜HCH-FYH Neurology</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* 本頁沿用「譫妄預後」頁的同一組色票與元件，方便日後統一修改 */
+
+/* 色票：與首頁（index.html）同一組深色色票 */
+:root{
+  --bg:#0d1117;
+  --bg-card:#161b22;
+  --bg-card-hover:#1c2128;
+  --border:rgba(255,255,255,.10);
+  --text:#e6edf3;
+  --text-dim:#8b949e;
+  --text-faint:#6e7681;
+  --amber:#e3b341;
+  --amber-dim:rgba(227,179,65,.35);
+  --blue:#58a6ff;
+  --blue-dim:rgba(88,166,255,.32);
+  --green:#39d353;
+  --green-dim:rgba(57,211,83,.32);
+  --red:#f0616f;
+  --red-dim:rgba(240,97,111,.32);
+  --purple:#bc8cff;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;scroll-padding-top:70px;}
+body{background:var(--bg);color:var(--text);
+  font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",-apple-system,sans-serif;
+  line-height:1.75;font-size:16px;}
+.en{font-family:Georgia,"Times New Roman",serif;font-style:italic;color:var(--text-dim);font-size:0.86em;}
+a{color:var(--amber);text-decoration:none;}
+a:hover{text-decoration:underline;}
+
+/* ===== Nav ===== */
+.topnav{position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:flex-start;
+  padding:8px 28px;background:rgba(13,17,23,0.93);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--border);flex-wrap:wrap;gap:8px;}
+.nav-links{display:flex;gap:2px;flex-wrap:wrap;align-items:center;}
+.nav-links a{color:var(--text-dim);font-size:0.86rem;padding:7px 11px;border-radius:6px;transition:all .15s;}
+.nav-links a:hover{color:var(--text);background:var(--bg-card);text-decoration:none;}
+
+/* ===== Hero ===== */
+.hero{padding:60px 28px 38px;max-width:980px;margin:0 auto;border-bottom:1px solid var(--border);}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--blue);font-size:0.82rem;letter-spacing:0.05em;
+  border:1px solid var(--blue-dim);padding:4px 12px;border-radius:20px;margin-bottom:18px;}
+.hero h1{font-size:2rem;font-weight:800;line-height:1.4;
+  background:linear-gradient(90deg,var(--text) 45%,var(--amber));-webkit-background-clip:text;background-clip:text;color:transparent;}
+.hero .subtitle{margin-top:14px;color:var(--text-dim);max-width:720px;}
+.hero-meta{display:flex;gap:26px;margin-top:24px;flex-wrap:wrap;}
+.hero-meta div{font-size:0.8rem;color:var(--text-faint);}
+.hero-meta b{color:var(--text);display:block;font-size:1.05rem;}
+
+/* ===== Layout ===== */
+section{max-width:980px;margin:0 auto;padding:50px 28px;border-bottom:1px solid var(--border);}
+.section-label{color:var(--amber);font-size:0.78rem;letter-spacing:0.08em;font-weight:700;display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+.section-label::before{content:"";width:22px;height:2px;background:var(--amber);}
+h2{font-size:1.45rem;font-weight:700;margin-bottom:8px;}
+h2 .en{display:block;font-size:0.72rem;margin-top:3px;font-weight:400;}
+h3{font-size:1.08rem;font-weight:700;margin:28px 0 10px;}
+h3 .en{font-size:0.72rem;font-weight:400;}
+p{color:var(--text-dim);margin-bottom:14px;}
+p b,li b{color:var(--text);font-weight:600;}
+ul,ol{margin:10px 0 16px 22px;color:var(--text-dim);}
+li{margin-bottom:7px;}
+.lede{margin-bottom:22px;}
+
+/* ===== chips ===== */
+.chip{display:inline-flex;align-items:center;gap:3px;font-size:0.7rem;font-weight:700;padding:2px 8px;border-radius:5px;
+  vertical-align:middle;margin:0 2px;white-space:nowrap;}
+.g-rct{background:rgba(57,211,83,.13);color:var(--green);border:1px solid var(--green-dim);}
+.g-meta{background:rgba(88,166,255,.13);color:var(--blue);border:1px solid var(--blue-dim);}
+.g-cohort{background:rgba(227,179,65,.13);color:var(--amber);border:1px solid var(--amber-dim);}
+.g-guide{background:rgba(188,140,255,.13);color:var(--purple);border:1px solid rgba(188,140,255,.32);}
+.g-expert{background:rgba(152,163,181,.12);color:var(--text-dim);border:1px solid var(--border);}
+.v-ok{background:rgba(57,211,83,.13);color:var(--green);border:1px solid var(--green-dim);}
+.v-fix{background:rgba(240,97,111,.12);color:var(--red);border:1px solid var(--red-dim);}
+.v-over{background:rgba(227,179,65,.13);color:var(--amber);border:1px solid var(--amber-dim);}
+.v-na{background:rgba(152,163,181,.12);color:var(--text-dim);border:1px solid var(--border);}
+.legend{display:flex;gap:14px 20px;flex-wrap:wrap;margin:16px 0;padding:13px 16px;background:var(--bg-card);
+  border:1px solid var(--border);border-radius:8px;font-size:0.78rem;color:var(--text-dim);}
+
+/* ===== cards ===== */
+.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:18px;}
+.card{background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:18px;transition:all .18s;}
+.card:hover{border-color:var(--amber-dim);background:var(--bg-card-hover);transform:translateY(-2px);}
+.card .icon{font-size:1.4rem;display:block;margin-bottom:8px;}
+.card .cat{font-size:0.7rem;color:var(--blue);letter-spacing:0.05em;font-weight:700;margin-bottom:4px;}
+.card h4{font-size:0.98rem;margin-bottom:6px;}
+.card p{font-size:0.85rem;margin-bottom:0;}
+.card .foot{margin-top:11px;font-size:0.74rem;color:var(--text-faint);border-top:1px solid var(--border);padding-top:9px;}
+
+/* ===== table ===== */
+.table-wrap{overflow-x:auto;margin:16px 0;border:1px solid var(--border);border-radius:8px;}
+table{width:100%;border-collapse:collapse;font-size:0.86rem;min-width:620px;}
+th{background:rgba(227,179,65,.08);color:var(--amber);text-align:left;padding:10px 13px;font-size:0.76rem;border-bottom:1px solid var(--border);}
+td{padding:10px 13px;border-bottom:1px solid var(--border);color:var(--text-dim);vertical-align:top;}
+tr:last-child td{border-bottom:none;}
+td b{color:var(--text);}
+
+/* ===== callout ===== */
+.callout{background:rgba(88,166,255,.06);border:1px solid var(--blue-dim);border-left:3px solid var(--blue);
+  border-radius:6px;padding:15px 18px;margin:18px 0;color:var(--text-dim);font-size:0.9rem;}
+.callout b{color:var(--blue);}
+.callout.warn{background:rgba(240,97,111,.06);border-color:var(--red-dim);border-left-color:var(--red);}
+.callout.warn b{color:var(--red);}
+
+/* ===== flow ===== */
+.flow{display:flex;flex-wrap:wrap;gap:0;align-items:stretch;margin:18px 0;}
+.flow-step{flex:1 1 170px;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:14px 16px;min-width:150px;}
+.flow-step .n{font-size:0.7rem;color:var(--amber);font-weight:700;letter-spacing:0.05em;}
+.flow-step h5{font-size:0.92rem;margin:3px 0;}
+.flow-step p{font-size:0.78rem;margin:0;}
+.flow-arrow{display:flex;align-items:center;color:var(--text-faint);padding:0 6px;}
+
+/* ===== bars ===== */
+.bar-row{margin:12px 0;}
+.bar-label{display:flex;justify-content:space-between;font-size:0.82rem;color:var(--text-dim);margin-bottom:4px;}
+.bar-track{height:14px;background:var(--bg-card);border:1px solid var(--border);border-radius:7px;overflow:hidden;}
+.bar-fill{height:100%;border-radius:7px;}
+
+/* ===== quiz ===== */
+.q{background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:18px;margin:14px 0;}
+.q h4{font-size:0.96rem;margin-bottom:10px;line-height:1.6;}
+.q .opt{display:block;width:100%;text-align:left;background:var(--bg);color:var(--text-dim);border:1px solid var(--border);
+  border-radius:7px;padding:9px 13px;margin-bottom:7px;cursor:pointer;font-size:0.88rem;font-family:inherit;transition:all .15s;}
+.q .opt:hover{border-color:var(--amber-dim);color:var(--text);}
+.q .opt.right{border-color:var(--green);color:var(--green);background:rgba(57,211,83,.08);}
+.q .opt.wrong{border-color:var(--red);color:var(--red);background:rgba(240,97,111,.08);}
+.q .why{display:none;margin-top:10px;font-size:0.84rem;color:var(--text-dim);border-top:1px dashed var(--border);padding-top:10px;}
+.q.done .why{display:block;}
+.score{margin-top:12px;font-size:0.9rem;color:var(--amber);font-weight:700;}
+
+/* ===== refs ===== */
+.ref-list{list-style:none;margin:0;padding:0;}
+.ref-list li{padding:11px 0;border-bottom:1px solid var(--border);font-size:0.82rem;color:var(--text-dim);display:flex;gap:11px;}
+.ref-list li:last-child{border-bottom:none;}
+.ref-num{color:var(--amber);font-weight:700;flex-shrink:0;min-width:34px;}
+.ref-list .doi{color:var(--text-faint);font-size:0.76rem;}
+.ref-sub{font-size:0.78rem;color:var(--blue);margin:22px 0 4px;font-weight:700;letter-spacing:0.04em;}
+
+footer{max-width:980px;margin:0 auto;padding:34px 28px 60px;color:var(--text-faint);font-size:0.8rem;}
+@media(max-width:700px){.topnav{padding:6px 12px;}.nav-links{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;}.nav-links a{white-space:nowrap;}.hero h1{font-size:1.5rem;}section{padding:38px 18px;}}
+
+/* ===== 本頁新增元件 ===== */
+/* 證據強度點：s3 強、s2 中、s1 弱、s0 不支持或矛盾 */
+.ev{display:inline-flex;gap:3px;vertical-align:middle;margin-right:6px;}
+.ev i{width:9px;height:9px;border-radius:50%;background:var(--border);display:inline-block;}
+.ev.s1 i:nth-child(-n+1),.ev.s2 i:nth-child(-n+2),.ev.s3 i:nth-child(-n+3){background:var(--amber);}
+.ev.s0 i{background:transparent;border:1px solid var(--text-faint);}
+.ev-text{font-size:0.78rem;color:var(--text-dim);}
+
+/* 風險比長條圖：寬度 = (HR − 1) × 40%，HR 1.0 為無差異 */
+.hr-row{display:grid;grid-template-columns:minmax(180px,34%) 1fr 62px;gap:12px;align-items:center;margin:9px 0;font-size:0.84rem;}
+.hr-row .lab{color:var(--text-dim);line-height:1.45;}
+.hr-row .lab small{display:block;color:var(--text-faint);font-size:0.72rem;}
+.hr-row .track{height:14px;background:var(--bg-card);border:1px solid var(--border);border-radius:7px;overflow:hidden;}
+.hr-row .fill{height:100%;border-radius:7px;}
+.hr-row .val{color:var(--text);font-weight:700;text-align:right;}
+.fill.del{background:var(--blue);}
+.fill.dem{background:var(--amber);}
+.fill.cog{background:var(--purple);}
+.key{display:flex;gap:18px;flex-wrap:wrap;font-size:0.76rem;color:var(--text-dim);margin:6px 0 4px;}
+.key span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c);}
+
+.related{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:16px;}
+.related a{display:block;background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:14px 16px;color:var(--text);}
+.related a:hover{border-color:var(--amber-dim);text-decoration:none;}
+.related a small{display:block;color:var(--text-dim);font-size:0.78rem;margin-top:4px;}
+@media(max-width:700px){.hr-row{grid-template-columns:1fr 54px;}.hr-row .track{grid-column:1 / span 2;grid-row:2;}}
+</style>
+</head>
+<body>
+<script src="assets/site-header.js"></script>
+
+<nav class="topnav" aria-label="本頁章節">
+  <div class="nav-links">
+    <a href="#summary">重點</a>
+    <a href="#concept">觀念釐清</a>
+    <a href="#overview">證據總表</a>
+    <a href="#evidence">各因素實證</a>
+    <a href="#mechanism">機制</a>
+    <a href="#practice">臨床流程</a>
+    <a href="#verify">文獻核實</a>
+    <a href="#limits">證據限制</a>
+    <a href="#quiz">自我測驗</a>
+    <a href="#refs">參考文獻</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="eyebrow">● 譫妄 · 失智症 · 老年神經 <span class="en">Stressors, Delirium &amp; Dementia</span></div>
+  <h1>壓力事件、睡眠與經濟困境：會引發長者譫妄或失智嗎？</h1>
+  <p class="subtitle">天災人禍、情緒刺激、睡眠障礙、經濟壓力、思慮憂愁，常被家屬認為是「老人家突然變糊塗」的原因。本頁逐項整理證據，分清楚哪些是<b>譫妄的誘發因子</b>、哪些只是<b>失智風險的長期關聯</b>，並核實原始整理中的每一個數字。</p>
+  <div class="hero-meta">
+    <div><b>16</b>篇原始引用核對</div>
+    <div><b>10</b>篇補充文獻與共識</div>
+    <div><b>5</b>類壓力因素</div>
+    <div><b>2026-12</b>最後核實</div>
+  </div>
+</div>
+
+<!-- ============ 重點摘要 ============ -->
+<section id="summary">
+  <div class="section-label">重點摘要 <span class="en">Key Takeaways</span></div>
+  <h2>先看五個核心訊息</h2>
+  <div class="card-grid">
+    <div class="card"><span class="icon">🩺</span><div class="cat">診斷觀念</div><h4>單純心理壓力不足以「造成」譫妄</h4><p>DSM-5-TR 要求譫妄須有身體疾病、物質或多重病因的證據。壓力、失眠、環境改變是疊加在易感長者身上的<b>誘發因子</b>，看到「受刺激後突然混亂」仍須找身體原因。</p><div class="foot"><span class="chip g-guide">診斷準則</span> DSM-5-TR</div></div>
+    <div class="card"><span class="icon">😴</span><div class="cat">證據最強</div><h4>睡眠是唯一「兩頭都成立」的因素</h4><p>睡眠剝奪是公認的譫妄誘發因子；長期睡眠負擔可預測日後住院譫妄（重度 HR 1.57），睡眠障礙也與失智風險上升相關。</p><div class="foot"><span class="chip g-cohort">世代研究</span><span class="chip g-meta">統合分析</span></div></div>
+    <div class="card"><span class="icon">🏚️</span><div class="cat">天災</div><h4>失去住家與持續苦惱才有意義</h4><p>311 地震住家全毀者失智症狀加重，幅度約與一次中風相當；中越地震中連續三年心理苦惱者失智風險約 2.9 倍。</p><div class="foot"><span class="chip g-cohort">自然實驗／世代研究</span></div></div>
+    <div class="card"><span class="icon">📉</span><div class="cat">劑量效應</div><h4>單一事件弱，累積與持續才明顯</h4><p>單一負面生活事件與失智無關；≥2 件約 2 倍，喪偶者再遇事件約 2.9 倍，主要見於血管性失智。</p><div class="foot"><span class="chip g-cohort">合併世代</span> Gerritsen 2017</div></div>
+    <div class="card"><span class="icon">⚠️</span><div class="cat">核實發現</div><h4>原始整理有數處需修正</h4><p>包括世代人數寫錯（反芻研究實際評估 1,889 人而非約 9,000 人）、把「獨立且累積」說成「相乘」、數項說法在原文摘要中找不到。</p><div class="foot">詳見「文獻核實」</div></div>
+  </div>
+</section>
+
+<!-- ============ 01 觀念 ============ -->
+<section id="concept">
+  <div class="section-label">01 · 觀念釐清 <span class="en">Framing the Question</span></div>
+  <h2>壓力在譫妄與失智中扮演什麼角色<span class="en">Predisposing × precipitating, not stress alone</span></h2>
+  <p class="lede">問題裡的「急性譫妄」與「產生失智」是兩件時間尺度完全不同的事：前者以<b>小時到天</b>計，後者以<b>年</b>計。證據的種類與強度也不同，應分開回答。</p>
+
+  <h3>譫妄：易感性 × 誘發因子<span class="en">Inouye multifactorial model</span></h3>
+  <p>Inouye 的模型指出，譫妄是「易感性（predisposing）」與「誘發因子（precipitating）」交互作用的結果：嚴重失智、多重感覺缺損、重大共病的長者，只要一個小刺激（例如一劑安眠藥）就可能發作；身體強健者則需要全身麻醉、大手術、多重精神藥物、長時間睡眠剝奪等強烈刺激。原始驗證研究的用詞是兩類因子<b>「各自獨立、實質且累積地」</b>增加風險 <span class="chip g-cohort">世代研究</span> [8][A2]。</p>
+
+  <div class="flow">
+    <div class="flow-step"><div class="n">易感性</div><h5>大腦的「儲備」</h5><p>高齡、失智、衰弱、視聽障礙、多重共病、憂鬱。</p></div>
+    <div class="flow-arrow">＋</div>
+    <div class="flow-step"><div class="n">身體性誘因</div><h5>多數譫妄的主因</h5><p>感染、脫水、電解質、低血糖、藥物（抗膽鹼、苯二氮平類）、尿滯留、便祕、疼痛、手術。</p></div>
+    <div class="flow-arrow">＋</div>
+    <div class="flow-step"><div class="n">環境與心理誘因</div><h5>壓力因素的位置</h5><p>睡眠剝奪、陌生環境、反覆換床、身體約束、情緒困擾、與家人分離。</p></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step"><div class="n">結果</div><h5>超過大腦閾值</h5><p>注意力與意識急性波動，即譫妄。</p></div>
+  </div>
+
+  <div class="callout warn"><b>重要修正：</b>DSM-5-TR 譫妄診斷的 E 準則要求有證據顯示，症狀是<b>其他身體病況、物質中毒或戒斷、毒素暴露或多重病因</b>的直接生理後果 [A1]。因此「純粹因為傷心、受驚嚇或缺錢而譫妄」在定義上不成立。天災或重大事件後長者出現急性混亂，實際上常同時有脫水、斷藥、感染、失眠、環境改變等身體與環境因素；心理壓力應視為<b>疊加的誘發因子</b>，而不是可以停止找病因的解釋。</div>
+
+  <h3>受到重大刺激後「突然糊塗」的鑑別<span class="en">Differential diagnosis after an emotional trigger</span></h3>
+  <div class="card-grid">
+    <div class="card"><span class="icon">🌫️</span><div class="cat">最需先排除</div><h4>譫妄（找身體原因）</h4><p>注意力不集中、意識波動、日夜顛倒。用 4AT 或 CAM 篩檢，並做感染、電解質、血糖、藥物、尿滯留評估。</p></div>
+    <div class="card"><span class="icon">⏳</span><div class="cat">情緒刺激常見誘因</div><h4>暫時性全面失憶（TGA）</h4><p>突發順向失憶、反覆問同樣問題，意識清楚、無局部神經學徵候，通常數小時內、必在 24 小時內恢復。情緒壓力、用力、冷熱水接觸是常見誘因 [A10]。</p></div>
+    <div class="card"><span class="icon">🧩</span><div class="cat">原本就有</div><h4>失智症被「揭露」</h4><p>原有輕度失智靠熟悉環境代償，搬遷、喪偶或照顧者生病後才被家人發現。以 IQCODE 或家屬訪談確認病前功能。</p></div>
+    <div class="card"><span class="icon">🌧️</span><div class="cat">精神科</div><h4>憂鬱、急性壓力反應、PTSD</h4><p>注意力與記憶抱怨常見，但意識清楚、少有日夜波動；長者憂鬱可表現為認知抱怨（舊稱「假性失智」）。</p></div>
+  </div>
+  <p style="margin-top:14px">延伸閱讀：譫妄發生後的長期認知走向，見 <a href="delirium-prognosis_dementia.html">急性譫妄的預後評估、認知恢復指標與長期認知障礙</a>；可逆原因的完整清單見 <a href="dementia_reversible.html">可治療的類失智症</a>。</p>
+</section>
+
+<!-- ============ 02 證據總表 ============ -->
+<section id="overview">
+  <div class="section-label">02 · 證據總表 <span class="en">Evidence at a Glance</span></div>
+  <h2>五類因素的證據強度一覽<span class="en">Strength of evidence by outcome</span></h2>
+  <div class="legend">
+    <span><span class="ev s3"><i></i><i></i><i></i></span>證據較一致（指引採納或多項大型研究）</span>
+    <span><span class="ev s2"><i></i><i></i><i></i></span>中等（數個世代研究，方向一致）</span>
+    <span><span class="ev s1"><i></i><i></i><i></i></span>薄弱（單一研究或間接）</span>
+    <span><span class="ev s0"><i></i><i></i><i></i></span>不一致或缺乏</span>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th style="width:18%">因素</th><th style="width:27%">急性譫妄（數小時至數天）</th><th style="width:27%">失智或長期認知下降（數年）</th><th>重點提醒</th></tr></thead>
+      <tbody>
+        <tr><td><b>重大事件（天災人禍）</b></td><td><span class="ev s1"><i></i><i></i><i></i></span><span class="ev-text">缺乏直接研究；災後斷藥、脫水、感染才是常見路徑</span></td><td><span class="ev s2"><i></i><i></i><i></i></span><span class="ev-text">日本兩次地震世代研究；PTSD 統合分析</span></td><td>住家全毀、持續苦惱、社交斷裂才與風險相關</td></tr>
+        <tr><td><b>情緒刺激、心理苦惱</b></td><td><span class="ev s2"><i></i><i></i><i></i></span><span class="ev-text">情緒困擾列為環境性誘發因子（指引、綜論）</span></td><td><span class="ev s2"><i></i><i></i><i></i></span><span class="ev-text">焦慮 RR 1.29；中年長期壓力；憂鬱列入 Lancet 14 項</span></td><td>可能是失智的前驅表現，因果方向不明</td></tr>
+        <tr><td><b>睡眠障礙</b></td><td><span class="ev s3"><i></i><i></i><i></i></span><span class="ev-text">睡眠剝奪為公認誘因；睡眠覺醒紊亂是譫妄核心表現</span></td><td><span class="ev s2"><i></i><i></i><i></i></span><span class="ev-text">統合分析一致；睡眠呼吸障礙證據最多</span></td><td>未列入 Lancet 2024 的 14 項可調整因子</td></tr>
+        <tr><td><b>經濟壓力</b></td><td><span class="ev s0"><i></i><i></i><i></i></span><span class="ev-text">無直接證據</span></td><td><span class="ev s2"><i></i><i></i><i></i></span><span class="ev-text">社經不穩定 HR 1.36；財務危機伴隨當期認知分數下降</span></td><td>當期分數下降不等於失智</td></tr>
+        <tr><td><b>思慮憂愁、反芻</b></td><td><span class="ev s0"><i></i><i></i><i></i></span><span class="ev-text">無直接證據</span></td><td><span class="ev s0"><i></i><i></i><i></i></span><span class="ev-text">結果互相矛盾</span></td><td>以色列研究呈保護性，英法研究呈危險性</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>主要風險估計一覽<span class="en">Key effect sizes (HR / RR / OR)</span></h3>
+  <div class="key"><span style="--c:var(--blue)">結局：住院譫妄</span><span style="--c:var(--amber)">結局：失智</span><span style="--c:var(--purple)">參照：譫妄後認知下降</span></div>
+  <p style="font-size:0.8rem;color:var(--text-faint);margin-bottom:6px">長條長度依（風險比 − 1）繪製，1.0 代表無差異。各研究族群與結局定義不同，只能看方向與大小，不能直接互相比較。</p>
+  <div class="hr-row"><div class="lab">重度睡眠負擔 → 住院譫妄<small>UK Biobank，平均 58 歲 [2]</small></div><div class="track"><div class="fill del" style="width:20%"></div></div><div class="val">1.57</div></div>
+  <div class="hr-row"><div class="lab">睡眠分數惡化 ≥2 分 → 住院譫妄<small>同上，重複評估子群 [2]</small></div><div class="track"><div class="fill del" style="width:27.7%"></div></div><div class="val">1.79</div></div>
+  <div class="hr-row"><div class="lab">連續三年心理苦惱 → 失智<small>中越地震，≥40 歲 [7]</small></div><div class="track"><div class="fill dem" style="width:66%"></div></div><div class="val">2.89</div></div>
+  <div class="hr-row"><div class="lab">喪偶且 ≥1 件生活事件 → 失智<small>瑞典四世代 [16]</small></div><div class="track"><div class="fill dem" style="width:65%"></div></div><div class="val">2.86</div></div>
+  <div class="hr-row"><div class="lab">≥2 件負面生活事件 → 失智<small>瑞典四世代 [16]</small></div><div class="track"><div class="fill dem" style="width:35%"></div></div><div class="val">2.00</div></div>
+  <div class="hr-row"><div class="lab">PTSD → 失智<small>統合分析 8 篇 [A3]</small></div><div class="track"><div class="fill dem" style="width:21.4%"></div></div><div class="val">1.61</div></div>
+  <div class="hr-row"><div class="lab">社經心理不穩定 → 失智<small>PAQUID，25 年 [4]</small></div><div class="track"><div class="fill dem" style="width:12.6%"></div></div><div class="val">1.36</div></div>
+  <div class="hr-row"><div class="lab">焦慮 → 失智<small>統合分析 5 篇 [9]</small></div><div class="track"><div class="fill dem" style="width:10.2%"></div></div><div class="val">1.29</div></div>
+  <div class="hr-row"><div class="lab">喪偶（相對已婚）→ 失智<small>統合分析 15 篇 [A4]</small></div><div class="track"><div class="fill dem" style="width:7%"></div></div><div class="val">1.20</div></div>
+  <div class="hr-row"><div class="lab">發生過譫妄 → 長期認知下降<small>統合分析，與本頁對照 [A8]</small></div><div class="track"><div class="fill cog" style="width:45.5%"></div></div><div class="val">2.3</div></div>
+  <div class="callout"><b>教學重點：</b>上述心理社會壓力的風險比多在 1.2 到 2 之間，而一次譫妄本身與長期認知下降的關聯約 2.3 倍。對已經易感的長者，<b>預防壓力事件後的譫妄</b>，可能比消除壓力本身更具臨床意義。</div>
+</section>
+
+<!-- ============ 03 各因素 ============ -->
+<section id="evidence">
+  <div class="section-label">03 · 各因素實證 <span class="en">Evidence by Exposure</span></div>
+  <h2>逐項看研究怎麼說<span class="en">What each study actually found</span></h2>
+
+  <h3>1. 重大事件：天災、疫情、創傷<span class="en">Disasters &amp; trauma</span></h3>
+  <div class="card-grid">
+    <div class="card"><span class="icon">🌊</span><div class="cat">2011 東日本大地震</div><h4>住家全毀，失智症狀加重</h4><p>岩沼市 3,566 位 ≥65 歲長者，災前 7 個月已有基線資料，災後約 2.5 年追蹤。以長照保險的 8 級失智症狀評定為結局：住家全毀係數 0.29（95% CI 0.17–0.40）、重大毀損 0.12（0.01–0.23），新發中風為 0.24。新發憂鬱與鄰里互動減少為部分中介。失去親友則無顯著關聯。</p><div class="foot"><span class="chip g-cohort">自然實驗</span> Hikichi 2016 [6]</div></div>
+    <div class="card"><span class="icon">🏔️</span><div class="cat">2004 新潟中越地震</div><h4>持續苦惱比一次苦惱危險</h4><p>小千谷市 ≥40 歲居民（平均約 65 歲），以 K10 ≥10 定義心理苦惱，追蹤 10–12 年。各單一年度苦惱調整後 HR 1.20–1.66；連續三年皆苦惱 HR 2.89。</p><div class="foot"><span class="chip g-cohort">回溯世代</span> Nakamura 2019 [7]</div></div>
+    <div class="card"><span class="icon">🏠</span><div class="cat">COVID-19 隔離</div><h4>失智者在數月內明顯退步</h4><p>15 篇研究、6,442 位失智者：9/15 報告認知變差，14/15 報告精神行為症狀（BPSD）惡化或新發，社區研究 6/13 報告日常功能下降；7–27% 因此新增抗精神病藥或苯二氮平類。作者認為 3–4 個月內的退步不像失智自然病程。</p><div class="foot"><span class="chip g-meta">快速系統性回顧</span> Suárez-González 2021 [10]</div></div>
+    <div class="card"><span class="icon">🎖️</span><div class="cat">補充：創傷後壓力症</div><h4>PTSD 與失智風險上升</h4><p>8 篇研究、約 169 萬人：PTSD 者失智 HR 1.61；一般族群（2.11）高於退伍軍人（1.61）。災後若出現 PTSD，值得長期追蹤認知。</p><div class="foot"><span class="chip g-meta">統合分析</span> Günak 2020 [A3]</div></div>
+  </div>
+
+  <h3>2. 情緒刺激與心理苦惱<span class="en">Emotional distress &amp; anxiety</span></h3>
+  <ul>
+    <li><b>譫妄：</b>情緒困擾（例如不知道自己發生什麼事）、睡眠剝奪、身體約束、反覆換病房，在綜論與指引中並列為環境性誘發因子 [13]。這是「已易感者的疊加因子」，而非獨立病因。</li>
+    <li><b>焦慮與失智：</b>5 篇研究（6 個世代）、10,394 人，焦慮者失智 RR 1.29（95% CI 1.01–1.66）。作者明言無法判斷焦慮是病因、前驅症狀或標記 [9]。</li>
+    <li><b>中年長期壓力（補充）：</b>瑞典哥德堡 1,415 位婦女追蹤 35 年，中年反覆自述壓力者失智風險約高 65%，三次調查皆有壓力者風險約加倍 [A6]。</li>
+    <li><b>老年生活危機（早期研究）：</b>1974 年的小型病例對照研究指出，近期精神退化的老年婦女生活危機事件較多 [1]。年代久遠、樣本小、屬回溯性，僅作歷史參考。</li>
+  </ul>
+
+  <h3>3. 睡眠障礙<span class="en">Sleep disturbance</span></h3>
+  <div class="card-grid">
+    <div class="card"><span class="icon">🛏️</span><div class="cat">長期睡眠 → 日後譫妄</div><h4>UK Biobank 321,818 人</h4><p>平均 58 歲、中位追蹤 12 年。中度與重度睡眠負擔 HR 1.18（1.08–1.28）與 1.57（1.38–1.80）；睡眠分數惡化 ≥2 分 HR 1.79（1.23–2.62）。睡眠時數與風險呈 U 型，最低點約 7 小時；失眠症狀單獨未達顯著。</p><div class="foot"><span class="chip g-cohort">世代研究</span> Ulsa 2022 [2]</div></div>
+    <div class="card"><span class="icon">🌗</span><div class="cat">住院中的睡眠覺醒紊亂</div><h4>與譫妄同步變化</h4><p>145 位內科住院長者（平均 80 歲），每日以 DRS-R98 評估一週。睡眠覺醒紊亂嚴重度與 DSM-5 譫妄顯著相關，不受失智、年齡、性別影響；作者認為它是譫妄的核心表現之一。</p><div class="foot"><span class="chip g-cohort">前瞻世代</span> FitzGerald 2017 [3]</div></div>
+    <div class="card"><span class="icon">🧠</span><div class="cat">睡眠 → 失智</div><h4>睡眠呼吸障礙證據最一致</h4><p>18 篇縱貫研究、246,786 人、平均追蹤 9.5 年：整體睡眠障礙與全因失智、阿茲海默症、血管性失智風險上升相關；睡眠呼吸障礙與三者皆相關，失眠只與阿茲海默症相關。睡眠多為自陳。</p><div class="foot"><span class="chip g-meta">統合分析</span> Shi 2018 [12]</div></div>
+  </div>
+  <p style="margin-top:12px">住院或失智長者的睡眠用藥，請避免苯二氮平類；非苯二氮平類藥物的實證見 <a href="insomnia-nonbzd-pharmacotherapy_dementia.html">慢性失眠的非苯二氮平類藥物</a>。</p>
+
+  <h3>4. 經濟與社經壓力<span class="en">Financial &amp; socioeconomic stress</span></h3>
+  <ul>
+    <li><b>多面向社經心理不穩定：</b>法國 PAQUID 3,710 位 ≥65 歲長者、追蹤 25 年，以 8 項自陳指標組成比率。不穩定組（1,444 人）認知下降較快（β −0.07，p=0.0067），失智 HR 1.36（1.17–1.57）[4]。</li>
+    <li><b>近期財務危機與當下認知：</b>澳洲 PATH 7,442 人、12 年。基線 60–65 歲世代遇到近 6 個月的財務危機時，即時回憶（−0.14）、處理速度（−0.08）與 TMT-B（−0.17）同步下降，且大於年輕世代 [14]。這是<b>短期、當次的表現下降</b>，不能解讀為失智。</li>
+    <li><b>反面證據：</b>希臘 268 人（122 位阿茲海默症、146 位健康長者）的橫斷研究中，健康組自陳的生活事件反而較多，迴歸分析也未發現生活事件影響認知或財務能力 [11]。</li>
+  </ul>
+
+  <h3>5. 思慮憂愁、反芻與累積生活事件<span class="en">Worry, rumination &amp; cumulative events</span></h3>
+  <div class="card-grid">
+    <div class="card"><span class="icon">➕</span><div class="cat">累積效應</div><h4>兩件以上才明顯</h4><p>瑞典四世代 1,990 人、追蹤 8–25 年：單一事件無關；≥2 件 HR 2.00（1.31–3.07），血管性失智 3.10、合併混合型 3.60，阿茲海默症 1.29 未達顯著。喪偶者再遇 ≥1 件事件 HR 2.86，未喪偶者無此效果。</p><div class="foot"><span class="chip g-cohort">合併世代</span> Gerritsen 2017 [16]</div></div>
+    <div class="card"><span class="icon">🔁</span><div class="cat">反直覺結果</div><h4>中年「會反覆想」者失智較少</h4><p>以色列約 9,000 位男性於 1965 年評估，三十多年後在 2,604 位存活者中評估 1,889 人。與上司衝突時越會反覆思考者，失智盛行率越低（24%→19%→15%→14%，趨勢 p&lt;0.0002）；家庭情境亦同（21%→18%→14%→14%）。存活偏差是重要限制。</p><div class="foot"><span class="chip g-cohort">世代研究</span> Ravona-Springer 2009 [5]</div></div>
+    <div class="card"><span class="icon">🌀</span><div class="cat">補充：相反方向</div><h4>重複性負面思考與認知下降</h4><p>英法兩個高風險世代（292 人與 68 人，&gt;55 歲）：重複性負面思考（反芻過去、擔憂未來）與 4 年認知與記憶下降、類澱粉蛋白與 tau 沉積相關；憂鬱焦慮則只與認知下降相關。</p><div class="foot"><span class="chip g-cohort">世代研究</span> Marchant 2020 [A5]</div></div>
+  </div>
+  <div class="callout"><b>如何解讀矛盾：</b>兩項研究測的東西不同。以色列研究問的是「遇到問題會不會一直想」，可能包含解決問題的認知活動；英法研究測的是「負面」且「難以控制」的反芻。目前證據<b>不支持「愛操煩就會失智」的說法</b>，但持續、負面、無法停止的反芻與憂鬱，值得評估與處理。</div>
+
+  <h3>背景：國際共識怎麼列<span class="en">Lancet Commission 2024</span></h3>
+  <p>2024 年 Lancet 失智症預防委員會列出 14 項可調整危險因子，其中與本頁相關的是<b>憂鬱</b>與<b>社會孤立</b>。睡眠、心理壓力與經濟困境<b>未列入</b>這 14 項，代表其證據尚未達到委員會納入標準 [A7]。</p>
+</section>
+
+<!-- ============ 04 機制 ============ -->
+<section id="mechanism">
+  <div class="section-label">04 · 可能機制 <span class="en">Proposed Mechanisms</span></div>
+  <h2>不同壓力如何走到同一個終點<span class="en">Hypothesised pathways (mostly indirect evidence)</span></h2>
+  <div class="card-grid">
+    <div class="card"><span class="icon">⚗️</span><div class="cat">內分泌</div><h4>HPA 軸與皮質醇</h4><p>慢性壓力使糖皮質素升高，動物與人體研究顯示與海馬體萎縮、類澱粉蛋白與 tau 標記相關；海馬體本身又負責抑制 HPA 軸，形成惡性循環 [16]。</p><div class="foot"><span class="chip g-expert">機轉推論</span></div></div>
+    <div class="card"><span class="icon">🔥</span><div class="cat">譫妄核心路徑</div><h4>神經發炎與膽鹼能不足</h4><p>周邊發炎觸發中樞發炎，加上能量代謝與神經傳導物質失衡，是譫妄的主要假說之一 [13]。</p><div class="foot"><span class="chip g-expert">機轉推論</span></div></div>
+    <div class="card"><span class="icon">🌙</span><div class="cat">睡眠</div><h4>清除下降與間歇性缺氧</h4><p>睡眠不足與睡眠呼吸障礙可能減少類澱粉蛋白清除、造成間歇性缺氧與發炎，同時提高譫妄與失智風險 [2][12]。</p><div class="foot"><span class="chip g-expert">機轉推論</span></div></div>
+    <div class="card"><span class="icon">🧮</span><div class="cat">經濟壓力</div><h4>認知資源被占用</h4><p>「匱乏心態」假說：金錢擔憂占用工作記憶，使當下測驗分數下降，屬可逆的即時效應 [14]。</p><div class="foot"><span class="chip g-expert">機轉推論</span></div></div>
+    <div class="card"><span class="icon">🤝</span><div class="cat">社會</div><h4>刺激與支持被剝奪</h4><p>隔離、喪偶、鄰里互動減少，移除了維持認知儲備的來源，也讓 BPSD 與譫妄更易出現 [6][10][16]。</p><div class="foot"><span class="chip g-expert">機轉推論</span></div></div>
+  </div>
+</section>
+
+<!-- ============ 05 臨床流程 ============ -->
+<section id="practice">
+  <div class="section-label">05 · 臨床流程 <span class="en">Clinical Approach</span></div>
+  <h2>長者在壓力事件後變得混亂，怎麼處理<span class="en">A practical sequence</span></h2>
+  <div class="flow">
+    <div class="flow-step"><div class="n">第 1 步</div><h5>確認是不是譫妄</h5><p>4AT 或 CAM：急性發作、注意力不集中、意識或思考紊亂。單次陰性不能排除低動型。</p></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step"><div class="n">第 2 步</div><h5>找身體原因</h5><p>感染、脫水、電解質、血糖、藥物增減或斷藥、尿滯留、便祕、疼痛、跌倒頭部外傷。</p></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step"><div class="n">第 3 步</div><h5>多元非藥物照護</h5><p>定向提醒、家屬陪伴、眼鏡助聽器、白天活動、夜間睡眠保護、避免約束與不必要換床。</p></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step"><div class="n">第 4 步</div><h5>緩解後追蹤認知</h5><p>譫妄緩解後評估是否有未診斷的失智；有 PTSD、憂鬱、持續苦惱者轉介處理。</p></div>
+  </div>
+
+  <h3>有實證可依的介入<span class="en">What to actually do</span></h3>
+  <ul>
+    <li><b>多元非藥物介入可預防住院譫妄：</b>統合分析顯示譫妄發生率約降低一半（OR 0.47）[A9]，綜論常以「約三分之一可預防」描述 [13]。藥物預防目前沒有明確證據支持。</li>
+    <li><b>主動詢問情緒困擾：</b>直接問「您有沒有在擔心什麼事？」，並觀察皺眉、躁動；別忘了疼痛與急性尿滯留這兩個常被忽略的誘因 [13]。</li>
+    <li><b>把睡眠當成生命徵象：</b>睡眠覺醒紊亂是譫妄可靠的臨床線索，夜班可記錄睡眠型態作為簡易偵測工具 [3]。</li>
+    <li><b>優先支持喪偶、獨居、經濟弱勢的長者：</b>這群人遇到生活事件時風險最高 [4][16]；連結社工、長照與社區資源，比「叫長者不要煩惱」更可行。</li>
+    <li><b>災後的高齡照護：</b>確保慢性病藥物不中斷、補充水分、維持原有作息與社交，並在數月後追蹤情緒與認知 [6][7]。</li>
+  </ul>
+
+  <h3>與家屬溝通的建議說法<span class="en">Family Communication</span></h3>
+  <ul>
+    <li>「受到驚嚇或傷心，會讓原本較脆弱的大腦更容易混亂，但<b>我們還是要找身體上的原因</b>，因為很多是可以治療的。」</li>
+    <li>「一次事件不太會直接造成失智；比較需要注意的是<b>長期睡不好、持續的憂鬱或苦惱，以及失去支持</b>。」</li>
+    <li>「如果這次混亂緩解後仍有記憶或生活能力退步，我們會安排認知評估。」</li>
+  </ul>
+</section>
+
+<!-- ============ 06 文獻核實 ============ -->
+<section id="verify">
+  <div class="section-label">06 · 文獻核實 <span class="en">Claim Verification</span></div>
+  <h2>原始整理的數字與說法核對結果<span class="en">Checked against abstracts and full texts, December 2026</span></h2>
+  <p class="lede">本頁的原始素材是一份 AI 文獻整理（16 篇引用）。以下逐項對照原文摘要或全文。<b>「未能查核」代表本次未在原文摘要或可取得的全文中找到該數字，不一定有誤</b>，教學引用前請再對照原文。</p>
+  <div class="legend">
+    <span><span class="chip v-ok">✔ 已查核</span> 與原文一致</span>
+    <span><span class="chip v-fix">▲ 需修正</span> 數字或描述與原文不符</span>
+    <span><span class="chip v-over">▲ 過度推論</span> 方向正確但說得太滿</span>
+    <span><span class="chip v-na">○ 未能查核</span> 原文摘要未見</span>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th style="width:30%">原始說法</th><th style="width:13%">結果</th><th>核實說明</th></tr></thead>
+      <tbody>
+        <tr><td>五類因素「確實與」譫妄及失智有關，有實證支持</td><td><span class="chip v-over">▲ 過度推論</span></td><td>譫妄部分：睡眠與環境因素有指引支持，但經濟壓力與反芻並無直接譫妄研究；且 DSM-5-TR 要求身體或物質病因，心理壓力只能是疊加因子 [A1]。失智部分：皆為觀察性研究，反芻結果互相矛盾。</td></tr>
+        <tr><td>易感與誘發兩軸效果「相乘而非相加」</td><td><span class="chip v-over">▲ 過度推論</span></td><td>Inouye 與 Charpentier 的原始驗證描述為「獨立、實質且累積」（independent, substantive, cumulative）[A2]。「相乘」是常見教學詮釋，不宜寫成研究結論。</td></tr>
+        <tr><td>311 地震：n=3,566，係數 0.12 與 0.29，相當於中風 0.24；憂鬱與鄰里互動為中介</td><td><span class="chip v-ok">✔ 已查核</span></td><td>數字正確 [6]。補充：結局是長照保險的 8 級失智症狀評定，不是認知測驗；追蹤約 2.5 年。原文「95\%」為排版錯誤，已改正。</td></tr>
+        <tr><td>中越地震：HR 1.20–1.66、連續三年 2.89；「僅單一年度苦惱無顯著風險」</td><td><span class="chip v-fix">▲ 需修正</span></td><td>HR 正確，但研究對象是 ≥40 歲居民，並非只有長者 [7]。摘要寫的是各單一年度苦惱的 HR 為 1.20–1.66，與「單一年度無顯著風險」的說法互相矛盾；本頁改為「持續苦惱的風險高於單次」。「經濟援助分配反增壓力」一說在摘要中未見，已刪除。</td></tr>
+        <tr><td>COVID 隔離：9/15、14/15、6/15；變化幅度 40–75%</td><td><span class="chip v-fix">▲ 需修正</span></td><td>功能下降是社區研究 6/13（含照護機構共 7/15）。變化幅度原文為認知 12–80%、BPSD 22–75%、日常功能 5–34%，「40–75%」為不精確合併 [10]。</td></tr>
+        <tr><td>老年社會再適應問卷：危機事件 6.12 vs 3.40 等數字</td><td><span class="chip v-na">○ 未能查核</span></td><td>1974 年小型研究，本次未取得原文 [1]。僅作歷史參考，未列為主要證據。</td></tr>
+        <tr><td>焦慮 RR 1.29（1.01–1.66），「控制憂鬱後仍獨立存在」</td><td><span class="chip v-na">○ 部分未能查核</span></td><td>RR 正確（5 篇、10,394 人）[9]。摘要只說納入研究至少校正年齡，未見「控制憂鬱後仍獨立」，已刪除該句。</td></tr>
+        <tr><td>UK Biobank 睡眠負擔：HR 1.18、1.57、惡化 1.79；U 型 7 小時</td><td><span class="chip v-ok">✔ 已查核</span></td><td>數字正確 [2]，補上惡化者 95% CI 1.23–2.62。注意：參與者平均 58 歲，屬中年至老年；文獻年份為 2022;77(3)，原整理寫 2021。</td></tr>
+        <tr><td>145 位高齡內科住院病人，睡眠覺醒紊亂與譫妄相關</td><td><span class="chip v-ok">✔ 已查核</span></td><td>正確，平均 80 歲，每日評估一週 [3]。</td></tr>
+        <tr><td>睡眠障礙統合分析：18 篇、246,786 人、25,847 例；RR 1.19、1.49、1.47</td><td><span class="chip v-na">○ 部分未能查核</span></td><td>研究數、人數、病例數與各亞型的方向正確 [12]；RR 數值未見於摘要，本頁不列數值。</td></tr>
+        <tr><td>PAQUID：n=3,710、25 年、β −0.07、HR 1.36（1.17–1.57）</td><td><span class="chip v-ok">✔ 已查核</span></td><td>正確 [4]。</td></tr>
+        <tr><td>PATH：n=7,442、「60 歲以上」遇財務危機認知下降</td><td><span class="chip v-ok">✔ 已查核</span></td><td>數字正確 [14]。精確描述為基線 60–65 歲世代；屬短期、當次的表現下降。文獻年份為 2021;76(10)。</td></tr>
+        <tr><td>健康長者與阿茲海默症研究未發現生活事件的因果角色</td><td><span class="chip v-ok">✔ 已查核</span></td><td>正確 [11]，補充：樣本 268 人，健康組自陳的事件反而較多。</td></tr>
+        <tr><td>瑞典四世代：≥2 件 HR 2.00；血管性 3.10、合併混合型 3.60；阿茲海默症 1.29；喪偶 2.86</td><td><span class="chip v-ok">✔ 已查核</span></td><td>正確 [16]，補上 95% CI 1.31–3.07；阿茲海默症 1.29 未達顯著。</td></tr>
+        <tr><td>以色列研究：「約 9,000 名男性……30 餘年後評估失智」</td><td><span class="chip v-fix">▲ 需修正</span></td><td>約 9,000 人是 1965 年的基線，失智評估只在 2,604 位存活者中的 1,889 人進行 [5]，存活偏差因此更重要。盛行率數字正確；家庭情境為 21%→18%→14%→14%。</td></tr>
+        <tr><td>「報告問題越多者，每上升一級失智風險增加 12%」</td><td><span class="chip v-na">○ 未能查核</span></td><td>摘要未見此數字 [5]，本頁未採用。</td></tr>
+        <tr><td>內科病人譫妄約 23%、約三分之二入院時已存在；多元介入降低約三分之一</td><td><span class="chip v-ok">✔ 與其他文獻一致</span></td><td>引自 2024 年綜論 [13]；多元介入的統合分析效果為 OR 0.47 [A9]，「約三分之一」屬保守說法。</td></tr>
+        <tr><td>題目「失智近展」</td><td><span class="chip v-fix">▲ 需修正</span></td><td>錯字，應為「進展」。</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:0.82rem;color:var(--text-faint)">補充文獻 [A1]–[A10] 為本次加入，用以補足原始整理未涵蓋的診斷準則、PTSD、喪偶、重複性負面思考與國際共識。</p>
+</section>
+
+<!-- ============ 07 限制 ============ -->
+<section id="limits">
+  <div class="section-label">07 · 證據限制 <span class="en">Limitations</span></div>
+  <h2>為什麼不能說「壓力一定致病」</h2>
+  <ol>
+    <li><b>幾乎全是觀察性研究：</b>無法確立因果；殘餘干擾難以排除。</li>
+    <li><b>反向因果：</b>焦慮、失眠、反芻與社交退縮，本身就可能是失智的前驅症狀 [7][9][12]。</li>
+    <li><b>暴露靠自陳、定義不一：</b>「壓力」「生活事件」「睡眠障礙」的測量方式差異大，統合分析異質性高 [2][5][12][16]。</li>
+    <li><b>結果不一致：</b>失眠症狀單獨與譫妄無顯著相關 [2]；生活事件未顯示因果角色 [11]；反芻研究方向相反 [5][A5]。</li>
+    <li><b>族群外推：</b>研究多來自日本、瑞典、英國、法國、澳洲、以色列，尚缺台灣資料。</li>
+    <li><b>譫妄端缺直接研究：</b>天災、經濟壓力與反芻是否直接誘發譫妄，目前沒有專門研究，多由「環境與情緒誘發因子」間接推論。</li>
+  </ol>
+</section>
+
+<!-- ============ 08 測驗 ============ -->
+<section id="quiz">
+  <div class="section-label">08 · 自我測驗 <span class="en">Self-check</span></div>
+  <h2>五題快速檢視</h2>
+  <div id="quiz-box"></div>
+  <div class="score" id="score"></div>
+</section>
+
+<!-- ============ 相關頁面 ============ -->
+<section id="related">
+  <div class="section-label">相關頁面 <span class="en">Related Pages</span></div>
+  <h2>延伸閱讀</h2>
+  <div class="related">
+    <a href="delirium-prognosis_dementia.html">🌫️ 譫妄的預後與長期認知<small>譫妄發生之後，認知會走向哪裡</small></a>
+    <a href="dementia_reversible.html">🔄 可治療的類失智症<small>急性認知變化時要排除的可逆原因</small></a>
+    <a href="insomnia-nonbzd-pharmacotherapy_dementia.html">😴 慢性失眠的非苯二氮平類藥物<small>睡眠障礙的藥物實證</small></a>
+    <a href="bpsd_management.html">🧩 BPSD 管理<small>失智症精神行為症狀的處理</small></a>
+  </div>
+</section>
+
+<!-- ============ 參考文獻 ============ -->
+<section id="refs">
+  <div class="section-label">參考文獻 <span class="en">References</span></div>
+  <h2>Reference List</h2>
+
+  <div class="ref-sub">A. 原始整理引用文獻（編號沿用，已校正年份與卷期）</div>
+  <ul class="ref-list">
+    <li><span class="ref-num">[1]</span><span>Amster LE, Krauss HH. The relationship between life crises and mental deterioration in old age. <i>Int J Aging Hum Dev.</i> 1974;5(1):51-55. <span class="doi">DOI: 10.2190/JA32-3VFR-29X4-D3Q7</span></span></li>
+    <li><span class="ref-num">[2]</span><span>Ulsa MC, Zheng X, Li P, et al. Association of poor sleep burden in middle age and older adults with risk for delirium during hospitalization. <i>J Gerontol A Biol Sci Med Sci.</i> 2022;77(3):507-516. <span class="doi">DOI: 10.1093/gerona/glab272</span></span></li>
+    <li><span class="ref-num">[3]</span><span>FitzGerald JM, O'Regan N, Adamis D, et al. Sleep-wake cycle disturbances in elderly acute general medical inpatients: longitudinal relationship to delirium and dementia. <i>Alzheimers Dement (Amst).</i> 2017;7:61-68. <span class="doi">DOI: 10.1016/j.dadm.2016.12.013</span></span></li>
+    <li><span class="ref-num">[4]</span><span>Ouvrard C, Meillon C, Dartigues JF, Ávila-Funes JA, Amieva H. Psychosocioeconomic precariousness, cognitive decline and risk of developing dementia: a 25-year study. <i>Dement Geriatr Cogn Disord.</i> 2016;41(3-4):137-145. <span class="doi">DOI: 10.1159/000443790</span></span></li>
+    <li><span class="ref-num">[5]</span><span>Ravona-Springer R, Beeri MS, Goldbourt U. Repetitive thinking as a psychological cognitive style in midlife is associated with lower risk for dementia three decades later. <i>Dement Geriatr Cogn Disord.</i> 2009;28(6):513-520. <span class="doi">DOI: 10.1159/000257089</span></span></li>
+    <li><span class="ref-num">[6]</span><span>Hikichi H, Aida J, Kondo K, et al. Increased risk of dementia in the aftermath of the 2011 Great East Japan Earthquake and Tsunami. <i>Proc Natl Acad Sci U S A.</i> 2016;113(45):E6911-E6918. <span class="doi">DOI: 10.1073/pnas.1607793113</span></span></li>
+    <li><span class="ref-num">[7]</span><span>Nakamura K, Watanabe Y, Kitamura K, Kabasawa K, Someya T. Psychological distress as a risk factor for dementia after the 2004 Niigata-Chuetsu earthquake in Japan. <i>J Affect Disord.</i> 2019;259:121-127. <span class="doi">DOI: 10.1016/j.jad.2019.08.041</span></span></li>
+    <li><span class="ref-num">[8]</span><span>Inouye SK. Predisposing and precipitating factors for delirium in hospitalized older patients. <i>Dement Geriatr Cogn Disord.</i> 1999;10(5):393-400. <span class="doi">DOI: 10.1159/000017177</span></span></li>
+    <li><span class="ref-num">[9]</span><span>Santabárbara J, Lipnicki DM, Villagrasa B, Lobo E, Lopez-Anton R. Anxiety and risk of dementia: systematic review and meta-analysis of prospective cohort studies. <i>Maturitas.</i> 2019;119:14-20. <span class="doi">DOI: 10.1016/j.maturitas.2018.10.014</span></span></li>
+    <li><span class="ref-num">[10]</span><span>Suárez-González A, Rajagopalan J, Livingston G, Alladi S. The effect of COVID-19 isolation measures on the cognition and mental health of people living with dementia: a rapid systematic review of one year of quantitative evidence. <i>EClinicalMedicine.</i> 2021;39:101047. <span class="doi">DOI: 10.1016/j.eclinm.2021.101047</span></span></li>
+    <li><span class="ref-num">[11]</span><span>Giannouli V, Tsolaki M. Stressful life events, general cognitive performance, and financial capacity in healthy older adults and Alzheimer's disease patients. <i>Neuropsychiatr.</i> 2023;37(2):76-79. <span class="doi">DOI: 10.1007/s40211-022-00451-y</span></span></li>
+    <li><span class="ref-num">[12]</span><span>Shi L, Chen SJ, Ma MY, et al. Sleep disturbances increase the risk of dementia: a systematic review and meta-analysis. <i>Sleep Med Rev.</i> 2018;40:4-16. <span class="doi">DOI: 10.1016/j.smrv.2017.06.010</span></span></li>
+    <li><span class="ref-num">[13]</span><span>Anand A, MacLullich AM. Delirium in older adults. <i>Medicine (Abingdon).</i> 2024;52(11):671-676.（教學綜論） <span class="doi">DOI: 10.1016/j.mpmed.2024.08.004</span></span></li>
+    <li><span class="ref-num">[14]</span><span>Kiely KM, Anstey KJ, Butterworth P, et al. Testing age differences in the links between recent financial difficulties and cognitive deficits: longitudinal evidence from the PATH Through Life study. <i>J Gerontol B Psychol Sci Soc Sci.</i> 2021;76(10):1993-2002. <span class="doi">DOI: 10.1093/geronb/gbaa215</span></span></li>
+    <li><span class="ref-num">[15]</span><span>Eriksson S. Social and environmental contributants to delirium in the elderly. <i>Dement Geriatr Cogn Disord.</i> 1999;10(5):350-352. <span class="doi">DOI: 10.1159/000017169</span></span></li>
+    <li><span class="ref-num">[16]</span><span>Gerritsen L, Wang HX, Reynolds CA, Fratiglioni L, Gatz M, Pedersen NL. Influence of negative life events and widowhood on risk for dementia. <i>Am J Geriatr Psychiatry.</i> 2017;25(7):766-778. <span class="doi">DOI: 10.1016/j.jagp.2017.02.009</span></span></li>
+  </ul>
+
+  <div class="ref-sub">B. 本次補充文獻與共識</div>
+  <ul class="ref-list">
+    <li><span class="ref-num">[A1]</span><span>American Psychiatric Association. <i>Diagnostic and Statistical Manual of Mental Disorders, Fifth Edition, Text Revision (DSM-5-TR).</i> 2022.（譫妄診斷準則 E）</span></li>
+    <li><span class="ref-num">[A2]</span><span>Inouye SK, Charpentier PA. Precipitating factors for delirium in hospitalized elderly persons: predictive model and interrelationship with baseline vulnerability. <i>JAMA.</i> 1996;275(11):852-857.</span></li>
+    <li><span class="ref-num">[A3]</span><span>Günak MM, Billings J, Carratu E, et al. Post-traumatic stress disorder as a risk factor for dementia: systematic review and meta-analysis. <i>Br J Psychiatry.</i> 2020;217(5):600-608. <span class="doi">DOI: 10.1192/bjp.2020.150</span></span></li>
+    <li><span class="ref-num">[A4]</span><span>Sommerlad A, Ruegger J, Singh-Manoux A, Lewis G, Livingston G. Marriage and risk of dementia: systematic review and meta-analysis of observational studies. <i>J Neurol Neurosurg Psychiatry.</i> 2018;89(3):231-238. <span class="doi">DOI: 10.1136/jnnp-2017-316274</span></span></li>
+    <li><span class="ref-num">[A5]</span><span>Marchant NL, Lovland LR, Jones R, et al. Repetitive negative thinking is associated with amyloid, tau, and cognitive decline. <i>Alzheimers Dement.</i> 2020;16(7):1054-1064. <span class="doi">DOI: 10.1002/alz.12116</span></span></li>
+    <li><span class="ref-num">[A6]</span><span>Johansson L, Guo X, Waern M, et al. Midlife psychological stress and risk of dementia: a 35-year longitudinal population study. <i>Brain.</i> 2010;133(8):2217-2224. <span class="doi">DOI: 10.1093/brain/awq116</span></span></li>
+    <li><span class="ref-num">[A7]</span><span>Livingston G, Huntley J, Liu KY, et al. Dementia prevention, intervention, and care: 2024 report of the Lancet standing Commission. <i>Lancet.</i> 2024;404(10452):572-628. <span class="doi">DOI: 10.1016/S0140-6736(24)01296-0</span></span></li>
+    <li><span class="ref-num">[A8]</span><span>Goldberg TE, Chen C, Wang Y, et al. Association of delirium with long-term cognitive decline: a meta-analysis. <i>JAMA Neurol.</i> 2020;77(11):1373-1381. <span class="doi">DOI: 10.1001/jamaneurol.2020.2273</span></span></li>
+    <li><span class="ref-num">[A9]</span><span>Hshieh TT, Yue J, Oh E, et al. Effectiveness of multicomponent nonpharmacological delirium interventions: a meta-analysis. <i>JAMA Intern Med.</i> 2015;175(4):512-520.</span></li>
+    <li><span class="ref-num">[A10]</span><span>Spiegel DR, Smith J, Wade RR, et al. Transient global amnesia: current perspectives. <i>Neuropsychiatr Dis Treat.</i> 2017;13:2691-2703.</span></li>
+  </ul>
+  <p style="margin-top:16px;font-size:0.8rem;color:var(--text-faint);">「已查核」表示與原文摘要或可取得的全文一致；Eriksson 1999 [15] 為短篇評論，未逐字核對。教學前建議對關鍵數字再核對全文。</p>
+</section>
+
+<footer>
+  N-Teaching 神經科教學研究部 · 本頁面為住院醫師／專科護理師教學用整理資料，非臨床診斷依據 · <a href="index.html">返回首頁</a>
+</footer>
+
+<script>
+/* 自我測驗：要新增題目，複製一個 {...} 區塊即可；a 是正確選項的位置（從 0 開始） */
+var QUIZ = [
+  { q: "82 歲阿嬤在家中淹水後兩天出現日夜顛倒、時而清醒時而混亂。下列處理何者最恰當？",
+    opts: ["判斷為驚嚇所致，安撫即可", "以 4AT／CAM 篩檢，並找脫水、感染、斷藥等身體原因", "直接開立苯二氮平類助眠", "診斷為新發失智症"],
+    a: 1, why: "DSM-5-TR 要求譫妄有身體、物質或多重病因；災後常同時有脫水、斷藥、感染。心理壓力是疊加的誘發因子，不能取代病因檢查。" },
+  { q: "瑞典四世代合併研究中，負面生活事件與失智的關係是？",
+    opts: ["單一事件即可使風險加倍", "≥2 件事件約 2 倍，主要見於血管性失智", "主要增加阿茲海默症風險", "完全沒有關聯"],
+    a: 1, why: "單一事件無關；≥2 件 HR 2.00，血管性失智 3.10；阿茲海默症 HR 1.29 未達顯著。" },
+  { q: "下列哪一項在「譫妄誘發」與「失智風險」兩方面的證據都相對一致？",
+    opts: ["經濟壓力", "反芻思考", "睡眠障礙", "單一重大事件"],
+    a: 2, why: "睡眠剝奪是公認的譫妄誘發因子，長期睡眠負擔可預測住院譫妄；睡眠障礙也與失智風險上升相關。" },
+  { q: "長者突然反覆問同樣的問題、無法記住新事物，但意識清楚、無局部神經學徵候，發生在親人過世的消息之後，4 小時後逐漸恢復。最可能是？",
+    opts: ["暫時性全面失憶（TGA）", "低動型譫妄", "血管性失智", "急性中風"],
+    a: 0, why: "意識清楚的單純順向失憶、反覆問問題、24 小時內恢復，加上情緒誘因，符合 TGA 的典型表現。" },
+  { q: "關於「思慮憂愁會導致失智」，目前證據最合適的說法是？",
+    opts: ["已證實為失智的獨立病因", "結果矛盾：以色列研究呈保護性，負面反芻研究呈危險性", "與失智毫無關係", "已列入 Lancet 14 項可調整因子"],
+    a: 1, why: "Ravona-Springer 2009 顯示反覆思考者失智較少；Marchant 2020 則顯示重複性負面思考與認知下降、類澱粉蛋白與 tau 相關。Lancet 2024 列入的是憂鬱與社會孤立。" }
+];
+var answered = 0, correct = 0;
+(function build(){
+  var box = document.getElementById("quiz-box");
+  QUIZ.forEach(function(item, qi){
+    var d = document.createElement("div"); d.className = "q";
+    var h = document.createElement("h4"); h.textContent = (qi+1) + ". " + item.q; d.appendChild(h);
+    item.opts.forEach(function(o, oi){
+      var b = document.createElement("button"); b.className = "opt"; b.type = "button"; b.textContent = o;
+      b.onclick = function(){
+        if (d.classList.contains("done")) return;
+        d.classList.add("done"); answered++;
+        var btns = d.querySelectorAll(".opt");
+        btns[item.a].classList.add("right");
+        if (oi === item.a) { correct++; } else { b.classList.add("wrong"); }
+        document.getElementById("score").textContent = "目前答對 " + correct + " / " + answered + "（共 " + QUIZ.length + " 題）";
+      };
+      d.appendChild(b);
+    });
+    var w = document.createElement("div"); w.className = "why"; w.textContent = "解析：" + item.why; d.appendChild(w);
+    box.appendChild(d);
+  });
+})();
+</script>
+</body>
+</html>
