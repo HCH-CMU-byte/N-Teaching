@@ -301,7 +301,46 @@ def card_planned(pl, color):
          esc(pl.get("badge", "規劃中")), esc(pl.get("desc", "")))
 
 
+
+# ── 分類圖示：自繪的簡單線條 SVG（無版權問題，可自由使用與修改）──
+_ICO = '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">%s</svg>'
+CAT_SVG = {
+    "electro": _ICO % '<path d="M2 12h4l2.5-7 4 14 3-9 1.5 2H22"/>',
+    "ultrasound": _ICO % '<rect x="9" y="2.5" width="6" height="7" rx="2"/><path d="M12 9.5V12"/><path d="M6.5 14.5a7.5 7.5 0 0 0 11 0"/><path d="M3.5 18.5a12 12 0 0 0 17 0"/>',
+    "headache": _ICO % '<path d="M9 21v-4c-3-1.2-5-4-5-7a8 8 0 0 1 16 0c0 3-1 4-2 5v6"/><path d="M12 6.5v5M9.5 9h5"/>',
+    "dementia": _ICO % '<path d="M12 4.5V20"/><path d="M12 5a3 3 0 0 0-5-1 3 3 0 0 0-3 3.5A3 3 0 0 0 3.5 12 3 3 0 0 0 5 16.5 3 3 0 0 0 9 19a3 3 0 0 0 3 1"/><path d="M12 5a3 3 0 0 1 5-1 3 3 0 0 1 3 3.5A3 3 0 0 1 20.5 12 3 3 0 0 1 19 16.5 3 3 0 0 1 15 19a3 3 0 0 1-3 1"/>',
+    "epilepsy": _ICO % '<path d="M13 2 5 14h6l-1 8 8-12h-6z"/>',
+    "cerebrovascular": _ICO % '<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/><path d="M12 20v-7m0 2.5-3-2.5m3 0 3-2.5"/>',
+    "movement": _ICO % '<circle cx="13.5" cy="4.5" r="2"/><path d="m11 21 2-7-3.5-3 1.5-5.5M7 12l3-3 4.5 2 3.5 1.5M14.5 15 17 21"/>',
+    "neuromuscular": _ICO % '<circle cx="5.5" cy="12" r="2.5"/><path d="M8 12h4M12 12l4-6M12 12h5M12 12l4 6"/><circle cx="18" cy="5" r="1.7"/><circle cx="19" cy="12" r="1.7"/><circle cx="18" cy="19" r="1.7"/>',
+    "other": _ICO % '<path d="M4 4.5A1.5 1.5 0 0 1 5.500 3H19v15H5.5A1.500 1.500 0 0 0 4 19.500z"/><path d="M4 19.500A1.500 1.500 0 0 0 5.500 21H19v-3"/>',
+    "uncategorized": _ICO % '<path d="M3 6.500A1.500 1.500 0 0 1 4.500 5H9l2 2.500h8.500A1.500 1.500 0 0 1 21 9v9.500a1.500 1.500 0 0 1-1.500 1.500h-15A1.500 1.500 0 0 1 3 18.500z"/>',
+}
+CAT_COLORS = ["blue", "teal", "purple", "amber", "pink", "red", "green", "orange"]
+CAT_CSS = "".join(
+    ".section-label.lab-%(c)s .cat-ico{color:var(--%(c)s);background:color-mix(in srgb,var(--%(c)s) 14%%,transparent);border-color:color-mix(in srgb,var(--%(c)s) 40%%,transparent);}"
+    ".section-label.lab-%(c)s .cat-name{color:var(--%(c)s);}"
+    ".card-%(c)s::before{background:var(--%(c)s);}.card-%(c)s .card-category{color:var(--%(c)s);}"
+    ".card-%(c)s .card-icon{background:color-mix(in srgb,var(--%(c)s) 14%%,transparent);border-color:color-mix(in srgb,var(--%(c)s) 35%%,transparent);}"
+    ".card-%(c)s:hover{border-color:color-mix(in srgb,var(--%(c)s) 55%%,transparent);}\n" % {"c": c}
+    for c in CAT_COLORS)
+
 SEARCH_BLOCK = """<style>
+:root{--green:#39d353;--orange:#ff9f43;}
+/* 導覽列：新站名較長，允許換行並縮小間距 */
+nav{height:auto !important;min-height:54px;flex-wrap:wrap;row-gap:0;padding-top:4px;padding-bottom:4px;}
+.nav-logo{font-size:14px;margin-right:12px;}
+.nav-links{gap:0;}
+.nav-links > a,.nav-dropdown > a{padding:6px 9px !important;font-size:13.5px !important;}
+@media (max-width:900px){.nav-logo{width:100%;margin:4px 0 0;}}
+/* 分類辨識：區段標題圖示、卡片色條與圖示底色 */
+.section-label{margin-top:64px;}
+.section-label .cat-ico{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:12px;border:1px solid var(--border2);flex:none;}
+.section-label .cat-name{font-family:"Noto Serif TC",serif;font-size:19px;font-weight:700;letter-spacing:.02em;text-transform:none;color:var(--text);white-space:normal;}
+.section-label .cat-count{font-size:11.5px;letter-spacing:.08em;color:var(--text3);border:1px solid var(--border);border-radius:99px;padding:2px 10px;}
+.topic-card::before{opacity:.9;}
+.card-icon{display:inline-flex !important;align-items:center;justify-content:center;width:50px;height:50px;border-radius:12px;font-size:26px !important;border:1px solid var(--border2);background:var(--bg3);}
+__CATCSS__
 html{scroll-behavior:smooth;}
 .nt-section .section-label{scroll-margin-top:76px;}
 .nt-search{max-width:880px;margin:36px auto 0;padding:0 24px;}
@@ -378,18 +417,21 @@ def build_nav(cats, live_by, planned_by):
 def build_sections(cats, live_by, planned_by, uncategorized):
     blocks = []
 
-    def section(key, label, cards):
-        blocks.append('<div class="nt-section">\n<div class="section-label" id="cat-%s"><span>%s</span></div>\n'
-                      '<div class="card-grid">\n%s\n</div>\n</div>' % (key, esc(label), "\n\n".join(cards)))
+    def section(key, label, cards, color="blue"):
+        n = sum(1 for c in cards if "coming-soon" not in c)
+        blocks.append('<div class="nt-section">\n<div class="section-label lab-%s" id="cat-%s"><span class="cat-ico">%s</span>'
+                      '<span class="cat-name">%s</span><span class="cat-count">%d 頁</span></div>\n'
+                      '<div class="card-grid">\n%s\n</div>\n</div>'
+                      % (color or "blue", key, CAT_SVG.get(key, CAT_SVG["other"]), esc(label), n, "\n\n".join(cards)))
 
     for c in cats:
         cards = [card_live(p, c["color"], "") for p in live_by.get(c["key"], [])]
         cards += [card_planned(p, p.get("color") or c["color"]) for p in planned_by.get(c["key"], [])]
         if cards:
-            section(c["key"], c["label"], cards)
+            section(c["key"], c["label"], cards, c["color"])
     if uncategorized:
-        section("uncategorized", UNCATEGORIZED_LABEL, [card_live(p, "", "") for p in uncategorized])
-    return SEARCH_BLOCK + "\n" + "\n".join(blocks) + "\n" + SEARCH_JS.replace("__MAX__", str(NAV_MAX_ITEMS))
+        section("uncategorized", UNCATEGORIZED_LABEL, [card_live(p, "", "") for p in uncategorized], "amber")
+    return SEARCH_BLOCK.replace("__CATCSS__", CAT_CSS) + "\n" + "\n".join(blocks) + "\n" + SEARCH_JS.replace("__MAX__", str(NAV_MAX_ITEMS))
 
 
 def replace_block(text, start, end, new):
