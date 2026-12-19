@@ -40,7 +40,7 @@
   {
     "key": "epilepsy",
     "label": "癲癇症 · Epilepsy",
-    "color": "blue",
+    "color": "orange",
     "nav": "癲癇",
     "planned_only": false
   },
@@ -69,7 +69,7 @@
   {
     "key": "neuromuscular",
     "label": "神經肌肉疾病 · Neuromuscular Disease",
-    "color": "teal",
+    "color": "green",
     "nav": "神經肌肉",
     "aliases": [
       "nm",
