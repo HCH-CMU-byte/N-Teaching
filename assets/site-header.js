@@ -1,5 +1,5 @@
 /* ============================================================
-   HCH Neurology Learning with AI 統一頁首（自動產生，請勿手動修改）
+   HCH-FYH Neurology 統一頁首（自動產生，請勿手動修改）
    - 來源範本：scripts/site-header.template.js
    - 產生程式：scripts/build_index.py（每次上傳頁面後由 GitHub Actions 自動重新產生）
    - 每個教學頁面只需要在 <body> 開頭放一行：
@@ -96,7 +96,7 @@
   /* ---------- 導覽列內容 ---------- */
   function build() {
     var html = '<div class="nt-in">' +
-      '<a class="nt-logo" href="' + esc(url('index.html')) + '">⬡ HCH Neurology Learning with AI</a>' +
+      '<a class="nt-logo" href="' + esc(url('index.html')) + '">⬡ HCH-FYH Neurology</a>' +
       '<button class="nt-burger" type="button" aria-label="開啟選單" aria-expanded="false">☰</button>' +
       '<div class="nt-links" role="navigation" aria-label="站台導覽">' +
       '<div class="nt-item"><a class="nt-top" href="' + esc(url('index.html')) + '">首頁</a></div>';
