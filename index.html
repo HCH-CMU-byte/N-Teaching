@@ -449,6 +449,29 @@ footer a  { color: var(--blue); text-decoration: none; font-size: 12px; }
      ══════════════════════════════════════════════════ -->
 <!-- NT:SECTIONS:START -->
 <style>
+:root{--green:#39d353;--orange:#ff9f43;}
+/* 導覽列：新站名較長，允許換行並縮小間距 */
+nav{height:auto !important;min-height:54px;flex-wrap:wrap;row-gap:0;padding-top:4px;padding-bottom:4px;}
+.nav-logo{font-size:14px;margin-right:12px;}
+.nav-links{gap:0;}
+.nav-links > a,.nav-dropdown > a{padding:6px 9px !important;font-size:13.5px !important;}
+@media (max-width:900px){.nav-logo{width:100%;margin:4px 0 0;}}
+/* 分類辨識：區段標題圖示、卡片色條與圖示底色 */
+.section-label{margin-top:64px;}
+.section-label .cat-ico{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:12px;border:1px solid var(--border2);flex:none;}
+.section-label .cat-name{font-family:"Noto Serif TC",serif;font-size:19px;font-weight:700;letter-spacing:.02em;text-transform:none;color:var(--text);white-space:normal;}
+.section-label .cat-count{font-size:11.5px;letter-spacing:.08em;color:var(--text3);border:1px solid var(--border);border-radius:99px;padding:2px 10px;}
+.topic-card::before{opacity:.9;}
+.card-icon{display:inline-flex !important;align-items:center;justify-content:center;width:50px;height:50px;border-radius:12px;font-size:26px !important;border:1px solid var(--border2);background:var(--bg3);}
+.section-label.lab-blue .cat-ico{color:var(--blue);background:color-mix(in srgb,var(--blue) 14%,transparent);border-color:color-mix(in srgb,var(--blue) 40%,transparent);}.section-label.lab-blue .cat-name{color:var(--blue);}.card-blue::before{background:var(--blue);}.card-blue .card-category{color:var(--blue);}.card-blue .card-icon{background:color-mix(in srgb,var(--blue) 14%,transparent);border-color:color-mix(in srgb,var(--blue) 35%,transparent);}.card-blue:hover{border-color:color-mix(in srgb,var(--blue) 55%,transparent);}
+.section-label.lab-teal .cat-ico{color:var(--teal);background:color-mix(in srgb,var(--teal) 14%,transparent);border-color:color-mix(in srgb,var(--teal) 40%,transparent);}.section-label.lab-teal .cat-name{color:var(--teal);}.card-teal::before{background:var(--teal);}.card-teal .card-category{color:var(--teal);}.card-teal .card-icon{background:color-mix(in srgb,var(--teal) 14%,transparent);border-color:color-mix(in srgb,var(--teal) 35%,transparent);}.card-teal:hover{border-color:color-mix(in srgb,var(--teal) 55%,transparent);}
+.section-label.lab-purple .cat-ico{color:var(--purple);background:color-mix(in srgb,var(--purple) 14%,transparent);border-color:color-mix(in srgb,var(--purple) 40%,transparent);}.section-label.lab-purple .cat-name{color:var(--purple);}.card-purple::before{background:var(--purple);}.card-purple .card-category{color:var(--purple);}.card-purple .card-icon{background:color-mix(in srgb,var(--purple) 14%,transparent);border-color:color-mix(in srgb,var(--purple) 35%,transparent);}.card-purple:hover{border-color:color-mix(in srgb,var(--purple) 55%,transparent);}
+.section-label.lab-amber .cat-ico{color:var(--amber);background:color-mix(in srgb,var(--amber) 14%,transparent);border-color:color-mix(in srgb,var(--amber) 40%,transparent);}.section-label.lab-amber .cat-name{color:var(--amber);}.card-amber::before{background:var(--amber);}.card-amber .card-category{color:var(--amber);}.card-amber .card-icon{background:color-mix(in srgb,var(--amber) 14%,transparent);border-color:color-mix(in srgb,var(--amber) 35%,transparent);}.card-amber:hover{border-color:color-mix(in srgb,var(--amber) 55%,transparent);}
+.section-label.lab-pink .cat-ico{color:var(--pink);background:color-mix(in srgb,var(--pink) 14%,transparent);border-color:color-mix(in srgb,var(--pink) 40%,transparent);}.section-label.lab-pink .cat-name{color:var(--pink);}.card-pink::before{background:var(--pink);}.card-pink .card-category{color:var(--pink);}.card-pink .card-icon{background:color-mix(in srgb,var(--pink) 14%,transparent);border-color:color-mix(in srgb,var(--pink) 35%,transparent);}.card-pink:hover{border-color:color-mix(in srgb,var(--pink) 55%,transparent);}
+.section-label.lab-red .cat-ico{color:var(--red);background:color-mix(in srgb,var(--red) 14%,transparent);border-color:color-mix(in srgb,var(--red) 40%,transparent);}.section-label.lab-red .cat-name{color:var(--red);}.card-red::before{background:var(--red);}.card-red .card-category{color:var(--red);}.card-red .card-icon{background:color-mix(in srgb,var(--red) 14%,transparent);border-color:color-mix(in srgb,var(--red) 35%,transparent);}.card-red:hover{border-color:color-mix(in srgb,var(--red) 55%,transparent);}
+.section-label.lab-green .cat-ico{color:var(--green);background:color-mix(in srgb,var(--green) 14%,transparent);border-color:color-mix(in srgb,var(--green) 40%,transparent);}.section-label.lab-green .cat-name{color:var(--green);}.card-green::before{background:var(--green);}.card-green .card-category{color:var(--green);}.card-green .card-icon{background:color-mix(in srgb,var(--green) 14%,transparent);border-color:color-mix(in srgb,var(--green) 35%,transparent);}.card-green:hover{border-color:color-mix(in srgb,var(--green) 55%,transparent);}
+.section-label.lab-orange .cat-ico{color:var(--orange);background:color-mix(in srgb,var(--orange) 14%,transparent);border-color:color-mix(in srgb,var(--orange) 40%,transparent);}.section-label.lab-orange .cat-name{color:var(--orange);}.card-orange::before{background:var(--orange);}.card-orange .card-category{color:var(--orange);}.card-orange .card-icon{background:color-mix(in srgb,var(--orange) 14%,transparent);border-color:color-mix(in srgb,var(--orange) 35%,transparent);}.card-orange:hover{border-color:color-mix(in srgb,var(--orange) 55%,transparent);}
+
 html{scroll-behavior:smooth;}
 .nt-section .section-label{scroll-margin-top:76px;}
 .nt-search{max-width:880px;margin:36px auto 0;padding:0 24px;}
@@ -460,7 +483,7 @@ html{scroll-behavior:smooth;}
 <div class="nt-search"><input id="ntSearch" type="search" placeholder="搜尋標題、摘要或關鍵字（例如：PET、BPSD、癲癇）" aria-label="搜尋教學頁面"></div>
 <div class="nt-empty" id="ntEmpty">找不到符合的頁面，換個關鍵字試試。</div>
 <div class="nt-section">
-<div class="section-label" id="cat-electro"><span>電生理 · Electrodiagnostics</span></div>
+<div class="section-label lab-blue" id="cat-electro"><span class="cat-ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h4l2.5-7 4 14 3-9 1.5 2H22"/></svg></span><span class="cat-name">電生理 · Electrodiagnostics</span><span class="cat-count">1 頁</span></div>
 <div class="card-grid">
 <a class="topic-card card-blue" href="ncs.html" data-text="神經傳導檢查判讀 系統性學習 NCS / EMG 判讀，含互動波形模擬器、14 個臨床病例， 以及常見神經病變鑑別診斷。 NCS / EMG NCS EMG 多發性神經病變 單神經病變" title="最後更新：2026-06-28">
 <span class="card-icon">⚡</span>
@@ -473,7 +496,7 @@ html{scroll-behavior:smooth;}
 </div>
 </div>
 <div class="nt-section">
-<div class="section-label" id="cat-ultrasound"><span>血管 · 神經超音波 · Ultrasound</span></div>
+<div class="section-label lab-teal" id="cat-ultrasound"><span class="cat-ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="7" rx="2"/><path d="M12 9.5V12"/><path d="M6.5 14.5a7.5 7.5 0 0 0 11 0"/><path d="M3.5 18.5a12 12 0 0 0 17 0"/></svg></span><span class="cat-name">血管 · 神經超音波 · Ultrasound</span><span class="cat-count">1 頁</span></div>
 <div class="card-grid">
 <a class="topic-card card-teal" href="neuro-ultrasound.html" data-text="神經超音波檢查 頸動脈與顱內血管超音波教學，含 Doppler 物理模擬器、 波形辨識與五個臨床病例。 Vascular Ultrasound 頸動脈 TCD Doppler 狹窄評估" title="最後更新：2026-06-29">
 <span class="card-icon">🔊</span>
@@ -486,7 +509,7 @@ html{scroll-behavior:smooth;}
 </div>
 </div>
 <div class="nt-section">
-<div class="section-label" id="cat-headache"><span>頭痛 · Headache Medicine</span></div>
+<div class="section-label lab-purple" id="cat-headache"><span class="cat-ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21v-4c-3-1.2-5-4-5-7a8 8 0 0 1 16 0c0 3-1 4-2 5v6"/><path d="M12 6.5v5M9.5 9h5"/></svg></span><span class="cat-name">頭痛 · Headache Medicine</span><span class="cat-count">3 頁</span></div>
 <div class="card-grid">
 <a class="topic-card card-purple" href="migraine_headache.html" data-text="偏頭痛治療近五年進展 CGRP 單株抗體、gepants、ditans 及保健品證據， 依台灣頭痛學會與 AHS 2024 共識整理。 Migraine" title="最後更新：2026-06-29">
 <span class="card-icon">💊</span>
@@ -514,7 +537,7 @@ html{scroll-behavior:smooth;}
 </div>
 </div>
 <div class="nt-section">
-<div class="section-label" id="cat-dementia"><span>失智症 · Dementia</span></div>
+<div class="section-label lab-amber" id="cat-dementia"><span class="cat-ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5V20"/><path d="M12 5a3 3 0 0 0-5-1 3 3 0 0 0-3 3.5A3 3 0 0 0 3.5 12 3 3 0 0 0 5 16.5 3 3 0 0 0 9 19a3 3 0 0 0 3 1"/><path d="M12 5a3 3 0 0 1 5-1 3 3 0 0 1 3 3.5A3 3 0 0 1 20.5 12 3 3 0 0 1 19 16.5 3 3 0 0 1 15 19a3 3 0 0 1-3 1"/></svg></span><span class="cat-name">失智症 · Dementia</span><span class="cat-count">14 頁</span></div>
 <div class="card-grid">
 <a class="topic-card card-amber" href="dementia.html" data-text="失智症總覽 阿茲海默症、血管型失智症等常見類型的診斷架構與 整體臨床評估流程整理。 Dementia" title="最後更新：2026-07-30">
 <span class="card-icon">🔬</span>
@@ -640,7 +663,7 @@ html{scroll-behavior:smooth;}
 </div>
 </div>
 <div class="nt-section">
-<div class="section-label" id="cat-epilepsy"><span>癲癇症 · Epilepsy</span></div>
+<div class="section-label lab-orange" id="cat-epilepsy"><span class="cat-ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 5 14h6l-1 8 8-12h-6z"/></svg></span><span class="cat-name">癲癇症 · Epilepsy</span><span class="cat-count">4 頁</span></div>
 <div class="card-grid">
 <a class="topic-card card-orange" href="epilepsy_psychiatry.html" data-text="癲癇與精神疾病 非癲癇性發作（NES）鑑別、周發性精神症狀， 以及 15 種 ASM 精神科副作用整理。 Epilepsy EEG ASM 副作用" title="最後更新：2026-07-04">
 <span class="card-icon">🧠</span>
@@ -679,7 +702,7 @@ html{scroll-behavior:smooth;}
 </div>
 </div>
 <div class="nt-section">
-<div class="section-label" id="cat-cerebrovascular"><span>腦血管疾病 · Cerebrovascular Disease</span></div>
+<div class="section-label lab-red" id="cat-cerebrovascular"><span class="cat-ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/><path d="M12 20v-7m0 2.5-3-2.5m3 0 3-2.5"/></svg></span><span class="cat-name">腦血管疾病 · Cerebrovascular Disease</span><span class="cat-count">6 頁</span></div>
 <div class="card-grid">
 <a class="topic-card card-red" href="stroke_progression.html" data-text="惡化型腦中風／早期神經惡化（END） 惡化機轉、危險因子，以及近五年（2019–2025）ARAMIS、大核心取栓、 ENCHANTED2/MT、PCSK9 抑制劑等關鍵試驗實證回顧，附查核與更正說明。 Cerebrovascular END 實證查核" title="最後更新：2026-08-06">
 <span class="card-icon">🩸</span>
@@ -734,7 +757,7 @@ html{scroll-behavior:smooth;}
 </div>
 </div>
 <div class="nt-section">
-<div class="section-label" id="cat-movement"><span>動作障礙疾病 · Movement Disorders</span></div>
+<div class="section-label lab-pink" id="cat-movement"><span class="cat-ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="4.5" r="2"/><path d="m11 21 2-7-3.5-3 1.5-5.5M7 12l3-3 4.5 2 3.5 1.5M14.5 15 17 21"/></svg></span><span class="cat-name">動作障礙疾病 · Movement Disorders</span><span class="cat-count">5 頁</span></div>
 <div class="card-grid">
 <a class="topic-card card-pink" href="movement_medication.html" data-text="帕金森病用藥實證指南 整合 AAN 2021 指引、網絡統合分析與左旋多巴等效劑量（LED），依 YOPD、晚發型與非典型巴金森綜合症分層用藥。 Parkinson&#x27;s Disease 帕金森 LED 用藥策略" title="最後更新：2026-10-20">
 <span class="card-icon">💊</span>
@@ -781,7 +804,7 @@ html{scroll-behavior:smooth;}
 </div>
 </div>
 <div class="nt-section">
-<div class="section-label" id="cat-neuromuscular"><span>神經肌肉疾病 · Neuromuscular Disease</span></div>
+<div class="section-label lab-green" id="cat-neuromuscular"><span class="cat-ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="12" r="2.5"/><path d="M8 12h4M12 12l4-6M12 12h5M12 12l4 6"/><circle cx="18" cy="5" r="1.7"/><circle cx="19" cy="12" r="1.7"/><circle cx="18" cy="19" r="1.7"/></svg></span><span class="cat-name">神經肌肉疾病 · Neuromuscular Disease</span><span class="cat-count">10 頁</span></div>
 <div class="card-grid">
 <a class="topic-card card-green" href="myasthenic-crisis.html" data-text="肌無力危象治療流程（2026 實證更新） 依時間線整合管理肌無力危象，標示各項處置的實證等級與近期變動。 Myasthenia Gravis 肌無力危象 IVIG 血漿置換" title="最後更新：2026-10-20">
 <span class="card-icon">⚡</span>
@@ -873,7 +896,7 @@ html{scroll-behavior:smooth;}
 </div>
 </div>
 <div class="nt-section">
-<div class="section-label" id="cat-other"><span>其他教材 · Other Resources</span></div>
+<div class="section-label lab-blue" id="cat-other"><span class="cat-ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.5A1.5 1.5 0 0 1 5.500 3H19v15H5.5A1.500 1.500 0 0 0 4 19.500z"/><path d="M4 19.500A1.500 1.500 0 0 0 5.500 21H19v-3"/></svg></span><span class="cat-name">其他教材 · Other Resources</span><span class="cat-count">1 頁</span></div>
 <div class="card-grid">
 <a class="topic-card card-blue" href="LR_teaching.html" data-text="臨床概似比推理教材 以貝氏定理把驗前機率與概似比更新為驗後機率，含 JAMA Rational Clinical Examination 四個案例。 Clinical Reasoning 概似比 貝氏 JAMA RCE" title="最後更新：2026-07-11">
 <span class="card-icon">📐</span>
@@ -886,7 +909,7 @@ html{scroll-behavior:smooth;}
 </div>
 </div>
 <div class="nt-section">
-<div class="section-label" id="cat-uncategorized"><span>未分類 · Uncategorized</span></div>
+<div class="section-label lab-amber" id="cat-uncategorized"><span class="cat-ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.500A1.500 1.500 0 0 1 4.500 5H9l2 2.500h8.500A1.500 1.500 0 0 1 21 9v9.500a1.500 1.500 0 0 1-1.500 1.500h-15A1.500 1.500 0 0 1 3 18.500z"/></svg></span><span class="cat-name">未分類 · Uncategorized</span><span class="cat-count">1 頁</span></div>
 <div class="card-grid">
 <a class="topic-card" href="geriatric-nocturia-lut-dementia.html" data-text="老年人夜尿與頻尿的跨專科評估與處置：泌尿科、神經科、老人醫學的實證整合 本頁保留原文的章節結構（一至七）與兩張附表，在各節以標籤標示查核結果與補充。核心訊息：夜尿在老人幾乎從不單一原因；排尿日記加餘尿、共病與用藥檢視，是三科共用的評估平台；同一症狀在不同共病下，首選處置與安全監測都不同。 " title="最後更新：2026-12-19">
 <span class="card-icon">📄</span>
