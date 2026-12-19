@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="nt:category" content="neuromuscular">
+<meta name="nt:label" content="Neuromodulation">
+<meta name="nt:icon" content="⚡">
+<meta name="nt:summary" content="周邊神經病變的神經調控與介入治療：rTMS、TENS、射頻、神經阻斷、脊髓電刺激、背根神經節刺激與周邊神經刺激的適應症、證據強度與併發症，並區分含藥與無藥。">
+<meta name="nt:tags" content="神經調控, 脊髓電刺激, rTMS, 射頻">
+<meta name="nt:order" content="7">
+<meta name="nt:updated" content="2026-11-18">
+<title>周邊神經病變的神經調控與介入治療｜HCH-FYH Neurology</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700;900&family=Noto+Sans+TC:wght@400;500;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* 色票：與首頁（index.html）同一組深色色票 */
+:root{
+  --bg:#0d1117; --bg-card:#161b22; --bg-hover:#1c2128;
+  --border:rgba(255,255,255,.10); --border-strong:rgba(255,255,255,.20);
+  --text:#e6edf3; --dim:#8b949e; --faint:#6e7681;
+  --amber:#e3b341; --blue:#58a6ff; --green:#39d353; --red:#f0616f; --purple:#bc8cff; --teal:#2dd4bf;
+  --amber-bg:rgba(227,179,65,.10); --blue-bg:rgba(88,166,255,.10); --green-bg:rgba(57,211,83,.10);
+  --red-bg:rgba(240,97,111,.10); --purple-bg:rgba(188,140,255,.10); --teal-bg:rgba(45,212,191,.10);
+  --serif:'Noto Serif TC',serif; --sans:'Noto Sans TC',sans-serif; --mono:'IBM Plex Mono',monospace;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth; scroll-padding-top:64px;}
+body{margin:0; background:var(--bg); color:var(--text); font-family:var(--sans); line-height:1.75; -webkit-font-smoothing:antialiased;}
+a{color:var(--blue);}
+.wrap{max-width:920px; margin:0 auto; padding:0 24px;}
+.wide{max-width:1100px; margin:0 auto; padding:0 24px;}
+
+.topnav{position:sticky; top:0; z-index:100; background:rgba(13,17,23,.94); backdrop-filter:blur(8px); border-bottom:1px solid var(--border); padding:8px 28px;}
+.topnav .links{display:flex; gap:2px; max-width:1100px; margin:0 auto; overflow-x:auto; scrollbar-width:none;}
+.topnav a{color:var(--dim); text-decoration:none; font-size:.84rem; padding:6px 12px; border-radius:6px; white-space:nowrap;}
+.topnav a:hover{background:var(--bg-hover); color:var(--text);}
+
+.hero{padding:64px 24px 44px; border-bottom:1px solid var(--border); background:radial-gradient(900px 300px at 10% -10%, rgba(45,212,191,.12), transparent 60%), radial-gradient(700px 260px at 100% 0, rgba(188,140,255,.10), transparent 60%);}
+.hero-in{max-width:920px; margin:0 auto;}
+.eyebrow{font-family:var(--mono); font-size:.76rem; letter-spacing:.1em; text-transform:uppercase; color:var(--teal); display:flex; align-items:center; gap:10px; margin-bottom:16px;}
+.eyebrow::before{content:""; width:26px; height:1px; background:var(--teal);}
+.hero h1{font-family:var(--serif); font-weight:900; font-size:clamp(1.6rem,4vw,2.4rem); line-height:1.38; margin:0 0 16px;}
+.hero p.lede{color:var(--dim); font-size:1.02rem; max-width:68ch; margin:0 0 26px;}
+.stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:14px;}
+.stat{background:var(--bg-card); border:1px solid var(--border); border-radius:12px; padding:16px 18px;}
+.stat b{display:block; font-family:var(--mono); font-size:1.5rem; font-weight:600; line-height:1.2;}
+.stat span{font-size:.82rem; color:var(--dim);}
+
+section.block{padding:54px 0; border-bottom:1px solid var(--border);}
+.label{font-family:var(--mono); font-size:.76rem; letter-spacing:.08em; text-transform:uppercase; color:var(--teal); margin-bottom:10px; display:flex; gap:10px; align-items:center;}
+.label .n{background:var(--teal-bg); color:var(--teal); border:1px solid rgba(45,212,191,.3); border-radius:6px; padding:1px 8px;}
+h2{font-family:var(--serif); font-size:clamp(1.3rem,2.6vw,1.8rem); margin:0 0 10px; font-weight:800;}
+h3{font-family:var(--serif); font-size:1.15rem; margin:34px 0 10px;}
+p.intro{color:var(--dim); max-width:72ch; margin:0 0 26px;}
+p{margin:0 0 12px;} ul{padding-left:20px; margin:6px 0 12px;} li{margin-bottom:4px;}
+
+.grid{display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(260px,1fr));}
+.card{background:var(--bg-card); border:1px solid var(--border); border-radius:12px; padding:20px; border-top:3px solid var(--c,var(--blue));}
+.card h4{margin:0 0 8px; font-family:var(--serif); font-size:1.02rem; line-height:1.5;}
+.card p,.card li{font-size:.9rem; color:var(--dim);} .card p:last-child{margin-bottom:0;}
+.card .foot{margin-top:12px; padding-top:10px; border-top:1px dashed var(--border); font-family:var(--mono); font-size:.72rem; color:var(--faint); display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;}
+.c-blue{--c:var(--blue);} .c-amber{--c:var(--amber);} .c-green{--c:var(--green);} .c-red{--c:var(--red);} .c-purple{--c:var(--purple);} .c-teal{--c:var(--teal);}
+.badge{display:inline-block; font-family:var(--mono); font-size:.68rem; font-weight:600; padding:2px 9px; border-radius:999px; white-space:nowrap;}
+.g-a{background:var(--green-bg); color:var(--green); border:1px solid rgba(57,211,83,.3);}
+.g-b{background:var(--amber-bg); color:var(--amber); border:1px solid rgba(227,179,65,.3);}
+.g-c{background:var(--red-bg); color:var(--red); border:1px solid rgba(240,97,111,.3);}
+.callout{border-radius:12px; padding:16px 18px; margin:18px 0; font-size:.92rem; border:1px solid var(--border); background:var(--bg-card);}
+.callout h5{margin:0 0 6px; font-size:.92rem;} .callout p:last-child{margin:0;} .callout ul{margin-bottom:0;}
+.callout.red{background:var(--red-bg); border-color:rgba(240,97,111,.3);}
+.callout.amber{background:var(--amber-bg); border-color:rgba(227,179,65,.3);}
+.callout.green{background:var(--green-bg); border-color:rgba(57,211,83,.3);}
+.callout.blue{background:var(--blue-bg); border-color:rgba(88,166,255,.3);}
+
+.check{background:#0a0e13; border:1px solid var(--border-strong); border-radius:16px; padding:22px 24px 8px;}
+.check h3{margin:0 0 6px;} .check .sub{color:var(--dim); font-size:.88rem; margin:0 0 16px;}
+.row{font-family:var(--mono); font-size:.82rem; line-height:1.85; border-top:1px solid var(--border); padding:14px 0;}
+.row div{display:flex; gap:10px; padding:2px 0;} .row .m{flex-shrink:0; width:14px;}
+.row .old{color:var(--faint);} .row .old .t{text-decoration:line-through; text-decoration-color:rgba(240,97,111,.6);} .row .old .m{color:var(--red);}
+.row .new{color:#d3ecdc;} .row .new .m{color:var(--green);}
+.row .src{color:var(--faint); font-size:.74rem; padding-left:24px;}
+details.fold{border-top:1px solid var(--border); padding:12px 0; font-size:.88rem;}
+details.fold summary{cursor:pointer; font-weight:600;} details.fold ul{color:var(--dim); font-size:.86rem;}
+
+.tw{overflow-x:auto; border:1px solid var(--border); border-radius:12px; background:var(--bg-card);}
+table{width:100%; border-collapse:collapse; font-size:.86rem; min-width:700px;}
+th,td{padding:11px 14px; border-bottom:1px solid var(--border); text-align:left; vertical-align:top;}
+th{font-family:var(--mono); font-size:.72rem; text-transform:uppercase; letter-spacing:.05em; color:var(--faint); background:rgba(255,255,255,.02);}
+tr:last-child td{border-bottom:none;} td{color:var(--dim);} td:first-child{color:var(--text); font-weight:500;}
+
+/* 分類矩陣 */
+.mx td.cell{vertical-align:top; font-size:.84rem;} .mx td.cell ul{margin:0; padding-left:16px;} .mx td.cell li{margin-bottom:2px;}
+.mx th.col-d{color:var(--purple);} .mx th.col-n{color:var(--teal);}
+.mx td.d{background:rgba(188,140,255,.05);} .mx td.n{background:rgba(45,212,191,.05);}
+
+/* 病因分頁 */
+.tabs{display:flex; flex-wrap:wrap; gap:8px; margin:6px 0 16px;}
+.tab{font-family:var(--sans); font-size:.88rem; color:var(--dim); background:var(--bg-card); border:1px solid var(--border); border-radius:10px; padding:9px 15px; cursor:pointer;}
+.tab:hover{border-color:var(--teal);} .tab[aria-selected="true"]{color:var(--text); border-color:var(--teal); background:var(--teal-bg);}
+.panel{display:none; background:var(--bg-card); border:1px solid var(--border-strong); border-radius:16px; padding:22px;} .panel.show{display:block;}
+.panel h3{margin:0 0 6px;} .panel .lead{color:var(--dim); font-size:.92rem; margin-bottom:14px;}
+.lanes{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; margin:12px 0;}
+.lane{background:var(--bg); border:1px solid var(--border); border-radius:12px; padding:14px 16px; border-top:3px solid var(--lc,var(--blue));}
+.lane h6{margin:0 0 8px; font-family:var(--mono); font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; color:var(--lc,var(--blue));}
+.lane ul{margin:0; padding-left:0; list-style:none;} .lane li{font-size:.85rem; color:var(--dim); margin-bottom:8px; padding-left:0;}
+.lane li b{color:var(--text);} .lane li .badge{margin-left:6px;} .lane li .r{color:var(--faint); font-family:var(--mono); font-size:.72rem;}
+.l-core{--lc:var(--green);} .l-drug{--lc:var(--purple);} .l-non{--lc:var(--teal);} .l-inv{--lc:var(--blue);} .l-invd{--lc:var(--amber);}
+.cautions{background:var(--red-bg); border:1px solid rgba(240,97,111,.3); border-radius:12px; padding:12px 16px; font-size:.86rem; color:var(--dim); margin-top:12px;}
+.cautions b{color:var(--text);} .cautions ul{margin:4px 0 0;}
+
+.qcard{background:var(--bg-card); border:1px solid var(--border); border-radius:14px; padding:20px; margin-bottom:14px;}
+.qcard h5{margin:0 0 12px; font-size:.97rem; font-weight:500; line-height:1.65;} .qcard h5 span{font-family:var(--mono); color:var(--teal); margin-right:8px;}
+.qopt{display:block; width:100%; text-align:left; font-family:var(--sans); font-size:.9rem; color:var(--text); background:var(--bg); border:1px solid var(--border); border-radius:10px; padding:10px 14px; margin-bottom:8px; cursor:pointer;}
+.qopt:hover{border-color:var(--teal);} .qopt.ok{border-color:var(--green); background:var(--green-bg);} .qopt.no{border-color:var(--red); background:var(--red-bg);}
+.exp{display:none; margin-top:10px; font-size:.88rem; color:var(--dim); border-left:3px solid var(--green); padding:8px 14px; background:var(--bg);} .qcard.done .exp{display:block;}
+.score{font-family:var(--mono); font-size:.85rem; color:var(--dim);}
+
+ol.refs{list-style:none; counter-reset:r; padding:0; font-size:.84rem; color:var(--dim);}
+ol.refs li{counter-increment:r; position:relative; padding:9px 0 9px 38px; border-bottom:1px dashed var(--border);}
+ol.refs li::before{content:"["counter(r)"]"; position:absolute; left:0; font-family:var(--mono); color:var(--teal); font-size:.78rem;}
+.st{font-family:var(--mono); font-size:.64rem; margin-left:8px; padding:1px 7px; border-radius:999px;}
+.st.v{background:var(--green-bg); color:var(--green);} .st.u{background:var(--amber-bg); color:var(--amber);}
+
+footer{padding:34px 24px; color:var(--faint); font-size:.85rem; border-top:1px solid var(--border);}
+footer .wrap{display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;}
+:focus-visible{outline:3px solid var(--teal); outline-offset:2px;}
+@media (prefers-reduced-motion:reduce){*{transition:none !important; scroll-behavior:auto !important;}}
+@media print{.topnav{display:none;} .panel{display:block !important; page-break-inside:avoid;}}
+.linkbar{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 22px;}
+.linkbar a{font-size:.84rem; text-decoration:none; color:var(--dim); background:var(--bg-card); border:1px solid var(--border); border-radius:999px; padding:6px 14px;}
+.linkbar a:hover{border-color:var(--teal); color:var(--text);} .linkbar a.cur{border-color:var(--teal); color:var(--teal); background:var(--teal-bg);}
+.tool{background:var(--bg-card); border:1px solid var(--border-strong); border-radius:16px; padding:22px;}
+.tool .qs{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px;}
+.tool label{display:block; font-family:var(--mono); font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; color:var(--teal); margin-bottom:6px;}
+.tool select{width:100%; font-family:var(--sans); font-size:.9rem; color:var(--text); background:var(--bg); border:1px solid var(--border); border-radius:10px; padding:10px 12px;}
+.out{margin-top:18px; display:grid; gap:12px;}
+.out .box{background:var(--bg); border:1px solid var(--border); border-radius:12px; padding:14px 16px; font-size:.9rem;}
+.out .box h6{margin:0 0 6px; font-family:var(--mono); font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; color:var(--faint);} .out .box ul{margin:0; color:var(--dim);}
+.out .title{font-family:var(--serif); font-size:1.15rem; margin:0; display:flex; gap:10px; align-items:center; flex-wrap:wrap;}
+</style>
+</head>
+<body>
+<script src="assets/site-header.js"></script>
+
+<nav class="topnav" aria-label="本頁章節"><div class="links"><a href="#check">證據說明</a><a href="#map">治療地圖</a><a href="#nonin">非侵入</a><a href="#minimal">微侵入</a><a href="#implant">植入式</a><a href="#tool">介入選擇器</a><a href="#quiz">自我測驗</a><a href="#refs">參考文獻</a></div></nav>
+
+<header class="hero">
+  <div class="hero-in">
+    <div class="eyebrow">Neuromuscular · Peripheral Neuropathy · Neuromodulation &amp; Intervention</div>
+    <h1>周邊神經病變的神經調控與介入治療：適應症、證據與併發症</h1>
+    <p class="lede">從非侵入的 rTMS、TENS，到微侵入的射頻與神經阻斷，再到植入式的脊髓電刺激（SCS）、背根神經節刺激（DRG）與周邊神經刺激（PNS）。本頁逐一說明這些治療的證據強度、適應症與常見併發症，並把「含藥」與「無藥」分清楚。</p>
+    <div class="stats">
+      <div class="stat"><b>79% vs 5%</b><span>SENZA-PDN：10 kHz SCS 糖尿病神經痛 3 個月反應率（開放標籤）[1]</span></div>
+      <div class="stat"><b>NNT 4.2</b><span>rTMS：NeuPSIG 2025 三線弱推薦，確定性低 [4]</span></div>
+      <div class="stat"><b>30–40%</b><span>SCS 與 PNS 系列中的併發症比例（多為電極位移）[6]</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="block" id="check">
+  <div class="wrap">
+    <div class="linkbar" aria-label="周邊神經病變治療系列"><a href="peripheral-neuropathy-treatment_nm.html">全覽</a><a href="neuropathy-drug-therapy_nm.html">藥物治療</a><a href="neuropathy-neuromodulation-intervention_nm.html" class="cur">神經調控與介入</a><a href="neuropathy-etiology-specific_nm.html">依病因深入</a></div>
+    <div class="label"><span class="n">01</span>證據說明</div>
+    <h2>先看這幾個重點</h2>
+    <p class="intro">引用年份政策：以 2016–2026 的神經科與疼痛科指引、系統性回顧與隨機試驗為主；較早的經典研究只在必要時引用並標示。</p>
+    <div class="check">
+      <h3>查核紀錄</h3><p class="sub">6 項；另列無法核實的清單。</p>
+      <div class="row">
+        <div class="old"><span class="m">−</span><span class="t">SCS 6 個月反應率 73%、TENS 41%；SCS 是唯一在最終追蹤仍顯著的療法</span></div>
+        <div class="new"><span class="m">+</span><span>這組數字無法核實。可核實的是：網狀統合分析中七種神經調控都優於假刺激，短期疼痛下降 TENS 排名最高、其次是 SCS；高品質的 SCS 隨機試驗是 SENZA-PDN（216 人）</span></div>
+        <div class="src">Li 2025 [3]；Petersen 2021 [1]</div>
+      </div>
+      <div class="row">
+        <div class="old"><span class="m">−</span><span class="t">SENZA-PDN 證實 SCS 的效果（79% 對 5%）</span></div>
+        <div class="new"><span class="m">+</span><span>數字屬實，但要同時說明限制：<b>開放標籤</b>（病人知道自己有沒有植入）、廠商贊助，對照組（傳統內科治療）93% 後來交叉到 SCS，所以後續長期資料沒有對照。這是目前最有力的證據，但仍低於「雙盲」的確定程度</span></div>
+        <div class="src">[1,2]</div>
+      </div>
+      <div class="row">
+        <div class="old"><span class="m">−</span><span class="t">rTMS 證據不一致：有的說 Level A、有的說弱推薦</span></div>
+        <div class="new"><span class="m">+</span><span>兩者其實不矛盾：IFCN 2020 對「高頻 rTMS 刺激對側初級運動皮質治療神經病理性疼痛」給 Level A（效果確定有統計顯著），但同時註明這不代表效果一定達到臨床意義；NeuPSIG 2025 把 rTMS 列為三線弱推薦，確定性低（NNT 約 4.2）</span></div>
+        <div class="src">Lefaucheur 2020 [5]；[4]</div>
+      </div>
+      <div class="row">
+        <div class="old"><span class="m">−</span><span class="t">背根神經節刺激（DRG）的證據很強，對帶狀皰疹後神經痛可持續 18 個月</span></div>
+        <div class="new"><span class="m">+</span><span>DRG 最有力的隨機試驗（ACCURATE）研究的是下肢複雜區域疼痛症候群與灼性神經痛，不是糖尿病神經痛或帶狀皰疹後神經痛；帶狀皰疹後神經痛的資料只有 3 位病人的個案系列</span></div>
+        <div class="src">Deer 2017 [8]；Kim 2021 [9]</div>
+      </div>
+      <div class="row">
+        <div class="old"><span class="m">−</span><span class="t">侵入治療很安全，主要風險是感染</span></div>
+        <div class="new"><span class="m">+</span><span>SCS 與 PNS 的文獻回顧顯示併發症比例約 30–40%，最常見的是電極位移；2025 年系統性回顧（117 篇、20,427 人）整理出試驗期電極位移約 7%。感染、電極斷裂、疼痛位置改變與再手術也要告知</span></div>
+        <div class="src">Eldabe 2016 [6]；[7]</div>
+      </div>
+      <div class="row">
+        <div class="old"><span class="m">−</span><span class="t">射頻熱凝、脈衝射頻對帶狀皰疹後神經痛有效</span></div>
+        <div class="new"><span class="m">+</span><span>多為中國單中心的隨機試驗；2026 年網狀統合分析指出整體證據確定性低。高電壓與標準脈衝射頻的比較，1 年時沒有顯著差異</span></div>
+        <div class="src">[10]；[11]</div>
+      </div>
+      <details class="fold"><summary>無法核實、請保守引用（點開）</summary>
+        <ul>
+          <li>周邊神經刺激（PNS）在各類神經病變的隨機試驗結果：本次沒有逐項核對，只列為觀察性證據</li>
+          <li>冷凍消融（cryoneurolysis）用於神經病理性疼痛的療效：僅確認為證據有限的新興做法</li>
+          <li>SCS 感染率的具體百分比與糖尿病病人較高的感染風險：文獻數字各異，本頁只列方向</li>
+          <li>PBM 與 taVNS 的長期效果；Seo 2018 硬膜外止痛的回顧性數據</li>
+        </ul>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="map">
+  <div class="wrap">
+    <div class="label"><span class="n">02</span>地圖</div>
+    <h2>治療地圖：破不破皮、含不含藥、適應症與證據</h2>
+    <div class="tw"><table>
+      <thead><tr><th>治療</th><th>侵入程度</th><th>含藥？</th><th>主要適應症</th><th>證據</th></tr></thead>
+      <tbody>
+        <tr><td>rTMS（高頻，M1）</td><td>非侵入</td><td>否</td><td>難治的神經病理性疼痛</td><td><span class="badge g-b">B</span> IFCN Level A；NeuPSIG 三線弱 [4,5]</td></tr>
+        <tr><td>TENS</td><td>非侵入</td><td>否</td><td>短期輔助</td><td><span class="badge g-b">B</span> NMA 短期排名最高，較早回顧未優於假刺激 [3]</td></tr>
+        <tr><td>tDCS</td><td>非侵入</td><td>否</td><td>研究性輔助</td><td><span class="badge g-c">C</span> 未被指引常規背書 [3]</td></tr>
+        <tr><td>光生物調節（PBM）</td><td>非侵入</td><td>否</td><td>糖尿病神經痛短期輔助</td><td><span class="badge g-c">C</span> 單盲、10 天、短期 [14]</td></tr>
+        <tr><td>taVNS（體表電極）</td><td>非侵入（針刺式為微侵入）</td><td>否</td><td>CIPN 探索</td><td><span class="badge g-c">C</span> 探索性 RCT [15]</td></tr>
+        <tr><td>射頻熱凝／脈衝射頻</td><td>微侵入</td><td>否</td><td>局部難治神經痛、帶狀皰疹後神經痛</td><td><span class="badge g-c">C</span> 確定性低 [10,11]</td></tr>
+        <tr><td>神經阻斷、硬膜外</td><td>微侵入</td><td><b>含藥</b></td><td>帶狀皰疹相關疼痛、局部疼痛</td><td><span class="badge g-c">C</span> 回顧性與小型研究 [12,13]</td></tr>
+        <tr><td>脊髓電刺激（SCS）</td><td>侵入</td><td>否</td><td>難治的痛性糖尿病神經病變等</td><td><span class="badge g-b">B</span> SENZA-PDN（開放標籤）[1,2]</td></tr>
+        <tr><td>背根神經節刺激（DRG）</td><td>侵入</td><td>否</td><td>局部性難治神經痛</td><td><span class="badge g-b">B</span> 證據在 CRPS／灼性神經痛 [8]</td></tr>
+        <tr><td>周邊神經刺激（PNS）</td><td>侵入</td><td>否</td><td>局部神經損傷後疼痛</td><td><span class="badge g-c">C</span> 多為觀察性 [6]</td></tr>
+        <tr><td>神經減壓／修復手術</td><td>侵入</td><td>否</td><td>壓迫性神經病變、外傷性神經損傷</td><td><span class="badge g-b">B</span> 見依病因頁</td></tr>
+      </tbody>
+    </table></div>
+    <p style="font-size:.85rem;color:var(--faint);margin-top:8px;">AAN 2022 針對痛性糖尿病多發神經病變的指引，沒有處理神經調控與介入治療 [16]。</p>
+  </div>
+</section>
+
+<section class="block" id="nonin">
+  <div class="wrap">
+    <div class="label"><span class="n">03</span>非侵入神經調控</div>
+    <h2>rTMS、TENS、tDCS 與光生物調節</h2>
+    <div class="grid">
+      <div class="card c-teal"><h4>rTMS</h4><ul><li>高頻（常用 10 Hz）刺激對側初級運動皮質；IFCN 2020 為 Level A，但「效果確定」不等於「臨床意義一定足夠」[5]</li><li>NeuPSIG 2025：三線弱推薦；NNT 約 4.2；不良事件與假刺激相當，確定性低 [4]</li><li>效果通常維持數週到約 1–2 個月，需要重複療程（臨床常見做法）</li><li>注意：癲癇病史、顱內金屬或電子植入物要事先評估（一般安全原則）</li></ul><div class="foot"><span>三線弱推薦</span><span>[4,5] <span class="badge g-b">B</span></span></div></div>
+      <div class="card c-teal"><h4>TENS</h4><ul><li>低風險、居家可用；網狀統合分析中，短期疼痛下降排名最高 [3]</li><li>較早的 DPN 回顧認為未優於假刺激；證據不一致</li></ul><div class="foot"><span>短期輔助</span><span>[3] <span class="badge g-b">B</span></span></div></div>
+      <div class="card c-teal"><h4>tDCS 與其他</h4><ul><li>網狀統合分析顯示中等效果，但指引尚未常規背書 [3]</li><li>光生物調節：200 人單盲試驗，10 天治療後疼痛、感覺與生活品質改善；短期結果 [14]</li><li>taVNS（體表電極）：CIPN 探索性試驗，疼痛較低但神經毒性分級沒有改變 [15]</li></ul><div class="foot"><span>低確定性</span><span>[3,14,15] <span class="badge g-c">C</span></span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="minimal">
+  <div class="wrap">
+    <div class="label"><span class="n">04</span>微侵入</div>
+    <h2>射頻消融、神經阻斷與含藥注射</h2>
+    <div class="grid">
+      <div class="card c-amber"><h4>射頻熱凝與脈衝射頻（無藥）</h4><p>適用於藥物難治的局部神經病理性疼痛。帶狀皰疹後神經痛的證據多為中國單中心的隨機試驗，2026 年網狀統合分析指出整體確定性低；高電壓與標準脈衝射頻在 1 年時沒有顯著差異 [10,11]。</p><div class="foot"><span>由疼痛科在明確定位後執行</span><span>[10,11] <span class="badge g-c">C</span></span></div></div>
+      <div class="card c-purple"><h4>含藥的微侵入</h4><p>神經阻斷、硬膜外止痛、局部類固醇注射、肉毒桿菌毒素注射，都含藥物，不是純非藥物治療。帶狀皰疹相關疼痛使用 14 天連續硬膜外止痛，緩解率較高（調整後勝算比約 3–5 倍），但為回顧性研究 [12,13]。</p><div class="foot"><span>含局部麻醉藥、類固醇或毒素</span><span>[12,13] <span class="badge g-c">C</span></span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="implant">
+  <div class="wrap">
+    <div class="label"><span class="n">05</span>植入式神經調控</div>
+    <h2>SCS、DRG、PNS：證據、適應症與併發症</h2>
+    <div class="grid">
+      <div class="card c-blue"><h4>脊髓電刺激（SCS）</h4><ul><li><b>SENZA-PDN</b>：216 人，3 個月 79% 對 5%（疼痛下降 ≥50% 且無神經功能惡化）；24 個月仍維持；FDA 已核准 10 kHz SCS 用於痛性糖尿病神經病變 [1,2]</li><li>限制：開放標籤、廠商贊助、對照組多數交叉</li><li>併發症：電極位移最常見，其次感染、電極斷裂；文獻併發症比例約 30–40% [6,7]</li></ul><div class="foot"><span>目前最有力的侵入治療證據</span><span>[1,2,6,7] <span class="badge g-b">B</span></span></div></div>
+      <div class="card c-blue"><h4>背根神經節刺激（DRG）</h4><ul><li>ACCURATE：下肢 CRPS／灼性神經痛，DRG 在 3 與 12 個月優於 SCS [8]</li><li>用於糖尿病神經痛與帶狀皰疹後神經痛的證據薄弱：後者只有 3 位病人的個案系列 [9]</li></ul><div class="foot"><span>外推要小心</span><span>[8,9] <span class="badge g-c">C</span></span></div></div>
+      <div class="card c-blue"><h4>周邊神經刺激（PNS）</h4><ul><li>較 TENS 精準，適合局部神經損傷後疼痛</li><li>證據多為觀察性；建議在較低侵入治療失敗後才考慮 [6,12]</li></ul><div class="foot"><span>低確定性</span><span>[6,12] <span class="badge g-c">C</span></span></div></div>
+    </div>
+    <div class="callout amber"><h5>選擇病人與期待值</h5><p>臨床上常見的做法（專家意見）：先確認診斷與病因，已經試過至少兩類藥物與非侵入治療 8–12 週，評估心理社會因素與併發症風險，先做試驗刺激再決定是否永久植入，並與病人充分討論「改善多少、風險是什麼、需不需要再手術」。</p></div>
+  </div>
+</section>
+
+<section class="block" id="tool">
+  <div class="wrap">
+    <div class="label"><span class="n">06</span>互動</div>
+    <h2>介入選擇器（教學用）</h2>
+    <p class="intro">選病因與先前治療情形，看可以討論的介入選項與證據。這只用最基本的條件做教學整理，不能取代疼痛科與神經外科的完整評估。</p>
+    <div class="tool">
+      <div class="qs">
+        <div><label for="qe">病因</label><select id="qe"><option value="dpn">痛性糖尿病神經病變</option><option value="phn">帶狀皰疹後神經痛</option><option value="trauma">外傷後局部神經損傷</option><option value="cipn">化療引起的神經病變</option><option value="other">其他或不明</option></select></div>
+        <div><label for="qp">先前治療</label><select id="qp"><option value="no">尚未完成藥物與非侵入治療（&lt;8–12 週）</option><option value="yes">已試過 ≥2 類藥物與非侵入治療，仍嚴重</option></select></div>
+      </div>
+      <div class="out" id="out" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="quiz">
+  <div class="wrap">
+    <div class="label"><span class="n">07</span>自我檢核</div>
+    <h2>八題觀念測驗</h2>
+    <div id="quizBox"></div>
+    <p class="score" id="score"></p>
+  </div>
+</section>
+
+<section class="block" id="refs" style="border-bottom:none;">
+  <div class="wrap">
+    <div class="label"><span class="n">08</span>參考文獻</div>
+    <h2>References</h2>
+    <p style="font-size:.85rem;color:var(--dim);">「已核對」＝這次回到原文摘要或全文、或權威二手摘要比對過；「引用既有」＝文獻存在，但這次沒有重新比對其中的數字。</p>
+    <ol class="refs">
+      <li>Petersen EA, Stauss TG, Scowcroft JA, et al. Effect of high-frequency (10-kHz) spinal cord stimulation in patients with painful diabetic neuropathy: a randomized clinical trial (SENZA-PDN). <em>JAMA Neurol</em>. 2021;78(6):687-698. <span class="st v">已核對（摘要）</span></li>
+      <li>Long-term efficacy of high-frequency (10 kHz) spinal cord stimulation for the treatment of painful diabetic neuropathy: 24-month results of a randomized controlled trial（SENZA-PDN）. PMC10801706. <span class="st v">已核對（摘要）</span></li>
+      <li>Li L, Luo X, Liu Y, et al. Network meta-analysis of randomized controlled trials assessing neuromodulation therapies for painful diabetic neuropathy. <em>Neurol Ther</em>. 2025;14(4):1355-1382. <span class="st v">已核對（摘要）</span></li>
+      <li>Soliman N, et al. NeuPSIG recommendations for neuropathic pain pharmacological and neuromodulation treatments（313 RCTs）. <em>Lancet Neurol</em>. 2025;24:413-428. <span class="st v">已核對（摘要）</span></li>
+      <li>Lefaucheur JP, Aleman A, Baeken C, et al. Evidence-based guidelines on the therapeutic use of repetitive transcranial magnetic stimulation (rTMS): an update (2014–2018). <em>Clin Neurophysiol</em>. 2020;131(2):474-528. <span class="st v">已核對（摘要）</span></li>
+      <li>Eldabe S, Buchser E, Duarte RV. Complications of spinal cord stimulation and peripheral nerve stimulation techniques: a review of the literature. <em>Pain Med</em>. 2016;17(2):325-336. <span class="st v">已核對（摘要）</span></li>
+      <li>脊髓電刺激電極位移的系統性回顧（117 篇、20,427 人）. 2025. <span class="st v">已核對（摘要）</span></li>
+      <li>Deer TR, Levy RM, Kramer J, et al. Dorsal root ganglion stimulation yielded higher treatment success rate for complex regional pain syndrome and causalgia at 3 and 12 months: a randomized comparative trial (ACCURATE). <em>Pain</em>. 2017;158(4):669-681. <span class="st v">已核對（摘要）</span></li>
+      <li>Kim JH, Apigo A, Fontaine C. Dorsal root ganglion stimulation for refractory post-herpetic neuralgia. <em>Pain Pract</em>. 2021;21(7):794-798. <span class="st u">引用既有（3 例）</span></li>
+      <li>Pulsed radiofrequency 治療帶狀皰疹後神經痛的網狀統合分析. <em>Front Neurol</em>. 2026（DOI 10.3389/fneur.2026.1711536）. <span class="st v">已核對（摘要）</span></li>
+      <li>High-voltage versus standard pulsed radiofrequency: a meta-analysis. <em>J Pain Res</em>. 2023（DOI 10.2147/JPR.S439909）. <span class="st v">已核對（摘要）</span></li>
+      <li>Sdrulla A, Chen G. Minimally invasive procedures for neuropathic pain. <em>Pain Manag</em>. 2016;6(2):103-109. <span class="st u">引用既有</span></li>
+      <li>Seo YG, Kim SH, Choi SS, et al. Effectiveness of continuous epidural analgesia on acute herpes zoster and postherpetic neuralgia. <em>Medicine</em>. 2018;97(5):e9837. <span class="st u">引用既有</span></li>
+      <li>Anju M, Ummer Velladath S, Arun Maiya G, Hande M. A single blinded randomized controlled trial assessing the effect of photobiomodulation therapy on neuron specific biomarkers in type II diabetes mellitus patients with peripheral neuropathy. <em>Diabetes Res Clin Pract</em>. 2025;222:112087. <span class="st u">引用既有</span></li>
+      <li>Yang Y, Zhang R, Zhong Z, Li J, Feng Y. Efficacy of transauricular vagus nerve stimulation for the treatment of chemotherapy-induced painful peripheral neuropathy: a randomized controlled exploratory study. <em>Neurol Sci</em>. 2023;45(5):2289-2300. <span class="st u">引用既有</span></li>
+      <li>Price R, Smith D, Franklin G, et al. Oral and topical treatment of painful diabetic polyneuropathy: practice guideline update summary (AAN). <em>Neurology</em>. 2022;98(1):31-43. <span class="st v">已核對</span></li>
+    </ol>
+  </div>
+</section>
+
+<script>
+/* ============ 資料區 ============ */
+const OPT = {
+ early:{ title:'先完成藥物與非侵入治療', grade:'C', tag:'g-c',
+  feat:['介入治療通常是在藥物與非侵入治療失敗後才討論'],
+  next:['優化藥物（一線藥物、腎功能劑量）與非侵入治療（運動、CBT、TENS、rTMS 等）','8–12 週後重新評估疼痛、功能與生活品質','必要時再轉介疼痛科或神經外科'],
+  cave:['過早植入會增加不必要的併發症風險'] },
+ dpn:{ title:'痛性糖尿病神經病變：可討論的介入', grade:'B', tag:'g-b',
+  feat:['10 kHz 脊髓電刺激（SENZA-PDN；FDA 核准；開放標籤）[1,2]','rTMS：三線弱推薦 [4,5]','射頻、周邊神經刺激：證據低 [6]'],
+  next:['完整評估：病因、血糖、足部、心理社會因素','先做試驗刺激，再決定是否永久植入','與病人討論併發症：電極位移、感染、再手術 [6,7]'],
+  cave:['證據的限制：開放標籤、廠商贊助、對照組多數交叉','糖尿病病人的傷口與感染風險要特別評估'] },
+ phn:{ title:'帶狀皰疹後神經痛：可討論的介入', grade:'C', tag:'g-c',
+  feat:['脈衝射頻：確定性低 [10,11]','含藥：硬膜外止痛、神經阻斷（回顧性證據）[13]','DRG、SCS：只有個案系列 [9]'],
+  next:['先確認一線藥物、辣椒素貼片或利多卡因貼片已充分嘗試','由疼痛科評估含藥與無藥介入的利弊'],
+  cave:['含藥的微侵入不是純非藥物治療','DRG 的證據以 CRPS 為主，外推到帶狀皰疹後神經痛要小心 [8,9]'] },
+ trauma:{ title:'外傷後局部神經損傷：可討論的介入', grade:'C', tag:'g-c',
+  feat:['神經外科評估：減壓、修復、移植、轉移（依病因）','周邊神經刺激：觀察性證據 [6]'],
+  next:['先由神經外科確認是否有可修復的結構性問題','疼痛持續且無法修復者，才討論周邊神經刺激等神經調控'],
+  cave:['手術時機與選擇依損傷型態而異，證據多為綜述與病例系列'] },
+ cipn:{ title:'化療引起的神經病變：介入證據薄弱', grade:'C', tag:'g-c',
+  feat:['目前沒有任何侵入治療有可靠的隨機試驗證據','taVNS：探索性試驗 [15]'],
+  next:['以 duloxetine（疼痛性 CIPN）與非侵入治療為主','必要時與腫瘤團隊討論劑量調整'],
+  cave:['侵入式治療在 CIPN 只有個案，不建議常規使用'] },
+ other:{ title:'其他或不明：先釐清病因', grade:'C', tag:'g-c',
+  feat:['介入選項依病因而異'],
+  next:['先完成診斷與病因治療','由疼痛科與神經外科共同評估'],
+  cave:['病因不明時，不要先做侵入性治療'] }
+};
+const QUIZ = [
+ {q:'SENZA-PDN（10 kHz 脊髓電刺激）3 個月的主要結果是？',
+  o:['79% 對 5%（開放標籤、廠商贊助）','50% 對 50%','雙盲、無廠商贊助，100% 有效','只有 TENS 有效'], a:0,
+  e:'這是目前最有力的 SCS 隨機試驗，但開放標籤與廠商贊助是重要限制；對照組 93% 後來交叉。'},
+ {q:'IFCN 2020 對高頻 rTMS 刺激對側運動皮質治療神經病理性疼痛的評級，與 NeuPSIG 2025 的差別？',
+  o:['IFCN Level A（統計顯著），NeuPSIG 三線弱推薦（確定性低）；兩者不矛盾','兩者都完全不推薦','IFCN 否定，NeuPSIG 強推薦','兩者都一線強推薦'], a:0,
+  e:'IFCN 的 Level A 指效果確定，但不代表一定有臨床意義；NeuPSIG 以臨床意義與確定性判斷。'},
+ {q:'ACCURATE 試驗研究的是什麼族群？',
+  o:['痛性糖尿病神經病變','下肢 CRPS 與灼性神經痛，DRG 優於 SCS','帶狀皰疹後神經痛','化療神經病變'], a:1,
+  e:'所以 DRG 用於糖尿病神經痛或帶狀皰疹後神經痛要小心外推。'},
+ {q:'SCS 與 PNS 的併發症，下列何者最常見？',
+  o:['腦出血','電極位移','肝衰竭','視力喪失'], a:1,
+  e:'文獻回顧併發症比例約 30–40%，電極位移最常見；也要告知感染、電極斷裂與再手術。'},
+ {q:'下列哪一種屬於「含藥的微侵入」，不能算純非藥物治療？',
+  o:['TENS','連續硬膜外止痛與神經阻斷','運動訓練','光生物調節'], a:1,
+  e:'這類治療含局部麻醉藥、類固醇或鴉片類藥物。'},
+ {q:'高電壓與標準脈衝射頻治療帶狀皰疹後神經痛，1 年時的比較結果？',
+  o:['高電壓顯著較佳','沒有顯著差異','標準顯著較佳','兩者都無效'], a:1,
+  e:'2023 年統合分析：1 年時沒有顯著差異；2026 年網狀統合分析整體確定性低。'},
+ {q:'什麼時候才適合討論植入式神經調控？',
+  o:['初診就討論','已完成診斷與病因治療，並試過至少兩類藥物與非侵入治療 8–12 週仍嚴重','不需要評估','只要病人要求'], a:1,
+  e:'臨床常見做法：先試驗刺激、評估心理社會因素與併發症風險，再決定是否永久植入。'},
+ {q:'關於 TENS 的證據，下列何者最恰當？',
+  o:['一律無效','網狀統合分析短期排名最高，但較早回顧未優於假刺激；屬證據不一致的輔助選項','已取代藥物','只能用於化療神經病變'], a:1,
+  e:'TENS 低風險、居家可用，適合作為短期輔助，不應視為標準治療。'}
+];
+
+/* ============ 程式 ============ */
+(function(){
+  var qe = document.getElementById('qe'), qp = document.getElementById('qp'), out = document.getElementById('out');
+  function li(a){ return a.map(function(x){ return '<li>' + x + '</li>'; }).join(''); }
+  function render(){
+    var r = qp.value === 'no' ? OPT.early : OPT[qe.value];
+    out.innerHTML = '<p class="title">' + r.title + ' <span class="badge ' + r.tag + '">證據 ' + r.grade + '</span></p>' +
+      '<div class="box"><h6>可討論的選項</h6><ul>' + li(r.feat) + '</ul></div>' +
+      '<div class="box"><h6>下一步</h6><ul>' + li(r.next) + '</ul></div>' +
+      '<div class="box"><h6>注意</h6><ul>' + li(r.cave) + '</ul></div>';
+  }
+  qe.addEventListener('change', render); qp.addEventListener('change', render); render();
+
+  var box = document.getElementById('quizBox'), sc = document.getElementById('score'), right = 0, done = 0;
+  QUIZ.forEach(function(q, qi){
+    var c = document.createElement('div'); c.className = 'qcard';
+    c.innerHTML = '<h5><span>Q' + (qi+1) + '</span>' + q.q + '</h5><div class="o"></div><div class="exp"><b>解析：</b>' + q.e + '</div>';
+    var o = c.querySelector('.o');
+    q.o.forEach(function(t, oi){
+      var bt = document.createElement('button'); bt.className = 'qopt'; bt.type = 'button'; bt.textContent = t;
+      bt.addEventListener('click', function(){
+        if(c.classList.contains('done')) return;
+        c.classList.add('done');
+        var all = o.querySelectorAll('.qopt'); all[q.a].classList.add('ok');
+        if(oi !== q.a){ bt.classList.add('no'); } else { right++; }
+        done++; sc.textContent = '目前：答對 ' + right + ' / ' + done + '（共 ' + QUIZ.length + ' 題）';
+      });
+      o.appendChild(bt);
+    });
+    box.appendChild(c);
+  });
+})();
+</script>
+
+
+<footer>
+  <div class="wrap"><span>N-Teaching 神經科教學研究部 · 教學用途，不做為個別病人之診療依據</span><span><a href="index.html">返回首頁</a></span></div>
+</footer>
+</body>
+</html>
