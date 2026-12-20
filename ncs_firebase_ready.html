@@ -13,33 +13,30 @@
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
   import { getAuth, signInWithPopup, GoogleAuthProvider, signOut, onAuthStateChanged }
     from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
-  import { getFirestore, collection, addDoc, getDocs, query, where, orderBy, limit, serverTimestamp }
+  import { getFirestore, collection, addDoc, getDocs, query, where, orderBy, limit, serverTimestamp, doc, runTransaction, setDoc }
     from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
-  import { getStorage, ref, uploadString, getDownloadURL }
-    from "https://www.gstatic.com/firebasejs/10.12.0/firebase-storage.js";
+  /* 圖片改存 Firestore（免費 Spark 方案即可），不再使用 Firebase Storage */
 
   /* ▼▼▼ 請將下方物件替換為您的 Firebase 設定 ▼▼▼ */
   const firebaseConfig = {
-    apiKey:            "貼上您的 apiKey",
-    authDomain:        "貼上您的 authDomain",
-    projectId:         "貼上您的 projectId",
-    storageBucket:     "貼上您的 storageBucket",
-    messagingSenderId: "貼上您的 messagingSenderId",
-    appId:             "貼上您的 appId"
+    apiKey:            "AIzaSyCqx1eJYUi4OlJq7EPU7iznjTJu_RNUT-o",
+    authDomain:        "ncv-helper.firebaseapp.com",
+    projectId:         "ncv-helper",
+    storageBucket:     "ncv-helper.firebasestorage.app",
+    messagingSenderId: "423938604994",
+    appId:             "1:423938604994:web:d006a5130ca5f5f11e205b"
   };
   /* ▲▲▲ 替換到這裡為止 ▲▲▲ */
 
   const app  = initializeApp(firebaseConfig);
   const auth = getAuth(app);
   const db   = getFirestore(app);
-  const stor = getStorage(app);
   const provider = new GoogleAuthProvider();
 
   /* ── 掛載到 window 讓後面的 script 使用 ── */
-  window._fb = { auth, db, stor, provider,
+  window._fb = { auth, db, provider,
     signInWithPopup, signOut, onAuthStateChanged,
-    collection, addDoc, getDocs, query, where, orderBy, limit, serverTimestamp,
-    ref, uploadString, getDownloadURL };
+    collection, addDoc, getDocs, query, where, orderBy, limit, serverTimestamp, doc, runTransaction, setDoc };
 </script>
 
 <!-- ════════════════════════════════════════════════════
@@ -154,6 +151,9 @@ textarea::placeholder,input::placeholder{color:var(--text3)}
 </head>
 <body>
 
+<!-- 統一頁首：由 scripts/build_index.py 自動產生；請勿在各頁面自行做導覽列 -->
+<script src="assets/site-header.js"></script>
+
 <header>
   <div class="logo">N</div>
   <div>
@@ -199,6 +199,13 @@ textarea::placeholder,input::placeholder{color:var(--text3)}
         <div class="thumb-row" id="thumbRow"></div>
       </div>
 
+      <!-- Index number -->
+      <div>
+        <div class="sec">🔖 相關索引號（選填，手動輸入）</div>
+        <input type="text" id="refNo" placeholder="例：檢查單號、教學病例編號" autocomplete="off" style="width:100%">
+        <div style="font-size:10px;color:var(--text3);margin-top:4px">報告編號會在送出後自動產生（NCS-年月日-流水號）；此欄供您另外對照用，建議勿填病人姓名或病歷號</div>
+      </div>
+
       <!-- Clinical context -->
       <div>
         <div class="sec">👤 臨床背景（選填）</div>
@@ -236,6 +243,7 @@ textarea::placeholder,input::placeholder{color:var(--text3)}
           <span>📚 雲端判讀紀錄</span>
           <button class="btn-ghost" onclick="loadHistory()" style="font-size:10px;padding:3px 8px">重新整理</button>
         </div>
+        <input type="text" id="histSearch" placeholder="搜尋報告編號或索引號" oninput="filterHistory()" autocomplete="off" style="width:100%;margin-bottom:6px">
         <div id="histList" style="display:flex;flex-direction:column;gap:5px"></div>
       </div>
 
@@ -256,7 +264,8 @@ textarea::placeholder,input::placeholder{color:var(--text3)}
 <div class="toast" id="toast"></div>
 
 <script>
-const S = { images:[], user:null, apiKey:'' };
+const S = { images:[], user:null, apiKey:'', hist:[] };
+function esc(s){ return String(s??'').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 
 /* ── AUTH ── */
 window.addEventListener('load', () => {
@@ -322,17 +331,42 @@ function setupDrop(){
   z.addEventListener('dragleave', ()=>z.classList.remove('drag'));
   z.addEventListener('drop', e=>{ e.preventDefault(); z.classList.remove('drag'); handleFiles(e.dataTransfer.files); });
 }
-function handleFiles(files){
-  Array.from(files).forEach(f=>{
-    if(!f.type.startsWith('image/')) return;
-    const r = new FileReader();
-    r.onload = e=>{
-      const b64 = e.target.result.split(',')[1];
-      S.images.push({ b64, mime:f.type, name:f.name, preview:e.target.result });
-      renderThumbs(); checkReady();
+/* 上傳時先把圖片壓縮成 JPEG（長邊最多 1600 px、每張約 850 KB 以內），
+   才能存進 Firestore（每筆文件上限 1 MB），也讓 AI 判讀更快 */
+const IMG_MAX_SIDE = 1600, IMG_MAX_CHARS = 850000;
+function compressImage(file){
+  return new Promise((resolve, reject)=>{
+    const url = URL.createObjectURL(file);
+    const im = new Image();
+    im.onload = ()=>{
+      URL.revokeObjectURL(url);
+      let scale = Math.min(1, IMG_MAX_SIDE / Math.max(im.width, im.height));
+      let q = 0.85, out = '';
+      for(let tries=0; tries<12; tries++){
+        const c = document.createElement('canvas');
+        c.width = Math.round(im.width*scale); c.height = Math.round(im.height*scale);
+        const g = c.getContext('2d');
+        g.fillStyle = '#fff'; g.fillRect(0,0,c.width,c.height);
+        g.drawImage(im, 0, 0, c.width, c.height);
+        out = c.toDataURL('image/jpeg', q);
+        if(out.length <= IMG_MAX_CHARS) break;
+        if(q > 0.6) q -= 0.1; else scale *= 0.85;
+      }
+      resolve(out);
     };
-    r.readAsDataURL(f);
+    im.onerror = ()=>{ URL.revokeObjectURL(url); reject(new Error('無法讀取圖片：'+file.name)); };
+    im.src = url;
   });
+}
+async function handleFiles(files){
+  for(const f of Array.from(files)){
+    if(!f.type.startsWith('image/')) continue;
+    try{
+      const dataURL = await compressImage(f);
+      S.images.push({ b64: dataURL.split(',')[1], mime:'image/jpeg', name:f.name, preview:dataURL });
+      renderThumbs(); checkReady();
+    } catch(e){ toast(e.message); }
+  }
 }
 function renderThumbs(){
   document.getElementById('thumbRow').innerHTML = S.images.map((img,i)=>
@@ -359,6 +393,7 @@ async function runAnalysis(){
 
   const interp = document.getElementById('interp').value.trim();
   const ctx    = document.getElementById('ctx').value.trim();
+  const refNo  = document.getElementById('refNo').value.trim();
   const focus  = document.getElementById('focus').value;
   const focusMap = {
     comprehensive:'全面評核判讀正確性、病灶定位、鑑別診斷與報告格式',
@@ -380,8 +415,9 @@ Rules: cite actual values from images; reference AANEM normal values explicitly;
   try{
     const res = await fetch('https://api.anthropic.com/v1/messages',{
       method:'POST',
-      headers:{ 'Content-Type':'application/json', 'x-api-key': S.apiKey, 'anthropic-version':'2023-06-01' },
-      body: JSON.stringify({ model:'claude-sonnet-4-6', max_tokens:1500, system:sys,
+      headers:{ 'Content-Type':'application/json', 'x-api-key': S.apiKey, 'anthropic-version':'2023-06-01',
+                 'anthropic-dangerous-direct-browser-access':'true' },
+      body: JSON.stringify({ model:'claude-sonnet-5-5', max_tokens:1500, system:sys,
         messages:[{ role:'user', content:[...imgContent,{ type:'text', text:userMsg }] }] })
     });
     if(!res.ok){ const e=await res.json().catch(()=>({})); throw new Error(e.error?.message||`HTTP ${res.status}`); }
@@ -389,8 +425,8 @@ Rules: cite actual values from images; reference AANEM normal values explicitly;
     const raw = data.content.find(b=>b.type==='text')?.text||'{}';
     result = JSON.parse(raw.replace(/```json|```/g,'').trim());
 
-    await saveToFirebase(result, interp, ctx);
-    renderResult(result);
+    const reportNo = await saveToFirebase(result, interp, ctx, refNo);
+    renderResult(result, { reportNo, refNo });
     loadHistory();
 
   } catch(e){
@@ -400,34 +436,59 @@ Rules: cite actual values from images; reference AANEM normal values explicitly;
   }
 }
 
-/* ── FIREBASE SAVE ── */
-async function saveToFirebase(result, interp, ctx){
+/* ── AUTO REPORT NUMBER ── */
+/* 全站共用的每日流水號：NCS-20261220-001。存在 Firestore 的 counters/reports 文件 */
+async function nextReportNo(){
   const fb = window._fb;
-  if(!fb||!S.user) return;
+  const d = new Date();
+  const ymd = `${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}`;
   try{
-    // 儲存圖片到 Storage
-    const imageURLs = [];
-    for(let i=0; i<S.images.length; i++){
-      const img = S.images[i];
-      const path = `reports/${S.user.uid}/${Date.now()}_${i}.jpg`;
-      const imgRef = fb.ref(fb.stor, path);
-      await fb.uploadString(imgRef, img.b64, 'base64', { contentType: img.mime });
-      const url = await fb.getDownloadURL(imgRef);
-      imageURLs.push(url);
-    }
-    // 儲存判讀記錄到 Firestore
-    await fb.addDoc(fb.collection(fb.db,'interpretations'),{
+    const cref = fb.doc(fb.db, 'counters', 'reports');
+    const seq = await fb.runTransaction(fb.db, async tx => {
+      const snap = await tx.get(cref);
+      const cur = snap.exists() ? snap.data() : {};
+      const n = (cur.date === ymd ? (cur.seq||0) : 0) + 1;
+      tx.set(cref, { date: ymd, seq: n });
+      return n;
+    });
+    return `NCS-${ymd}-${String(seq).padStart(3,'0')}`;
+  } catch(e){
+    // 計數器無法使用時（例如規則未設定），改用時間產生不重複編號
+    console.warn('流水號產生失敗，改用時間編號', e);
+    const hms = `${String(d.getHours()).padStart(2,'0')}${String(d.getMinutes()).padStart(2,'0')}${String(d.getSeconds()).padStart(2,'0')}`;
+    return `NCS-${ymd}-T${hms}`;
+  }
+}
+
+/* ── FIREBASE SAVE ── */
+async function saveToFirebase(result, interp, ctx, refNo){
+  const fb = window._fb;
+  if(!fb||!S.user) return '';
+  let reportNo = '';
+  try{
+    reportNo = await nextReportNo();
+    // 先儲存判讀記錄（文字）到 Firestore
+    const mainRef = await fb.addDoc(fb.collection(fb.db,'interpretations'),{
       uid: S.user.uid,
+      reportNo,
+      refNo: refNo||'',
       userName: S.user.displayName||S.user.email,
       createdAt: fb.serverTimestamp(),
       clinicalContext: ctx,
       residentInterpretation: interp,
       aiResult: result,
-      imageURLs,
       imageCount: S.images.length
     });
-    toast('已自動儲存至雲端 ✓');
+    // 每張圖片各存成一筆子文件：interpretations/{紀錄}/images/{序號}
+    for(let i=0; i<S.images.length; i++){
+      const img = S.images[i];
+      await fb.setDoc(fb.doc(fb.db,'interpretations',mainRef.id,'images',String(i)),{
+        uid: S.user.uid, idx: i, name: img.name, dataURL: img.preview
+      });
+    }
+    toast(`已儲存 ${reportNo} ✓`);
   } catch(e){ toast('雲端儲存失敗：'+e.message); }
+  return reportNo;
 }
 
 /* ── LOAD HISTORY ── */
@@ -439,15 +500,22 @@ async function loadHistory(){
       fb.collection(fb.db,'interpretations'),
       fb.where('uid','==',S.user.uid),
       fb.orderBy('createdAt','desc'),
-      fb.limit(15)
+      fb.limit(50)
     );
     const snap = await fb.getDocs(q);
     const items = [];
-    snap.forEach(doc => items.push({ id:doc.id, ...doc.data() }));
-    renderHistory(items);
+    snap.forEach(d => items.push({ id:d.id, ...d.data() }));
+    S.hist = items;
+    filterHistory();
   } catch(e){ console.warn('載入歷史失敗',e); }
 }
 
+function filterHistory(){
+  const q = (document.getElementById('histSearch')?.value||'').trim().toLowerCase();
+  const items = !q ? S.hist : S.hist.filter(h =>
+    (h.reportNo||'').toLowerCase().includes(q) || (h.refNo||'').toLowerCase().includes(q));
+  renderHistory(items);
+}
 function renderHistory(items){
   const hl = document.getElementById('histList');
   if(!items.length){ hl.innerHTML=`<div style="font-size:12px;color:var(--text3)">尚無判讀紀錄</div>`; return; }
@@ -457,21 +525,41 @@ function renderHistory(items){
     const score = h.aiResult?.agreement_score??'?';
     const level = h.aiResult?.agreement_level||'';
     const summary = (h.residentInterpretation||'').slice(0,55);
-    return `<div class="hist-item" onclick="showHistItem(${JSON.stringify(h).replace(/"/g,'&quot;')})">
+    const idx = S.hist.indexOf(h);
+    return `<div class="hist-item" onclick="showHistItem(S.hist[${idx}])">
+      <div class="hi-date" style="font-weight:600;color:var(--text)">${esc(h.reportNo||'（無編號）')}${h.refNo?` · 索引 ${esc(h.refNo)}`:''}</div>
       <div class="hi-date">${date} · <span style="color:${cm[level]||'var(--text3)'}">${score}/100</span> · ${h.imageCount||0}張</div>
       <div class="hi-sum">${summary}…</div>
     </div>`;
   }).join('');
 }
 
+async function loadHistImages(h){
+  const fb = window._fb;
+  if(!fb||!S.user||!h.id||!h.imageCount||h.imageURLs?.length) return;
+  const box = document.getElementById('histImgs');
+  if(!box) return;
+  box.innerHTML = `<span style="font-size:11px;color:var(--text3)">載入圖片中…</span>`;
+  try{
+    const snap = await fb.getDocs(fb.query(
+      fb.collection(fb.db,'interpretations',h.id,'images'),
+      fb.where('uid','==',S.user.uid)));
+    const imgs = [];
+    snap.forEach(d => imgs.push(d.data()));
+    imgs.sort((a,b)=>a.idx-b.idx);
+    box.innerHTML = imgs.map(im=>`<a href="${im.dataURL}" target="_blank" title="${esc(im.name)}"><img src="${im.dataURL}" style="height:120px;border-radius:8px;border:1px solid var(--border2)"></a>`).join('')
+      || `<span style="font-size:11px;color:var(--text3)">找不到圖片</span>`;
+  } catch(e){ box.innerHTML = `<span style="font-size:11px;color:var(--red)">圖片載入失敗：${esc(e.message)}</span>`; }
+}
 function showHistItem(h){
+  setTimeout(()=>loadHistImages(h), 0);
   document.getElementById('emptyState').style.display='none';
   const ra = document.getElementById('resultArea');
   ra.style.display='flex';
   const r = h.aiResult||{};
   ra.innerHTML=`
     <div style="background:rgba(91,141,238,.08);border:1px solid rgba(91,141,238,.2);border-radius:var(--radius);padding:10px 14px;font-size:11px;color:var(--text3)">
-      歷史記錄 · ${h.createdAt?.seconds?new Date(h.createdAt.seconds*1000).toLocaleString('zh-TW'):'–'}
+      歷史記錄 · <strong style="color:var(--text)">${esc(h.reportNo||'（無編號）')}</strong>${h.refNo?` · 索引號 ${esc(h.refNo)}`:''} · ${h.createdAt?.seconds?new Date(h.createdAt.seconds*1000).toLocaleString('zh-TW'):'–'}
     </div>
     <div class="card">
       <div class="card-header"><span style="font-weight:500;font-size:13px">AANEM 結論報告</span>
@@ -479,12 +567,12 @@ function showHistItem(h){
       </div>
       <div class="card-body"><div class="report-block" id="histReport">${r.impression_report||'–'}</div></div>
     </div>
-    ${h.imageURLs?.length?`<div style="display:flex;gap:8px;flex-wrap:wrap">${h.imageURLs.map(u=>`<img src="${u}" style="height:80px;border-radius:8px;border:1px solid var(--border2)">`).join('')}</div>`:''}
+    <div id="histImgs" style="display:flex;gap:8px;flex-wrap:wrap">${h.imageURLs?.length?h.imageURLs.map(u=>`<img src="${esc(u)}" style="height:80px;border-radius:8px;border:1px solid var(--border2)">`).join(''):''}</div>
     <button class="btn-ghost" onclick="document.getElementById('emptyState').style.display='flex';document.getElementById('resultArea').style.display='none'">← 返回</button>`;
 }
 
 /* ── RENDER RESULT ── */
-function renderResult(r){
+function renderResult(r, meta={}){
   const lm = { AGREE:['ba','✓ 判讀正確'], PARTIAL:['bp','◑ 部分正確'], DISAGREE:['bd','✗ 需要修正'] };
   const [bc,bt] = lm[r.agreement_level]||['bp','–'];
   const sc = r.agreement_score>=75?'var(--green)':r.agreement_score>=50?'var(--amber)':'var(--red)';
@@ -492,6 +580,7 @@ function renderResult(r){
   const oHTML = (arr,cls,ic) => (arr||[]).map(p=>`<div class="orow ${cls}"><span class="ic">${ic}</span><span>${p}</span></div>`).join('');
 
   document.getElementById('resultArea').innerHTML=`
+    ${meta.reportNo?`<div style="background:rgba(91,141,238,.08);border:1px solid rgba(91,141,238,.2);border-radius:var(--radius);padding:10px 14px;font-size:12px;color:var(--text2)">報告編號 <strong style="color:var(--text)">${esc(meta.reportNo)}</strong>${meta.refNo?` · 索引號 ${esc(meta.refNo)}`:''}</div>`:''}
     <div class="card">
       <div class="card-header">
         <span style="font-weight:500;font-size:13px">AI 評核結果</span>
