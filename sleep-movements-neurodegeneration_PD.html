@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>睡眠中的不隨意運動與神經退化：入睡抽動、PLMD、RLS、RBD｜HCH-FYH Neurology</title>
+<meta name="nt:category" content="movement">
+<meta name="nt:label" content="Sleep Movements">
+<meta name="nt:icon" content="🌙">
+<meta name="nt:summary" content="入睡抽動、週期性肢體運動（PLMD）、不寧腿（RLS）與神經退化：誰真的是前驅標記（RBD），誰只是風險不確定（RLS 與帕金森氏症）；診斷標準、鑑別、影像與 AASM 新治療指引（多巴胺促效劑降級、gabapentinoid 與鐵劑升級）。">
+<meta name="nt:tags" content="不寧腿, PLMD, 入睡抽動, RBD, 帕金森氏症, 失智症">
+<meta name="nt:order" content="20">
+<meta name="nt:updated" content="2026-12-19">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700;900&family=Noto+Sans+TC:wght@400;500;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* 色票：與首頁（index.html）同一組深色色票 */
+:root{
+  --bg:#0d1117; --bg-card:#161b22; --bg-hover:#1c2128;
+  --border:rgba(255,255,255,.10); --border-strong:rgba(255,255,255,.20);
+  --text:#e6edf3; --dim:#8b949e; --faint:#6e7681;
+  --amber:#e3b341; --blue:#58a6ff; --green:#39d353; --red:#f0616f; --purple:#bc8cff; --teal:#2dd4bf;
+  --amber-bg:rgba(227,179,65,.10); --blue-bg:rgba(88,166,255,.10); --green-bg:rgba(57,211,83,.10);
+  --red-bg:rgba(240,97,111,.10); --purple-bg:rgba(188,140,255,.10); --teal-bg:rgba(45,212,191,.10);
+  --serif:'Noto Serif TC',serif; --sans:'Noto Sans TC',sans-serif; --mono:'IBM Plex Mono',monospace;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth; scroll-padding-top:64px;}
+body{margin:0; background:var(--bg); color:var(--text); font-family:var(--sans); line-height:1.75; -webkit-font-smoothing:antialiased;}
+a{color:var(--blue);}
+.wrap{max-width:920px; margin:0 auto; padding:0 24px;}
+
+.topnav{position:sticky; top:0; z-index:100; background:rgba(13,17,23,.94); backdrop-filter:blur(8px); border-bottom:1px solid var(--border); padding:8px 28px;}
+.topnav .links{display:flex; gap:2px; max-width:1100px; margin:0 auto; overflow-x:auto; scrollbar-width:none;}
+.topnav a{color:var(--dim); text-decoration:none; font-size:.84rem; padding:6px 12px; border-radius:6px; white-space:nowrap;}
+.topnav a:hover{background:var(--bg-hover); color:var(--text);}
+
+.hero{padding:64px 24px 44px; border-bottom:1px solid var(--border); background:radial-gradient(900px 300px at 10% -10%, rgba(88,166,255,.12), transparent 60%), radial-gradient(700px 260px at 100% 0, rgba(240,97,111,.08), transparent 60%);}
+.hero-in{max-width:920px; margin:0 auto;}
+.eyebrow{font-family:var(--mono); font-size:.76rem; letter-spacing:.1em; text-transform:uppercase; color:var(--blue); display:flex; align-items:center; gap:10px; margin-bottom:16px;}
+.eyebrow::before{content:""; width:26px; height:1px; background:var(--blue);}
+.hero h1{font-family:var(--serif); font-weight:900; font-size:clamp(1.6rem,4vw,2.4rem); line-height:1.38; margin:0 0 16px;}
+.hero p.lede{color:var(--dim); font-size:1.02rem; max-width:68ch; margin:0 0 26px;}
+.stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:14px;}
+.stat{background:var(--bg-card); border:1px solid var(--border); border-radius:12px; padding:16px 18px;}
+.stat b{display:block; font-family:var(--mono); font-size:1.5rem; font-weight:600; line-height:1.2;}
+.stat span{font-size:.82rem; color:var(--dim);}
+
+section.block{padding:54px 0; border-bottom:1px solid var(--border);}
+.label{font-family:var(--mono); font-size:.76rem; letter-spacing:.08em; text-transform:uppercase; color:var(--blue); margin-bottom:10px; display:flex; gap:10px; align-items:center;}
+.label .n{background:var(--blue-bg); color:var(--blue); border:1px solid rgba(88,166,255,.3); border-radius:6px; padding:1px 8px;}
+h2{font-family:var(--serif); font-size:clamp(1.3rem,2.6vw,1.8rem); margin:0 0 10px; font-weight:800;}
+h3{font-family:var(--serif); font-size:1.15rem; margin:34px 0 10px;}
+p.intro{color:var(--dim); max-width:72ch; margin:0 0 26px;}
+p{margin:0 0 12px;} ul{padding-left:20px; margin:6px 0 12px;} li{margin-bottom:4px;}
+
+.grid{display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(260px,1fr));}
+.card{background:var(--bg-card); border:1px solid var(--border); border-radius:12px; padding:20px; border-top:3px solid var(--c,var(--blue));}
+.card h4{margin:0 0 8px; font-family:var(--serif); font-size:1.02rem; line-height:1.5;}
+.card p,.card li{font-size:.9rem; color:var(--dim);} .card p:last-child{margin-bottom:0;}
+.card .foot{margin-top:12px; padding-top:10px; border-top:1px dashed var(--border); font-family:var(--mono); font-size:.72rem; color:var(--faint); display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;}
+.c-blue{--c:var(--blue);} .c-amber{--c:var(--amber);} .c-green{--c:var(--green);} .c-red{--c:var(--red);} .c-purple{--c:var(--purple);} .c-teal{--c:var(--teal);}
+.badge{display:inline-block; font-family:var(--mono); font-size:.68rem; font-weight:600; padding:2px 9px; border-radius:999px; white-space:nowrap;}
+.g-a{background:var(--green-bg); color:var(--green); border:1px solid rgba(57,211,83,.3);}
+.g-b{background:var(--amber-bg); color:var(--amber); border:1px solid rgba(227,179,65,.3);}
+.g-c{background:var(--red-bg); color:var(--red); border:1px solid rgba(240,97,111,.3);}
+.callout{border-radius:12px; padding:16px 18px; margin:18px 0; font-size:.92rem; border:1px solid var(--border); background:var(--bg-card);}
+.callout h5{margin:0 0 6px; font-size:.92rem;} .callout p:last-child{margin:0;} .callout ul{margin-bottom:0;}
+.callout.red{background:var(--red-bg); border-color:rgba(240,97,111,.3);}
+.callout.amber{background:var(--amber-bg); border-color:rgba(227,179,65,.3);}
+.callout.green{background:var(--green-bg); border-color:rgba(57,211,83,.3);}
+.callout.blue{background:var(--blue-bg); border-color:rgba(88,166,255,.3);}
+
+.check{background:#0a0e13; border:1px solid var(--border-strong); border-radius:16px; padding:22px 24px 8px;}
+.check h3{margin:0 0 6px;} .check .sub{color:var(--dim); font-size:.88rem; margin:0 0 16px;}
+.row{font-family:var(--mono); font-size:.82rem; line-height:1.85; border-top:1px solid var(--border); padding:14px 0;}
+.row div{display:flex; gap:10px; padding:2px 0;} .row .m{flex-shrink:0; width:14px;}
+.row .old{color:var(--faint);} .row .old .t{text-decoration:line-through; text-decoration-color:rgba(240,97,111,.6);} .row .old .m{color:var(--red);}
+.row .new{color:#d3ecdc;} .row .new .m{color:var(--green);}
+.row .src{color:var(--faint); font-size:.74rem; padding-left:24px;}
+details.fold{border-top:1px solid var(--border); padding:12px 0; font-size:.88rem;}
+details.fold summary{cursor:pointer; font-weight:600;} details.fold ul{color:var(--dim); font-size:.86rem;}
+
+.tw{overflow-x:auto; border:1px solid var(--border); border-radius:12px; background:var(--bg-card);}
+table{width:100%; border-collapse:collapse; font-size:.86rem; min-width:700px;}
+th,td{padding:11px 14px; border-bottom:1px solid var(--border); text-align:left; vertical-align:top;}
+th{font-family:var(--mono); font-size:.72rem; text-transform:uppercase; letter-spacing:.05em; color:var(--faint); background:rgba(255,255,255,.02);}
+tr:last-child td{border-bottom:none;} td{color:var(--dim);} td:first-child{color:var(--text); font-weight:500;}
+.pill{display:inline-block; font-family:var(--mono); font-size:.68rem; font-weight:600; padding:2px 9px; border-radius:999px;}
+.p-red{background:var(--red-bg); color:var(--red);} .p-amber{background:var(--amber-bg); color:var(--amber);} .p-blue{background:var(--blue-bg); color:var(--blue);} .p-purple{background:var(--purple-bg); color:var(--purple);}
+
+.switch{display:grid; grid-template-columns:1fr 1fr; gap:14px;} @media (max-width:700px){.switch{grid-template-columns:1fr;}}
+.sw{background:var(--bg-card); border:1px solid var(--border); border-radius:14px; padding:18px 20px; text-decoration:none; color:var(--text); display:block; border-top:3px solid var(--c);}
+.sw:hover{background:var(--bg-hover);} .sw h4{margin:0 0 6px; font-family:var(--serif);} .sw p{margin:0; color:var(--dim); font-size:.88rem;}
+
+.tool{background:var(--bg-card); border:1px solid var(--border-strong); border-radius:16px; padding:22px;}
+.tool .qs{display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:14px;}
+.tool label{display:block; font-family:var(--mono); font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; color:var(--blue); margin-bottom:6px;}
+.tool select{width:100%; font-family:var(--sans); font-size:.9rem; color:var(--text); background:var(--bg); border:1px solid var(--border); border-radius:10px; padding:10px 12px;}
+.out{margin-top:18px; display:grid; gap:12px;}
+.out .box{background:var(--bg); border:1px solid var(--border); border-radius:12px; padding:14px 16px; font-size:.9rem;}
+.out .box h6{margin:0 0 6px; font-family:var(--mono); font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; color:var(--faint);} .out .box ul{margin:0; color:var(--dim);}
+.out .title{font-family:var(--serif); font-size:1.15rem; margin:0; display:flex; gap:10px; align-items:center; flex-wrap:wrap;}
+
+.ladder{counter-reset:s; display:grid; gap:10px; margin:12px 0;}
+.step{counter-increment:s; position:relative; background:var(--bg); border:1px solid var(--border); border-radius:12px; padding:12px 16px 12px 52px; font-size:.88rem; color:var(--dim);}
+.step::before{content:counter(s); position:absolute; left:14px; top:12px; width:26px; height:26px; border-radius:50%; background:var(--blue-bg); color:var(--blue); border:1px solid rgba(88,166,255,.35); display:flex; align-items:center; justify-content:center; font-family:var(--mono); font-weight:600; font-size:.8rem;}
+.step b{color:var(--text);} .step .badge{margin-left:6px;}
+
+.qcard{background:var(--bg-card); border:1px solid var(--border); border-radius:14px; padding:20px; margin-bottom:14px;}
+.qcard h5{margin:0 0 12px; font-size:.97rem; font-weight:500; line-height:1.65;} .qcard h5 span{font-family:var(--mono); color:var(--blue); margin-right:8px;}
+.qopt{display:block; width:100%; text-align:left; font-family:var(--sans); font-size:.9rem; color:var(--text); background:var(--bg); border:1px solid var(--border); border-radius:10px; padding:10px 14px; margin-bottom:8px; cursor:pointer;}
+.qopt:hover{border-color:var(--blue);} .qopt.ok{border-color:var(--green); background:var(--green-bg);} .qopt.no{border-color:var(--red); background:var(--red-bg);}
+.exp{display:none; margin-top:10px; font-size:.88rem; color:var(--dim); border-left:3px solid var(--green); padding:8px 14px; background:var(--bg);} .qcard.done .exp{display:block;}
+.score{font-family:var(--mono); font-size:.85rem; color:var(--dim);}
+
+ol.refs{list-style:none; counter-reset:r; padding:0; font-size:.84rem; color:var(--dim);}
+ol.refs li{counter-increment:r; position:relative; padding:9px 0 9px 38px; border-bottom:1px dashed var(--border);}
+ol.refs li::before{content:"["counter(r)"]"; position:absolute; left:0; font-family:var(--mono); color:var(--blue); font-size:.78rem;}
+.st{font-family:var(--mono); font-size:.64rem; margin-left:8px; padding:1px 7px; border-radius:999px;}
+.st.v{background:var(--green-bg); color:var(--green);} .st.u{background:var(--amber-bg); color:var(--amber);}
+
+footer{padding:34px 24px; color:var(--faint); font-size:.85rem; border-top:1px solid var(--border);}
+footer .wrap{display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;}
+:focus-visible{outline:3px solid var(--blue); outline-offset:2px;}
+@media (prefers-reduced-motion:reduce){*{transition:none !important; scroll-behavior:auto !important;}}
+@media print{.topnav{display:none;}}
+
+.mn{background:var(--bg-card);border:1px solid var(--border-strong);border-radius:14px;padding:16px 20px;margin:16px 0;font-size:.92rem}
+.mn b.k{font-family:var(--mono);color:var(--amber);font-size:1.05rem}
+</style>
+</head>
+<body>
+<script src="assets/site-header.js"></script>
+
+<nav class="topnav" aria-label="本頁章節">
+  <div class="links"><a href="#check">證據查核</a><a href="#map">分類地圖</a><a href="#hypnic">入睡抽動</a><a href="#plmd">PLMD</a><a href="#rls">RLS</a><a href="#risk">退化風險</a><a href="#tool">三問工具</a><a href="#practice">臨床建議</a><a href="#quiz">自我測驗</a><a href="#refs">參考文獻</a></div>
+</nav>
+
+<header class="hero">
+  <div class="hero-in">
+    <div class="eyebrow">Sleep Medicine · Movement Disorders · Neurodegeneration</div>
+    <h1>睡眠中的不隨意運動與神經退化：誰是前驅標記，誰只是路人</h1>
+    <p class="lede">入睡抽動、週期性肢體運動、不寧腿症候群，在門診常被一起問「會不會是帕金森氏症或失智症的前兆」。近十年的答案並不一致：真正可靠的前驅標記是快速動眼期睡眠行為障礙（RBD），其餘三者多半是「風險不確定」或「非特異性」。治療面也出現明顯轉向：多巴胺促效劑降級，gabapentinoid 與鐵劑升級。</p>
+    <div class="stats">
+      <div class="stat"><b>73.5%</b><span>isolated RBD 追蹤 12 年轉為突觸核蛋白病的累積風險（約 6.3%／年）[15]</span></div>
+      <div class="stat"><b>−0.05 年</b><span>韓國 RLS 與帕金森氏症研究：15 年 RMST 差異約 18 天，臨床意義有限 [1]</span></div>
+      <div class="stat"><b>Conditional ↓</b><span>AASM 指引對多巴胺促效劑為「條件性不建議」；gabapentinoid、靜脈 FCM 為強建議 [16]</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="block" id="check">
+  <div class="wrap">
+    <div class="label"><span class="n">01</span>證據查核</div>
+    <h2>哪些說法需要修正或加註</h2>
+    <p class="intro">灰色刪除線是原資料的說法；綠色是回到原始研究或官方摘要比對後的內容。</p>
+    <div class="check">
+      <h3>查核紀錄</h3><p class="sub">5 項修正、其餘列於折疊清單。</p>
+
+      <div class="row">
+        <div class="old"><span class="m">−</span><span class="t">韓國 NHIS-老年世代：2,501 例新發 RLS，「追蹤 12 年」，aHR 1.46</span></div>
+        <div class="new"><span class="m">+</span><span>數字屬實（全因失智 aHR 1.46、血管性失智 1.81、阿茲海默 1.38、多巴胺促效劑使用者 aHR 1.00），但「12 年」是<b>觀察窗</b>，兩組<b>平均追蹤只有約 3.9 年</b>；族群為 ≥60 歲（平均 73.4 歲）。RLS 是用診斷碼定義，不是經問卷確認。</span></div>
+        <div class="src">[4] 已核對（全文摘要）</div>
+      </div>
+      <div class="row">
+        <div class="old"><span class="m">−</span><span class="t">RLS 與帕金森氏症：RMST 只差約 0.05 年，臨床意義有限</span></div>
+        <div class="new"><span class="m">+</span><span>屬實：9,919 對配對，PD 1.6% vs 1.0%；15 年 RMST 差 −0.05 年（−0.07 至 −0.03）；未用多巴胺促效劑者 PD 2.1%（−0.09 年），用藥者 0.5%（+0.03 年）。作者自己列出的限制：診斷靠 ICD-10 碼（可能把 RBD 誤診成 RLS）、無法分原發或次發 RLS、無法證明因果；族群 62.8% 為女性，與先前只收男性的退伍軍人研究不同。</span></div>
+        <div class="src">[1] 已核對（全文摘要）；[2] 社論內容引用既有</div>
+      </div>
+      <div class="row">
+        <div class="old"><span class="m">−</span><span class="t">退伍軍人世代 RLS 與 PD：配對 HR 2.57、全世代 HR 2.81</span></div>
+        <div class="new"><span class="m">+</span><span>數字屬實（3,481,506 人、RLS 58,475 人、配對 100,882 人；約 93% 男性、追蹤約 8 年）。作者自己提醒：<b>絕對風險很低</b>，診斷靠 ICD-9 碼，殘餘干擾無法排除。</span></div>
+        <div class="src">[13] 已核對（全文）</div>
+      </div>
+      <div class="row">
+        <div class="old"><span class="m">−</span><span class="t">RBD 每年 phenoconversion 6%–8%，12 年內 73.5%（引 Handbook 章節）</span></div>
+        <div class="new"><span class="m">+</span><span>原始研究是 Postuma 2019（Brain）：24 個中心、1,280 人，約 <b>6.3%／年</b>，12 年累積 <b>73.5%</b>；認知預測因子（MCI 的 HR 約 1.9–2.4）。「最終超過 80%」為長期追蹤的文獻共識，未逐項核對。</span></div>
+        <div class="src">[15] 已核對（摘要）</div>
+      </div>
+      <div class="row">
+        <div class="old"><span class="m">−</span><span class="t">「AASM 2025 RLS 指引已將長期多巴胺促效劑降級」</span></div>
+        <div class="new"><span class="m">+</span><span>方向正確，精確說法：AASM 指引對 levodopa、pramipexole、ropinirole、rotigotine 為<b>條件性不建議（conditional against）</b>，cabergoline 為強烈不建議；gabapentin、pregabalin、gabapentin enacarbil 與靜脈 ferric carboxymaltose 為<b>強建議</b>；口服 ferrous sulfate、其他靜脈鐵、oxycodone ER 等阿片類、雙側周邊腓神經高頻刺激為條件性建議。官方摘要頁<b>沒有列出數字門檻</b>：「ferritin ≤75 ng/mL、TSAT &lt;20%」「augmentation 閾值劑量」等細節來自綜述 [5][7]，未核對指引全文。</span></div>
+        <div class="src">[16] 已核對（AASM 官方摘要頁）</div>
+      </div>
+      <details class="fold"><summary>補充與未核實項目</summary>
+        <ul>
+          <li>入睡抽動「成人約 70% 一生中曾出現、約 10% 每日」、ICSD-3 診斷條件、polymyography 的 50–250 ms：引自 [10][11][12]，未逐項核對。</li>
+          <li>PLMS 的 AASM 判讀準則（0.5–5 秒、≥8 µV、連續 ≥4 個、間距 5–90 秒）、PLMI ≥15／小時、「25.3% 社區族群超標」：引自 [5]，未核對。</li>
+          <li>PLMS 與腦小血管疾病（Fazekas OR 2.8、OR 5.9）、PLMI ≥30 者心血管風險 HR 1.87、169,393 人研究 RLS 心血管風險 HR 1.53：引自綜述 [3][5]，原始研究未逐項核對，結果並不一致。</li>
+          <li>多巴胺促效劑 augmentation「10 年內高達 70%」：文獻估計範圍很寬（不同研究定義與追蹤不同），僅作為「風險不可忽視」的教學數字 [7]。</li>
+          <li>RLS 的 7T QSM、神經超音波、H-MRS 等影像結果為小型研究，不能用來診斷個別病人 [8][9]。</li>
+          <li>孟德爾隨機化「並不支持 RLS 與 PD 因果」引自社論 [2]，未回到原始 MR 研究。</li>
+        </ul>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="map">
+  <div class="wrap">
+    <div class="label"><span class="n">02</span>分類地圖</div>
+    <h2>先問一個問題：動作只在睡眠中出現嗎？</h2>
+    <p class="intro">白天也有（帕金森氏症、肌張力不全、舞蹈症、本態性顫抖）→ 是「白天運動障礙延伸到睡眠」。只在睡眠中出現 → 再分簡單型與複雜型；複雜型（夢境演出行為、睡遊、夜驚）通常指向 parasomnia 或夜間癲癇 [6][12]。</p>
+    <div class="mn"><b class="k">入 · 週 · 夢 · 想</b>　入睡抽動（只在入睡期）→ 週期性（下肢、20–40 秒）→ 夢境演出（REM）→ 想動腿（清醒時的衝動）。每一項對應一個診斷，也對應不同的退化風險。</div>
+    <div class="tw"><table>
+      <thead><tr><th>疾病</th><th>特徵</th><th>診斷</th><th>與神經退化</th></tr></thead>
+      <tbody>
+        <tr><td>入睡抽動</td><td>入睡瞬間突發、短暫、非週期性，常伴墜落感、閃光、莫名驚恐</td><td>臨床診斷，通常不需檢查 [6][12]</td><td><span class="pill p-blue">無關</span></td></tr>
+        <tr><td>PLMD</td><td>睡眠中重複刻板的下肢屈曲，週期性</td><td>vPSG + 臨床症狀 + 排除其他原因 [5]</td><td><span class="pill p-amber">非特異，血管風險相關</span></td></tr>
+        <tr><td>RLS</td><td>清醒時的腿部衝動，休息惡化、活動緩解、夜間加重</td><td>純臨床（ICSD-3-TR）[5][10]</td><td><span class="pill p-amber">風險不確定</span></td></tr>
+        <tr><td>RBD</td><td>REM 期失去肌肉鬆弛，演出夢境、可能傷人傷己</td><td>vPSG 證實 REM 無張力 [6][14]</td><td><span class="pill p-red">強前驅標記</span></td></tr>
+      </tbody></table></div>
+  </div>
+</section>
+
+<section class="block" id="hypnic">
+  <div class="wrap">
+    <div class="label"><span class="n">03</span>入睡抽動</div>
+    <h2>Hypnic jerk（sleep starts）</h2>
+    <div class="grid">
+      <div class="card c-blue"><h4>臨床表現</h4><ul>
+        <li>發生在清醒與睡眠轉換期；突發、短暫、非週期性，可涉及全身或一或多個肢體，雙側或單側。</li>
+        <li>常合併墜落感、閃光或幻覺、疼痛感、莫名驚恐、聽覺性入睡抽動（腦中爆響感）[10][11]。</li>
+        <li>屬生理現象；ICSD-3 歸為「睡眠相關運動障礙中的孤立症狀與正常變異」[11]。</li>
+        <li>誘發因子：咖啡因過量、中樞刺激劑、SSRI、壓力、睡前劇烈運動、睡眠剝奪 [10][11]。</li></ul>
+        <div class="foot"><span>多為專家意見與小型觀察</span><span>[10][11]</span></div></div>
+      <div class="card c-purple"><h4>診斷與鑑別</h4><ul>
+        <li>ICSD-3：睡前突發短暫抽動（腿或手臂）且伴墜落感、感官閃光或入睡夢境，無法用其他疾病解釋 [12]。</li>
+        <li>疑似加重型或需與癲癇鑑別時，用 polymyography + PSG：肌肉爆發持續 50–250 ms；EEG 無癲癇樣放電、無皮質前電位 [11]。</li>
+        <li>鑑別：脊髓固有性肌躍症（入睡期）、hyperekplexia、癲癇性肌躍、RLS 相關不規則抽動、入睡前足部震顫（HFT）／交替性腿部肌肉活化（ALMA）。關鍵在僅入睡期、無週期性、無刻板 [11][12]。</li></ul>
+        <div class="foot"><span>診斷靠臨床</span><span>[6][11][12]</span></div></div>
+      <div class="card c-green"><h4>處置與預後</h4><ul>
+        <li>衛教、說明良性本質、睡眠衛生、避免誘因（咖啡因、刺激劑、壓力）。</li>
+        <li>加重型（反覆、叢集、強度遞增）造成入睡困難與焦慮者，可短期使用低劑量 clonazepam [10][11]。</li>
+        <li>常被誤認為癲癇而接受不必要的檢查。成人新發、非對稱、刻板、伴其他神經徵象者才安排影像（必要時腦幹）與 EEG [6][10][11]。</li></ul>
+        <div class="foot"><span>不是神經退化前驅標記</span><span>[10][11]</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="plmd">
+  <div class="wrap">
+    <div class="label"><span class="n">04</span>週期性肢體運動</div>
+    <h2>PLMS 是觀察，PLMD 是診斷</h2>
+    <div class="callout amber"><h5>最重要的一句</h5><p><b>PLMI 升高本身不等於 PLMD。</b>PLMD 是排除性診斷：必須同時有臨床症狀（失眠或日間嗜睡），且無法用其他睡眠障礙或醫學狀況解釋（尤其是未治療的 OSA、RLS、藥物如抗憂鬱劑）才成立 [5]。</p></div>
+    <div class="grid">
+      <div class="card c-blue"><h4>定義與判讀 [5]</h4><ul>
+        <li>典型為大腳趾背屈合併踝、膝、髖的 triple flexion，脊髓（尤其胸腰段）被視為主要產生器，多巴胺功能異常被認為是核心機制之一。</li>
+        <li>AASM 判讀：持續 0.5–5 秒、振幅至少高於基準肌電 8 µV、連續至少 4 個、間距 5–90 秒（兩腿動作相隔 5 秒內算一個）。</li>
+        <li>成人 PLMI ≥15／小時為異常，但盛行率隨年齡上升，社區族群超標比例高，顯示其非特異性。</li>
+        <li>約 80% 的 RLS 患者有 PLMS，PLMS 是 RLS 的支持性特徵（70–90%）。</li></ul></div>
+      <div class="card c-red"><h4>自律神經與心血管</h4><ul>
+        <li>每次 PLMS 伴隨短暫交感活化：心率約上升 10%，收縮壓上升 20–30 mmHg、舒張壓 10–12 mmHg [5]。</li>
+        <li>PLMI ≥30／小時者之冠心病、中風、TIA 與全因死亡風險增加（綜述引用，非逐項核實）[3]。</li>
+        <li>與腦小血管疾病（CSVD）的關係並不一致：小型研究顯示 PLMI ≥5／小時與白質高訊號相關，較大規模分析未能確認，且 PLMS 有明顯夜間變異 [3]。</li></ul></div>
+      <div class="card c-amber"><h4>陷阱與治療</h4><ul>
+        <li>PLMS 常被誤判為 RBD，反之 RBD 的夢境演出也常被誤判為 PLMS，進而錯誤診斷為 RLS：這是 RLS–PD 關聯研究最重要的偏差來源之一 [2]。</li>
+        <li>治療僅在有臨床意義時：原則與 RLS 相近，gabapentinoid 為首選；不應以多巴胺促效劑治療單純 PLMS，可能誘發 RLS 並導致 augmentation [5]。</li>
+        <li>AASM 指引對成人 PLMD 的 triazolam、valproic acid 為條件性不建議 [16]。</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="rls">
+  <div class="wrap">
+    <div class="label"><span class="n">05</span>不寧腿症候群</div>
+    <h2>RLS：表現、診斷、鑑別、影像與治療</h2>
+    <div class="mn"><b class="k">URGE</b>　<b>U</b>rge to move（想動腿的衝動）・<b>R</b>est 休息惡化・<b>G</b>etting active 活動緩解・<b>E</b>vening 傍晚夜間加重。</div>
+    <h3>診斷標準（ICSD-3-TR，純臨床診斷）[5][10]</h3>
+    <div class="ladder">
+      <div class="step">想動腿的衝動，通常伴隨或由腿部不適、不愉快感覺所引起。</div>
+      <div class="step">在休息或不活動（躺、坐）時開始或惡化。</div>
+      <div class="step">活動（走動、伸展）可部分或完全緩解，且只要活動持續即有效。</div>
+      <div class="step">症狀僅或主要在傍晚／夜間出現。</div>
+      <div class="step">以上特徵無法以其他醫學或行為狀況更好地解釋（夜間腿抽筋、姿勢性不適、肌痛、靜脈鬱積、關節炎、習慣性抖腳）。</div>
+      <div class="step">（臨床門檻）症狀造成困擾、擔憂、睡眠障礙或日間功能受損。</div>
+    </div>
+    <p style="font-size:.9rem;color:var(--dim)">不需 PSG；套用 ICSD 準則的特異度約 70%，若再排除姿勢性不適與腿抽筋可提升至約 94%（綜述數字）[10]。PSG 的角色：記錄支持性 PLMS、排除 OSA、鑑別疑似 RBD 或非典型表現。</p>
+    <div class="grid">
+      <div class="card c-purple"><h4>流行病學與特殊現象</h4><ul>
+        <li>整體盛行率 4.4%–11.5%，北美與歐洲 4%–14%；符合嚴格準則且排除 mimics 者 0.4%–2.4%；臨床上「有意義之 RLS」（每週至少 2 天、中重度困擾）在歐美約 2.7%；女性為男性約 2 倍 [3][5][10]。</li>
+        <li>睡眠結構改變一致：總睡眠時間、睡眠效率、N2 與 REM 比例下降，入睡後清醒時間、覺醒指數上升 [5]。</li>
+        <li>RLS 患者主觀與客觀嗜睡增加，卻難以白天入睡，反映疾病本身的 hyperarousal [5]。</li></ul></div>
+      <div class="card c-red"><h4>鑑別診斷 [3][5][7][10]</h4><ul>
+        <li>夜間腿抽筋、姿勢性不適、肌痛、靜脈鬱積、關節炎、習慣性抖腳。</li>
+        <li>周邊神經病變、抗精神病藥物所致靜坐不能（akathisia）、脊髓病變、神經根病變、注意力不足過動症。</li>
+        <li>藥物／物質誘發或加重：SSRI、SNRI、TCA、抗組織胺、抗精神病藥、metoclopramide、酒精、咖啡因。抗憂鬱劑中 bupropion 是唯一不加重 RLS 者，可考慮轉換。</li>
+        <li>次發原因：<b>鐵缺乏、末期腎病（含洗腎）</b>、懷孕。</li></ul></div>
+      <div class="card c-teal"><h4>影像與機轉 [5][8][9]</h4><ul>
+        <li>結構性 MRI 無特異病灶；病理未發現下視丘 A11 細胞體退化，不支持 RLS 為典型神經退化過程。</li>
+        <li>鐵相關影像：MRI relaxometry、相位影像、7T QSM 多顯示黑質、視丘、豆狀核等區域鐵含量降低；與主觀嚴重度（IRLSSG 分數）多未見一致相關。</li>
+        <li>經顱超音波：RLS 黑質低回音（鐵缺乏），與 PD 的高回音相反，具鑑別價值。</li>
+        <li>功能影像（PET、SPECT）對多巴胺系統結果互相矛盾；H-MRS 顯示視丘麩胺酸升高，支持 hyperarousal。</li>
+        <li>近十年機轉更新：不是單純「多巴胺不足」，而是腦鐵缺乏導致的 hyperdopaminergic 狀態，同時涉及麩胺酸過度活化、腺苷、內生性類鴉片與 CGRP 路徑。</li></ul></div>
+    </div>
+    <h3>藥物治療：AASM 指引的轉向 [16]</h3>
+    <div class="tw"><table>
+      <thead><tr><th>類別</th><th>AASM 建議</th><th>重點</th></tr></thead>
+      <tbody>
+        <tr><td>Gabapentin／pregabalin／gabapentin enacarbil</td><td><span class="pill p-blue">強建議（for）</span></td><td>不造成 augmentation；副作用：頭暈、步態不穩、水腫、嗜睡；腎功能不全要調整劑量 [5][7]</td></tr>
+        <tr><td>靜脈 ferric carboxymaltose</td><td><span class="pill p-blue">強建議（for）</span></td><td>證據最強；注意低磷血症（綜述引用發生率 40%–70%；FIRM 試驗 50.8% vs 0.9%）[5]</td></tr>
+        <tr><td>口服 ferrous sulfate、其他靜脈鐵</td><td><span class="pill p-amber">條件性建議</span></td><td>隔日早晨空腹並搭配維生素 C；數字門檻見查核紀錄 [5][16]</td></tr>
+        <tr><td>Oxycodone ER 等阿片類</td><td><span class="pill p-amber">條件性建議，需謹慎</span></td><td>用於頑固型或 augmentation；5 年註冊研究多數人劑量穩定，methadone 需監測 QTc [5][7]</td></tr>
+        <tr><td>雙側腓神經高頻刺激</td><td><span class="pill p-amber">條件性建議</span></td><td>4 週雙盲假手術對照（n=133）IRLSSG 降低 3.4 分；FDA 核准 [5][7]</td></tr>
+        <tr><td>多巴胺促效劑（levodopa、pramipexole、ropinirole、rotigotine）</td><td><span class="pill p-red">條件性不建議</span></td><td>長期使用 augmentation 風險（症狀提前、擴及肢體、強度增加）；衝動控制障礙與睡眠發作；減藥要慢 [5][7]</td></tr>
+        <tr><td>Cabergoline</td><td><span class="pill p-red">強烈不建議</span></td><td>—</td></tr>
+        <tr><td>末期腎病（ESRD）的 RLS</td><td><span class="pill p-amber">條件性建議</span></td><td>gabapentin；靜脈 iron sucrose + 維生素 C [16]</td></tr>
+      </tbody></table></div>
+    <div class="callout green"><h5>治療順序重寫</h5><p>先處理次發原因（鐵缺乏、末期腎病、藥物）與共病睡眠障礙（尤其 OSA）→ 第一線：gabapentinoid 和／或鐵劑 → 頑固型或 augmentation：靜脈鐵、阿片類、腓神經刺激等多模式，並緩慢停減多巴胺促效劑 [5][7][16]。RLS 的實驗室檢查核心是早晨空腹鐵質面板（ferritin、鐵、TIBC、TSAT），檢查前一日停用含鐵補充品與高鐵食物 [5]。</p></div>
+  </div>
+</section>
+
+<section class="block" id="risk">
+  <div class="wrap">
+    <div class="label"><span class="n">06</span>神經退化風險</div>
+    <h2>分層解讀：誰是「強關聯」，誰是「不確定」</h2>
+    <div class="tw"><table>
+      <thead><tr><th>情況</th><th>主要證據</th><th>判讀</th></tr></thead>
+      <tbody>
+        <tr><td>isolated RBD</td><td>1,280 人、約 6.3%／年、12 年 73.5% 轉為帕金森氏症、路易氏體失智症或 MSA；認知變差者風險更高 [15]</td><td><span class="pill p-red">強前驅標記</span></td></tr>
+        <tr><td>RLS → 帕金森氏症</td><td>退伍軍人 HR 2.57–2.81（男性為主、診斷碼）[13]；韓國 15 年 RMST 差僅 −0.05 年 [1]；孟德爾隨機化與基因研究不支持因果 [2]</td><td><span class="pill p-amber">風險不確定</span></td></tr>
+        <tr><td>RLS → 失智症</td><td>≥60 歲：全因 aHR 1.46、血管性 1.81、阿茲海默 1.38；多巴胺促效劑 aHR 1.00；平均追蹤約 3.9 年 [4]</td><td><span class="pill p-amber">相關，血管性較強</span></td></tr>
+        <tr><td>RLS／PLMS ↔ 腦血管與心血管病</td><td>雙向關係：中風後新發 RLS（綜述估計 12–25%）、中風前既有 RLS 者皮質下病灶為主；共享交感過度活化、非勺型血壓、發炎、缺氧等 [3]</td><td><span class="pill p-amber">關聯一致，仍屬相關</span></td></tr>
+        <tr><td>PLMS</td><td>與 CSVD 標記關聯不一致，多變項校正後常消失；嚴重 PLMS 與認知下降的報告證據不足 [3][5][6]</td><td><span class="pill p-blue">非特異</span></td></tr>
+        <tr><td>入睡抽動</td><td>只有零星個案與小型觀察 [10][11]</td><td><span class="pill p-blue">無風險訊號</span></td></tr>
+      </tbody></table></div>
+    <div class="callout red"><h5>為什麼 RLS 與 PD 的關聯會被高估</h5><ul>
+      <li>診斷碼未經專科確認，RBD 可能被誤診成 PLMS 再誤診成 RLS [1][2]。</li>
+      <li>RLS 患者較常轉介神經科，造成偵測偏差；停藥者多為非 RLS；多巴胺藥物可能遮蔽帕金森症狀而延遲診斷 [2]。</li>
+      <li>大規模孟德爾隨機化與基因研究（已找到 164 個 RLS 風險基因座，引自社論）並未支持 RLS 與 PD 的因果關係 [2]。</li></ul></div>
+  </div>
+</section>
+
+<section class="block" id="tool">
+  <div class="wrap">
+    <div class="label"><span class="n">07</span>記憶與練習</div>
+    <h2>三問分流：夜間不隨意運動先問什麼？</h2>
+    <p class="intro">教學用分流（依 [6][10][14] 的臨床思路整理，不是經驗證的診斷工具）。</p>
+    <div class="tool">
+      <div class="qs">
+        <div><label for="qa">動作什麼時候出現？</label><select id="qa"><option value="onset">只在剛入睡的瞬間</option><option value="period">睡眠中，每 20–40 秒重複，下肢為主</option><option value="rem">睡眠後半夜，夢境演出、喊叫或揮拳</option><option value="awake">清醒、休息時有想動腿的衝動</option></select></div>
+        <div><label for="qb">是否有傷人或自傷</label><select id="qb"><option value="no">否</option><option value="yes">是（受傷或曾打到床伴）</option></select></div>
+        <div><label for="qc">年齡與神經徵象</label><select id="qc"><option value="plain">無其他神經徵象</option><option value="flag">非對稱、進行性、嗅覺或自律神經症狀、認知變差</option></select></div>
+      </div>
+      <div class="out" id="out"></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="practice">
+  <div class="wrap">
+    <div class="label"><span class="n">08</span>臨床建議</div>
+    <h2>近十年最重要的可操作改變</h2>
+    <div class="ladder">
+      <div class="step"><b>不要把 RLS／PLMS 當作 PD 的篩檢工具。</b>向患者說明風險統計上略增但絕對風險極低、因果未確立；若出現非對稱、快速進展的動作或嗅覺、自律神經、認知等非動作症狀，應尋求神經科評估 [1][2][13]。</div>
+      <div class="step"><b>任何疑似夜間不隨意運動，先問三個問題：</b>只在入睡期？呈週期性且只在下肢？有夢境演出與傷害風險？疑似 RBD 者安排 vPSG 並長期追蹤，因為它是突觸核蛋白病的高效前驅標記 [10][14][15]。</div>
+      <div class="step"><b>RLS 先查鐵。</b>早晨空腹 ferritin、鐵、TIBC、TSAT，並檢視誘發藥物（尤其抗憂鬱劑、抗組織胺、抗精神病藥）[5]。</div>
+      <div class="step"><b>用藥順序改寫：</b>gabapentinoid ± 鐵劑為第一線；多巴胺促效劑不再是預設，已在使用者要留意 augmentation，並緩慢減量 [5][7][16]。</div>
+      <div class="step"><b>PLMD 是排除性診斷：</b>PLMI ≥15／小時單獨存在不需治療；僅在合併失眠或日間症狀且無其他解釋時才治療 [5]。</div>
+    </div>
+    <div class="callout blue"><h5>與洗腎的連結</h5><p>末期腎病是 RLS 的重要次發原因，AASM 對 ESRD 病人的 RLS 有獨立建議（gabapentin、靜脈 iron sucrose 加維生素 C，皆為條件性建議）[16]。洗腎病人使用 gabapentinoid 要特別注意蓄積造成的鎮靜與步態不穩，劑量應依腎功能與透析調整（可搭配本站「洗腎中低血壓」與「洗腎病人手部神經病變」兩頁一起讀）。</p></div>
+    <div class="callout amber"><h5>請自行確認</h5><p>我沒有查到台灣專屬的 RLS／RBD 流行病學資料、健保對 gabapentinoid、靜脈鐵劑（如 ferric carboxymaltose）或腓神經刺激裝置在 RLS 的給付規定，用於臨床前請對照所在機構的規範。</p></div>
+  </div>
+</section>
+
+<section class="block" id="quiz">
+  <div class="wrap">
+    <div class="label"><span class="n">09</span>自我檢核</div>
+    <h2>八題觀念測驗</h2>
+    <div id="quizBox"></div>
+    <p class="score" id="score"></p>
+  </div>
+</section>
+
+<section class="block" id="refs" style="border-bottom:none;">
+  <div class="wrap">
+    <div class="label"><span class="n">10</span>參考文獻</div>
+    <h2>References</h2>
+    <p style="font-size:.85rem;color:var(--dim);">「已核對」＝這次回到原文或可靠摘要比對過；「引用既有」＝文獻存在，但這次沒有重新比對其中的數字。</p>
+    <ol class="refs">
+      <li>Bang M, Park D, Kim JH, Kim HS. Risk of Parkinson disease among patients with restless leg syndrome. <em>JAMA Netw Open</em>. 2025;8(10):e2535759. DOI: 10.1001/jamanetworkopen.2025.35759 <span class="st v">已核對（全文摘要）</span></li>
+      <li>Baron MS. Uncertain risk of Parkinson disease among people with restless leg syndrome. <em>JAMA Netw Open</em>. 2025;8(10):e2535766. DOI: 10.1001/jamanetworkopen.2025.35766 <span class="st u">引用既有（社論，未逐項核對）</span></li>
+      <li>Farhani N, Costa YS, Rozik M, Spruyt K, Walters AS, Boulos MI. Restless legs syndrome and periodic limb movements of sleep: the relationship with stroke and other cerebrovascular disease. <em>Nat Rev Neurol</em>. 2025;22(1):37-53. DOI: 10.1038/s41582-025-01161-z <span class="st u">引用既有</span></li>
+      <li>Kim KY, Kim EH, Lee M, Ha J, Jung I, Kim E. Restless leg syndrome and risk of all-cause dementia: a nationwide retrospective cohort study. <em>Alzheimers Res Ther</em>. 2023;15(1). DOI: 10.1186/s13195-023-01191-z <span class="st v">已核對（全文摘要）</span></li>
+      <li>Gorantla S. Restless legs syndrome and periodic limb movements. <em>Continuum</em>. 2026;32(4):1117-1141. DOI: 10.1212/CON.0000000000001741 <span class="st u">引用既有</span></li>
+      <li>Bargiotas P, Bassetti CL. Sleep-related movement disorders and disturbances of motor control. <em>Curr Opin Neurol</em>. 2017;30(4):405-415. DOI: 10.1097/WCO.0000000000000466 <span class="st u">引用既有</span></li>
+      <li>Burini A, Pellitteri G, Merlino G, et al. Current and emerging pharmaceutical strategies for the treatment and management of restless legs syndrome. <em>Expert Rev Neurother</em>. 2024;24(10):997-1009. DOI: 10.1080/14737175.2024.2385947 <span class="st u">引用既有</span></li>
+      <li>Provini F, Chiaro G. Neuroimaging in restless legs syndrome. <em>Sleep Med Clin</em>. 2015;10(3):215-226. DOI: 10.1016/j.jsmc.2015.05.006 <span class="st u">引用既有</span></li>
+      <li>Li X, Allen RP, Earley CJ, et al. Brain iron deficiency in idiopathic restless legs syndrome measured by quantitative magnetic susceptibility at 7 tesla. <em>Sleep Med</em>. 2016;22:75-82. DOI: 10.1016/j.sleep.2016.05.001 <span class="st u">引用既有</span></li>
+      <li>Sleep-related motor disorders. In: <em>Handbook of Clinical Neurology</em>. Elsevier; 2023:383-397. DOI: 10.1016/B978-0-323-98818-6.00012-1 <span class="st u">引用既有</span></li>
+      <li>Chokroverty S, Bhat S, Gupta D. Intensified hypnic jerks. <em>J Clin Neurophysiol</em>. 2013;30(4):403-410. DOI: 10.1097/WNP.0b013e31829dde98 <span class="st u">引用既有</span></li>
+      <li>Walters AS. Clinical identification of the simple sleep-related movement disorders. <em>Chest</em>. 2007;131(4):1260-1266. DOI: 10.1378/chest.06-1602 <span class="st u">引用既有</span></li>
+      <li>Szatmari S Jr, Bereczki D, Fornadi K, Kalantar-Zadeh K, Kovesdy CP, Molnar MZ. Association of restless legs syndrome with incident Parkinson's disease. <em>Sleep</em>. 2016/2017;40(2):zsw065. DOI: 10.1093/sleep/zsw065 <span class="st v">已核對（全文，期別以期刊為準）</span></li>
+      <li>Joza S, Hu MT, Jung K, et al. Prodromal dementia with Lewy bodies in REM sleep behavior disorder: a multicenter study. <em>Alzheimers Dement</em>. 2023;20(1):91-102. DOI: 10.1002/alz.13386 <span class="st u">引用既有</span></li>
+      <li>Postuma RB, Iranzo A, Hu M, et al. Risk and predictors of dementia and parkinsonism in idiopathic REM sleep behaviour disorder: a multicentre study. <em>Brain</em>. 2019;142(3):744-759. <span class="st v">已核對（摘要）</span></li>
+      <li>American Academy of Sleep Medicine. Clinical practice guideline for the treatment of restless legs syndrome and periodic limb movement disorder in adults and children. <em>J Clin Sleep Med</em>. AASM 官方摘要頁（aasm.org）。 <span class="st v">已核對（官方摘要頁；發表年份與頁碼請以期刊為準）</span></li>
+    </ol>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><span>N-Teaching 神經科教學研究部 · 教學用途，不做為個別病人之診療依據</span><span><a href="index.html">返回首頁</a></span></div>
+</footer>
+<script>
+
+const QUIZ=[
+ {q:'下列哪一項是「有強證據」的神經退化前驅標記？',o:['入睡抽動','週期性肢體運動（PLMS）','isolated RBD','不寧腿症候群'],a:2,e:'1,280 人多中心研究：約 6.3%／年，12 年累積 73.5% 轉為帕金森氏症、失智症等突觸核蛋白病。其餘三者為非特異或風險不確定。'},
+ {q:'韓國 Bang 2025 研究的 15 年 RMST 差異約 −0.05 年，如何解讀？',o:['RLS 使 PD 提早約 5 年','臨床意義有限（約 18 天）','證明因果關係','PD 風險降低'],a:1,e:'統計上顯著但效果量極小；且診斷靠診斷碼，RBD 誤診為 RLS 可能造成偏差。'},
+ {q:'AASM 指引對多巴胺促效劑治療 RLS 的建議是？',o:['強建議第一線','條件性不建議（conditional against）','強烈不建議所有藥物','沒有提到'],a:1,e:'pramipexole、ropinirole、rotigotine、levodopa 為條件性不建議；gabapentinoid 與靜脈 FCM 為強建議。'},
+ {q:'PLMD 的診斷重點是？',o:['PLMI ≥15 即可診斷','需臨床症狀且無法由其他疾病解釋（排除性診斷）','必須有 RLS','只要 PSG 看到 PLMS'],a:1,e:'PLMI 升高很常見、非特異；必須有失眠或日間嗜睡，且排除 OSA、RLS、藥物等。'},
+ {q:'Kim 2023 韓國研究（RLS 與失智）的追蹤時間，正確的是？',o:['平均追蹤 12 年','12 年是觀察窗，平均追蹤約 3.9 年','平均追蹤 20 年','沒有追蹤'],a:1,e:'納入 ≥60 歲，2002–2013 觀察；兩組平均追蹤約 3.9 年。血管性失智 aHR 1.81 較高。'},
+ {q:'「URGE」記憶法涵蓋哪四個 RLS 特徵？',o:['衝動、休息惡化、活動緩解、傍晚夜間加重','疼痛、抽筋、發燒、麻木','藥物、鐵、腎、遺傳','睡眠、運動、飲食、壓力'],a:0,e:'Urge to move、Rest、Getting active 緩解、Evening/night 加重。'},
+ {q:'一位 65 歲男性，睡眠後半夜常大喊、揮拳打到床伴，下一步最合理？',o:['安排 vPSG 確認 REM 期無張力並長期追蹤','直接開多巴胺促效劑','當作入睡抽動衛教','只查 ferritin'],a:0,e:'疑似 RBD，需要 vPSG 確認；它是突觸核蛋白病的高效前驅標記，也要注意傷害風險。'},
+ {q:'洗腎病人合併 RLS，AASM 指引的條件性建議是？',o:['首選 pramipexole','gabapentin；靜脈 iron sucrose 加維生素 C','只能用阿片類','不需治療'],a:1,e:'ESRD 病人用 gabapentinoid 要依腎功能與透析調整劑量，並留意鎮靜與步態不穩。'}
+];
+const R={
+ hyp:{t:'入睡抽動（hypnic jerk）',p:'p-blue',f:['只在入睡瞬間、非週期','多為生理現象'],n:['衛教、睡眠衛生、減少咖啡因與刺激劑','加重型造成失眠者可短期低劑量 clonazepam','只在非典型時才做 EEG／影像']},
+ plm:{t:'疑似 PLMS／PLMD',p:'p-amber',f:['週期性、下肢、睡眠中','需 vPSG 才能判讀'],n:['先排除 OSA、RLS、藥物','PLMI 升高但無症狀不需治療','有失眠或日間症狀才考慮 gabapentinoid']},
+ rbd:{t:'疑似 RBD',p:'p-red',f:['夢境演出、喊叫、揮拳','可能傷人或自傷'],n:['安排 vPSG 確認 REM 期無張力','做好安全環境；長期追蹤動作、嗅覺、自律神經與認知','是突觸核蛋白病的強前驅標記']},
+ rls:{t:'疑似 RLS',p:'p-purple',f:['清醒時想動腿、休息惡化、活動緩解、夜間加重'],n:['純臨床診斷；查早晨空腹 ferritin、TSAT','檢視誘發藥物','第一線 gabapentinoid 和／或鐵劑；避免預設用多巴胺促效劑']}
+};
+function decide(a,b){ if(b==='yes'||a==='rem')return 'rbd'; if(a==='onset')return 'hyp'; if(a==='period')return 'plm'; return 'rls'; }
+(function(){
+  var qa=document.getElementById('qa'),qb=document.getElementById('qb'),qc=document.getElementById('qc'),out=document.getElementById('out');
+  function li(a){return a.map(function(x){return '<li>'+x+'</li>';}).join('');}
+  function render(){var r=R[decide(qa.value,qb.value)],flag=qc.value==='flag';
+    out.innerHTML='<p class="title">'+r.t+' <span class="pill '+r.p+'">教學推論</span></p><div class="box"><h6>符合的線索</h6><ul>'+li(r.f)+'</ul></div><div class="box"><h6>下一步</h6><ul>'+li(r.n)+'</ul></div>'+(flag?'<div class="box"><h6>警訊</h6><ul><li>有非對稱、進行性、嗅覺或自律神經症狀、認知變差：不論哪一型，都請神經科評估是否為突觸核蛋白病。</li></ul></div>':'<div class="box"><h6>注意</h6><ul><li>RLS、PLMS、入睡抽動都不應被當作 PD 的篩檢工具。</li></ul></div>');}
+  [qa,qb,qc].forEach(function(s){s.addEventListener('change',render);});render();
+})();
+
+(function(){
+  var box=document.getElementById('quizBox'),sc=document.getElementById('score'),right=0,done=0;
+  QUIZ.forEach(function(q,qi){
+    var c=document.createElement('div');c.className='qcard';
+    c.innerHTML='<h5><span>Q'+(qi+1)+'</span>'+q.q+'</h5><div class="o"></div><div class="exp"><b>解析：</b>'+q.e+'</div>';
+    var o=c.querySelector('.o');
+    q.o.forEach(function(t,oi){
+      var b=document.createElement('button');b.className='qopt';b.type='button';b.textContent=t;
+      b.addEventListener('click',function(){
+        if(c.classList.contains('done'))return;
+        c.classList.add('done');
+        var all=o.querySelectorAll('.qopt');all[q.a].classList.add('ok');
+        if(oi!==q.a){b.classList.add('no');}else{right++;}
+        done++;sc.textContent='目前：答對 '+right+' / '+done+'（共 '+QUIZ.length+' 題）';
+      });
+      o.appendChild(b);
+    });
+    box.appendChild(c);
+  });
+})();
+
+</script>
+</body>
+</html>
