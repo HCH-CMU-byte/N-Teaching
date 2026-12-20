@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>洗腎中低血壓（IDH）：從生理機轉到近十年證據｜HCH-FYH Neurology</title>
+<meta name="nt:category" content="neuromuscular">
+<meta name="nt:label" content="Dialysis · IDH">
+<meta name="nt:icon" content="📉">
+<meta name="nt:summary" content="洗腎中低血壓（IDH）為什麼會發生、為什麼會要命：容積、心臟、血管、神經調控四層機轉；診斷定義（nadir SBP）、風險評估、近十年各種處置的證據（降溫、UFR、鈉模式、midodrine、肺超音波）與頑固性 IDH 的選項。">
+<meta name="nt:tags" content="洗腎, 透析中低血壓, 自律神經, 降溫透析, MyTEMP">
+<meta name="nt:order" content="9">
+<meta name="nt:updated" content="2026-12-19">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700;900&family=Noto+Sans+TC:wght@400;500;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* 色票：與首頁（index.html）同一組深色色票 */
+:root{
+  --bg:#0d1117; --bg-card:#161b22; --bg-hover:#1c2128;
+  --border:rgba(255,255,255,.10); --border-strong:rgba(255,255,255,.20);
+  --text:#e6edf3; --dim:#8b949e; --faint:#6e7681;
+  --amber:#e3b341; --blue:#58a6ff; --green:#39d353; --red:#f0616f; --purple:#bc8cff; --teal:#2dd4bf;
+  --amber-bg:rgba(227,179,65,.10); --blue-bg:rgba(88,166,255,.10); --green-bg:rgba(57,211,83,.10);
+  --red-bg:rgba(240,97,111,.10); --purple-bg:rgba(188,140,255,.10); --teal-bg:rgba(45,212,191,.10);
+  --serif:'Noto Serif TC',serif; --sans:'Noto Sans TC',sans-serif; --mono:'IBM Plex Mono',monospace;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth; scroll-padding-top:64px;}
+body{margin:0; background:var(--bg); color:var(--text); font-family:var(--sans); line-height:1.75; -webkit-font-smoothing:antialiased;}
+a{color:var(--blue);}
+.wrap{max-width:920px; margin:0 auto; padding:0 24px;}
+
+.topnav{position:sticky; top:0; z-index:100; background:rgba(13,17,23,.94); backdrop-filter:blur(8px); border-bottom:1px solid var(--border); padding:8px 28px;}
+.topnav .links{display:flex; gap:2px; max-width:1100px; margin:0 auto; overflow-x:auto; scrollbar-width:none;}
+.topnav a{color:var(--dim); text-decoration:none; font-size:.84rem; padding:6px 12px; border-radius:6px; white-space:nowrap;}
+.topnav a:hover{background:var(--bg-hover); color:var(--text);}
+
+.hero{padding:64px 24px 44px; border-bottom:1px solid var(--border); background:radial-gradient(900px 300px at 10% -10%, rgba(88,166,255,.12), transparent 60%), radial-gradient(700px 260px at 100% 0, rgba(240,97,111,.08), transparent 60%);}
+.hero-in{max-width:920px; margin:0 auto;}
+.eyebrow{font-family:var(--mono); font-size:.76rem; letter-spacing:.1em; text-transform:uppercase; color:var(--blue); display:flex; align-items:center; gap:10px; margin-bottom:16px;}
+.eyebrow::before{content:""; width:26px; height:1px; background:var(--blue);}
+.hero h1{font-family:var(--serif); font-weight:900; font-size:clamp(1.6rem,4vw,2.4rem); line-height:1.38; margin:0 0 16px;}
+.hero p.lede{color:var(--dim); font-size:1.02rem; max-width:68ch; margin:0 0 26px;}
+.stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:14px;}
+.stat{background:var(--bg-card); border:1px solid var(--border); border-radius:12px; padding:16px 18px;}
+.stat b{display:block; font-family:var(--mono); font-size:1.5rem; font-weight:600; line-height:1.2;}
+.stat span{font-size:.82rem; color:var(--dim);}
+
+section.block{padding:54px 0; border-bottom:1px solid var(--border);}
+.label{font-family:var(--mono); font-size:.76rem; letter-spacing:.08em; text-transform:uppercase; color:var(--blue); margin-bottom:10px; display:flex; gap:10px; align-items:center;}
+.label .n{background:var(--blue-bg); color:var(--blue); border:1px solid rgba(88,166,255,.3); border-radius:6px; padding:1px 8px;}
+h2{font-family:var(--serif); font-size:clamp(1.3rem,2.6vw,1.8rem); margin:0 0 10px; font-weight:800;}
+h3{font-family:var(--serif); font-size:1.15rem; margin:34px 0 10px;}
+p.intro{color:var(--dim); max-width:72ch; margin:0 0 26px;}
+p{margin:0 0 12px;} ul{padding-left:20px; margin:6px 0 12px;} li{margin-bottom:4px;}
+
+.grid{display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(260px,1fr));}
+.card{background:var(--bg-card); border:1px solid var(--border); border-radius:12px; padding:20px; border-top:3px solid var(--c,var(--blue));}
+.card h4{margin:0 0 8px; font-family:var(--serif); font-size:1.02rem; line-height:1.5;}
+.card p,.card li{font-size:.9rem; color:var(--dim);} .card p:last-child{margin-bottom:0;}
+.card .foot{margin-top:12px; padding-top:10px; border-top:1px dashed var(--border); font-family:var(--mono); font-size:.72rem; color:var(--faint); display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;}
+.c-blue{--c:var(--blue);} .c-amber{--c:var(--amber);} .c-green{--c:var(--green);} .c-red{--c:var(--red);} .c-purple{--c:var(--purple);} .c-teal{--c:var(--teal);}
+.badge{display:inline-block; font-family:var(--mono); font-size:.68rem; font-weight:600; padding:2px 9px; border-radius:999px; white-space:nowrap;}
+.g-a{background:var(--green-bg); color:var(--green); border:1px solid rgba(57,211,83,.3);}
+.g-b{background:var(--amber-bg); color:var(--amber); border:1px solid rgba(227,179,65,.3);}
+.g-c{background:var(--red-bg); color:var(--red); border:1px solid rgba(240,97,111,.3);}
+.callout{border-radius:12px; padding:16px 18px; margin:18px 0; font-size:.92rem; border:1px solid var(--border); background:var(--bg-card);}
+.callout h5{margin:0 0 6px; font-size:.92rem;} .callout p:last-child{margin:0;} .callout ul{margin-bottom:0;}
+.callout.red{background:var(--red-bg); border-color:rgba(240,97,111,.3);}
+.callout.amber{background:var(--amber-bg); border-color:rgba(227,179,65,.3);}
+.callout.green{background:var(--green-bg); border-color:rgba(57,211,83,.3);}
+.callout.blue{background:var(--blue-bg); border-color:rgba(88,166,255,.3);}
+
+.check{background:#0a0e13; border:1px solid var(--border-strong); border-radius:16px; padding:22px 24px 8px;}
+.check h3{margin:0 0 6px;} .check .sub{color:var(--dim); font-size:.88rem; margin:0 0 16px;}
+.row{font-family:var(--mono); font-size:.82rem; line-height:1.85; border-top:1px solid var(--border); padding:14px 0;}
+.row div{display:flex; gap:10px; padding:2px 0;} .row .m{flex-shrink:0; width:14px;}
+.row .old{color:var(--faint);} .row .old .t{text-decoration:line-through; text-decoration-color:rgba(240,97,111,.6);} .row .old .m{color:var(--red);}
+.row .new{color:#d3ecdc;} .row .new .m{color:var(--green);}
+.row .src{color:var(--faint); font-size:.74rem; padding-left:24px;}
+details.fold{border-top:1px solid var(--border); padding:12px 0; font-size:.88rem;}
+details.fold summary{cursor:pointer; font-weight:600;} details.fold ul{color:var(--dim); font-size:.86rem;}
+
+.tw{overflow-x:auto; border:1px solid var(--border); border-radius:12px; background:var(--bg-card);}
+table{width:100%; border-collapse:collapse; font-size:.86rem; min-width:700px;}
+th,td{padding:11px 14px; border-bottom:1px solid var(--border); text-align:left; vertical-align:top;}
+th{font-family:var(--mono); font-size:.72rem; text-transform:uppercase; letter-spacing:.05em; color:var(--faint); background:rgba(255,255,255,.02);}
+tr:last-child td{border-bottom:none;} td{color:var(--dim);} td:first-child{color:var(--text); font-weight:500;}
+.pill{display:inline-block; font-family:var(--mono); font-size:.68rem; font-weight:600; padding:2px 9px; border-radius:999px;}
+.p-red{background:var(--red-bg); color:var(--red);} .p-amber{background:var(--amber-bg); color:var(--amber);} .p-blue{background:var(--blue-bg); color:var(--blue);} .p-purple{background:var(--purple-bg); color:var(--purple);}
+
+.switch{display:grid; grid-template-columns:1fr 1fr; gap:14px;} @media (max-width:700px){.switch{grid-template-columns:1fr;}}
+.sw{background:var(--bg-card); border:1px solid var(--border); border-radius:14px; padding:18px 20px; text-decoration:none; color:var(--text); display:block; border-top:3px solid var(--c);}
+.sw:hover{background:var(--bg-hover);} .sw h4{margin:0 0 6px; font-family:var(--serif);} .sw p{margin:0; color:var(--dim); font-size:.88rem;}
+
+.tool{background:var(--bg-card); border:1px solid var(--border-strong); border-radius:16px; padding:22px;}
+.tool .qs{display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:14px;}
+.tool label{display:block; font-family:var(--mono); font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; color:var(--blue); margin-bottom:6px;}
+.tool select{width:100%; font-family:var(--sans); font-size:.9rem; color:var(--text); background:var(--bg); border:1px solid var(--border); border-radius:10px; padding:10px 12px;}
+.out{margin-top:18px; display:grid; gap:12px;}
+.out .box{background:var(--bg); border:1px solid var(--border); border-radius:12px; padding:14px 16px; font-size:.9rem;}
+.out .box h6{margin:0 0 6px; font-family:var(--mono); font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; color:var(--faint);} .out .box ul{margin:0; color:var(--dim);}
+.out .title{font-family:var(--serif); font-size:1.15rem; margin:0; display:flex; gap:10px; align-items:center; flex-wrap:wrap;}
+
+.ladder{counter-reset:s; display:grid; gap:10px; margin:12px 0;}
+.step{counter-increment:s; position:relative; background:var(--bg); border:1px solid var(--border); border-radius:12px; padding:12px 16px 12px 52px; font-size:.88rem; color:var(--dim);}
+.step::before{content:counter(s); position:absolute; left:14px; top:12px; width:26px; height:26px; border-radius:50%; background:var(--blue-bg); color:var(--blue); border:1px solid rgba(88,166,255,.35); display:flex; align-items:center; justify-content:center; font-family:var(--mono); font-weight:600; font-size:.8rem;}
+.step b{color:var(--text);} .step .badge{margin-left:6px;}
+
+.qcard{background:var(--bg-card); border:1px solid var(--border); border-radius:14px; padding:20px; margin-bottom:14px;}
+.qcard h5{margin:0 0 12px; font-size:.97rem; font-weight:500; line-height:1.65;} .qcard h5 span{font-family:var(--mono); color:var(--blue); margin-right:8px;}
+.qopt{display:block; width:100%; text-align:left; font-family:var(--sans); font-size:.9rem; color:var(--text); background:var(--bg); border:1px solid var(--border); border-radius:10px; padding:10px 14px; margin-bottom:8px; cursor:pointer;}
+.qopt:hover{border-color:var(--blue);} .qopt.ok{border-color:var(--green); background:var(--green-bg);} .qopt.no{border-color:var(--red); background:var(--red-bg);}
+.exp{display:none; margin-top:10px; font-size:.88rem; color:var(--dim); border-left:3px solid var(--green); padding:8px 14px; background:var(--bg);} .qcard.done .exp{display:block;}
+.score{font-family:var(--mono); font-size:.85rem; color:var(--dim);}
+
+ol.refs{list-style:none; counter-reset:r; padding:0; font-size:.84rem; color:var(--dim);}
+ol.refs li{counter-increment:r; position:relative; padding:9px 0 9px 38px; border-bottom:1px dashed var(--border);}
+ol.refs li::before{content:"["counter(r)"]"; position:absolute; left:0; font-family:var(--mono); color:var(--blue); font-size:.78rem;}
+.st{font-family:var(--mono); font-size:.64rem; margin-left:8px; padding:1px 7px; border-radius:999px;}
+.st.v{background:var(--green-bg); color:var(--green);} .st.u{background:var(--amber-bg); color:var(--amber);}
+
+footer{padding:34px 24px; color:var(--faint); font-size:.85rem; border-top:1px solid var(--border);}
+footer .wrap{display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;}
+:focus-visible{outline:3px solid var(--blue); outline-offset:2px;}
+@media (prefers-reduced-motion:reduce){*{transition:none !important; scroll-behavior:auto !important;}}
+@media print{.topnav{display:none;}}
+
+.mn{background:var(--bg-card);border:1px solid var(--border-strong);border-radius:14px;padding:16px 20px;margin:16px 0;font-size:.92rem}
+.mn b.k{font-family:var(--mono);color:var(--amber);font-size:1.05rem}
+</style>
+</head>
+<body>
+<script src="assets/site-header.js"></script>
+
+<nav class="topnav" aria-label="本頁章節">
+  <div class="links"><a href="#check">證據查核</a><a href="#mech">機轉四層</a><a href="#harm">為何會要命</a><a href="#dx">診斷定義</a><a href="#risk">風險評估</a><a href="#tx">處置證據</a><a href="#tool">分型工具</a><a href="#gap">研究缺口</a><a href="#quiz">自我測驗</a><a href="#refs">參考文獻</a></div>
+</nav>
+
+<header class="hero">
+  <div class="hero-in">
+    <div class="eyebrow">Nephrology · Cardiology · Autonomic</div>
+    <h1>洗腎中低血壓（IDH）：從生理機轉到近十年證據</h1>
+    <p class="lede">洗腎時血壓掉下來，不只是「脫水太多」。這一頁把機轉拆成容積、心臟、血管、神經四層，說明為什麼反覆發生會傷心、傷腦、傷通路；再整理診斷定義、風險評估，以及近十年哪些處置有證據、哪些被大型試驗推翻。</p>
+    <div class="stats">
+      <div class="stat"><b>HR 1.00</b><span>MyTEMP（84 中心、15,413 人）：個人化降溫對心血管複合終點無差異 [3]</span></div>
+      <div class="stat"><b>&lt;90 mmHg</b><span>nadir 收縮壓 &lt;90 與死亡關聯最強；透析前 SBP ≥160 者改用 &lt;100 [10]</span></div>
+      <div class="stat"><b>−70%</b><span>降溫透析的 IDH 發生率（26 項小型交叉試驗，484 人）；沒有長期結局資料 [2]</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="block" id="check">
+  <div class="wrap">
+    <div class="label"><span class="n">01</span>證據查核</div>
+    <h2>原始整理的哪些地方要修正或加註</h2>
+    <p class="intro">灰色刪除線是原資料的說法；綠色是回到原始研究摘要比對後的內容。沒有逐項重新比對的數字，在文中以「引用既有」標示。</p>
+    <div class="check">
+      <h3>查核紀錄</h3><p class="sub">4 項修正、3 項補充；其餘列於下方折疊清單。</p>
+
+      <div class="row">
+        <div class="old"><span class="m">−</span><span class="t">降溫透析「冷感／發抖等不適增加約 3 倍」</span></div>
+        <div class="new"><span class="m">+</span><span>Mustafa 2016 的比值是 2.95，但 95% CI 0.88–9.82，<b>未達統計顯著</b>；正確說法是「點估計約 3 倍、不確定性很大」。同一篇的另兩個數字屬實：IDH 降低 70%（49–89%）、透析中 MAP 升 12 mmHg（8–16）、Kt/V 差 −0.05 不顯著，且沒有任何一項試驗報告死亡或心血管結局。</span></div>
+        <div class="src">[2] 已核對摘要</div>
+      </div>
+      <div class="row">
+        <div class="old"><span class="m">−</span><span class="t">MyTEMP：降溫未降低心血管死亡或心肌梗塞／中風／心衰竭住院（aHR 1.00）</span></div>
+        <div class="new"><span class="m">+</span><span>屬實，補充細節：整群隨機（cluster-randomised）、84 個中心、中位追蹤 1.8 年；主要終點 21.4% vs 22.4%，aHR 1.00（0.89–1.11）；透析中 SBP 下降 26.6 vs 27.1 mmHg，五種 IDH 定義都沒有差別；冷感較多（RR 1.6，但只來自 10 個中心的問卷）。</span></div>
+        <div class="src">[3] 已核對（試驗摘要整理）</div>
+      </div>
+      <div class="row">
+        <div class="old"><span class="m">−</span><span class="t">肺超音波（B-line）指引處置使 IDH 發生率下降 32%（IR ratio 0.68），益處見於男性</span></div>
+        <div class="new"><span class="m">+</span><span>數字屬實，但原資料漏了三個重要限制：①IDH 是<b>預先設定的次要／安全性觀察</b>，LUST 的主要複合終點（死亡、心衰竭、心肌梗塞）<b>未達顯著</b>（HR 0.88，0.63–1.24）；②益處出現在基線 B-line &lt;15 的病人，&gt;15 的病人沒有；③女性幾乎沒有獲益（4.2 vs 4.3），女性收案少、次族群檢定力不足。</span></div>
+        <div class="src">[11] 已核對（研究信摘要）</div>
+      </div>
+      <div class="row">
+        <div class="old"><span class="m">−</span><span class="t">症狀型、處置型的 IDH 定義與死亡「無顯著關聯」</span></div>
+        <div class="new"><span class="m">+</span><span>更精確：Flythe 的「處置型」定義，1 年死亡的相對風險未校正為 1.46（1.13–1.88），<b>校正後降為 1.01</b>；把症狀或處置加進 nadir 定義，並沒有讓關聯更強。意思不是「有症狀無所謂」，而是 nadir 數值本身已經抓到風險，無症狀的低血壓同樣危險。</span></div>
+        <div class="src">[10] 已核對（社論摘述）</div>
+      </div>
+      <div class="row">
+        <div class="old"><span class="m">−</span><span class="t">midodrine：nadir SBP 提高 13.3 mmHg，但實世界資料顯示死亡、住院升高，「不宜常規使用」</span></div>
+        <div class="new"><span class="m">+</span><span>真實世界部分已核對：使用者 1,046 人 vs 配對對照 2,037 人，死亡 IRR 1.37（1.15–1.62）、全因住院 1.31、心血管住院 1.41；使用者的 nadir SBP 更低、IDH 療程比例更高。作者自己也說可能有殘餘干擾（用藥者本來就更嚴重），結論是「與明顯獲益不相容」，<b>不是證明 midodrine 造成死亡</b>。「10 項研究、117 人、+13.3 mmHg」這組數字未逐項核實。</span></div>
+        <div class="src">[13] 已核對（摘要）</div>
+      </div>
+      <details class="fold"><summary>補充與未核實項目</summary>
+        <ul>
+          <li>鈉模式：「階梯式有效、線性無效」與 DOPPS「常規使用與較高死亡相關（HR 1.36／1.34）」引自綜述 [9]，原始研究未逐項核對，且為觀察性。</li>
+          <li>「IDH 盛行率 8%–40%」「MyTEMP 內依定義 10%–44%」「每降 10 mmHg MAP 腦缺血事件增加約 3%」「90 天內 ≥7 次 IDH 與新發失智 HR 1.36」「通路血栓風險約 2 倍」：皆引自綜述 [1][9]，未回到原始研究。</li>
+          <li>「AI 模型 AUROC 0.90／0.887」為模型內部驗證數字 [7][15]；尚無前瞻試驗證明用它介入會降低 IDH 或改善預後。</li>
+          <li>美國 UFR &lt;13 mL/h/kg 品質指標、IDH 定義（SBP 降 ≥20 或 MAP 降 ≥10 並有症狀）為綜述 [1][9] 所述，未重讀指引全文。</li>
+          <li>SEVR、arterial waveform、Bezold-Jarisch 反射、尿毒毒素與自主神經的段落，多為機轉性或小型研究，教學上當作「合理的解釋框架」，不是已證實的因果。</li>
+        </ul>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="mech">
+  <div class="wrap">
+    <div class="label"><span class="n">02</span>機轉</div>
+    <h2>血壓會掉，是因為四道防線有一道失守</h2>
+    <p class="intro">血壓 = 心輸出量 × 周邊阻力（BP = CO × TPR，CO = HR × SV）。透析把血漿體積往外拉，身體要靠四道防線把血壓撐住；每次療程等於一場「移除速度」對「代償能力」的比賽 [1]。</p>
+    <div class="mn"><b class="k">容 · 心 · 管 · 神</b>　容積（refill）→ 心臟（舒張功能與頓抑）→ 血管（硬化與張力）→ 神經（自律神經）。哪一道先失守，就決定這個病人是哪一型。</div>
+    <div class="grid">
+      <div class="card c-blue"><h4>① 容積：超濾 &gt; 血漿再充填</h4>
+        <ul><li>核心概念：超濾速率超過 plasma refill rate [9]。</li>
+        <li>UFR（mL/h/kg）= 超濾量 ÷（時間 × 透析後體重）；觀察性資料顯示 UFR 越高，IDH 與死亡越多（DOPPS：&gt;10 與 IDH 勝算上升 OR 1.30；287 人 5 年研究 UFR ≥12.37 者死亡風險增加）[9][12]。</li>
+        <li>但「容積不足」常被高估：ICU 間歇透析約五分之一的低血壓事件在抬腿後才呈現前負荷依賴，多數在療程早期、超濾很少時發生，指向血管張力失調 [5]。</li>
+        <li>透析的擴散使血漿滲透壓快速下降，水往細胞內移，也會妨礙再充填。</li></ul>
+        <div class="foot"><span>觀察性證據</span><span>[5][9][12]</span></div></div>
+      <div class="card c-red"><h4>② 心臟：前負荷、舒張功能、頓抑</h4>
+        <ul><li>約三分之一透析患者有心衰竭；舒張功能異常使「可耐受的充填壓範圍」很窄，前負荷稍降心輸出量就明顯下滑 [1]。</li>
+        <li>心肌頓抑（myocardial stunning）：低血壓→心肌缺血→節段性收縮異常；反覆發生可走向不可逆的纖維化 [9]。</li>
+        <li>透析中影像研究顯示即使沒有嚴重冠狀動脈狹窄，透析本身也會降低心肌灌流；有冠心病者更難恢復 [14]。</li>
+        <li>動脈波形指標 SEVR（舒張期供給 ÷ 收縮期需求）越低，IDH 越多，支持「供需失衡」[8]。</li></ul>
+        <div class="foot"><span>機轉＋小型研究</span><span>[1][8][9][14]</span></div></div>
+      <div class="card c-purple"><h4>③ 血管：硬化、內皮、血管張力</h4>
+        <ul><li>動脈硬化使「動脈緩衝」與小動脈的反射性收縮不足，無法對抗透析的急性變化 [8]。</li>
+        <li>一氧化氮／ADMA、adrenomedullin、adenosine、acetate 都曾被提出參與血管擴張；小規模 caffeine（拮抗 adenosine）報告即基於此 [1][6]。</li>
+        <li>透析液加溫本身造成血管擴張，這是降溫透析的理論基礎 [3]。</li>
+        <li>AVP 基礎值偏高但面對超濾不會再上升；外源性 vasopressin 只有小規模預防報告 [1][9]。</li></ul>
+        <div class="foot"><span>機轉為主</span><span>[1][3][6][8]</span></div></div>
+      <div class="card c-amber"><h4>④ 神經：最關鍵、最被低估</h4>
+        <ul><li>交感神經是主要內生防線；末期腎病者壓力反射敏感度與心率變異度下降，自主神經功能異常比例可能高達 50% 以上 [6][9]。</li>
+        <li><b>矛盾性交感撤退</b>：超濾時肌肉交感活性本應上升，易發生 IDH 的人卻在血壓崩落當下交感活性驟降；自主神經功能正常者低血壓時 TPR 上升 9%，異常者反而下降 41%，只補生理食鹽水改善不了 TPR，要用 norepinephrine 才拉得回來 [6]。</li>
+        <li><b>Bezold-Jarisch 反射</b>：心室充填不足刺激機械受器→迷走傳入抑制血管運動中樞→突然血管擴張、心搏過慢 [1]。</li>
+        <li>尿毒毒素（indoxyl sulfate、p-cresyl sulfate）、氧化壓力被認為損傷壓力受器與中樞；腎移植後可部分逆轉 [6]。</li></ul>
+        <div class="foot"><span>小型生理研究</span><span>[1][6][9]</span></div></div>
+    </div>
+    <div class="callout blue"><h5>透析處方也是一個變項</h5><p>透析液溫度、鈉與鈣濃度、鉀梯度、鎂（低鎂透析液與收縮力下降相關）、bicarbonate、血流量、療程長度、每週次數，以及透析中進食造成的內臟血流分流（splanchnic steal）都會影響血壓 [1][9]。處理前必須先排除其他急症：敗血症、急性心肌梗塞、心包填塞、肺栓塞、透析器反應 [1]。</p></div>
+    <div class="callout amber"><h5>時間軸的線索</h5><p>血壓下降並非線性：前四分之一療程（約前 30–60 分鐘）降得最陡 [1]。這段時間移除的液體很少，所以早期低血壓難以用「脫水過多」解釋，傾向於血漿滲透壓快速下降與代償機制啟動不良；另有研究發現，即使沒有超濾，透析開始 30 分鐘內心肌血流就下降 [1]。</p></div>
+  </div>
+</section>
+
+<section class="block" id="harm">
+  <div class="wrap">
+    <div class="label"><span class="n">03</span>臨床後果</div>
+    <h2>為什麼說 IDH「會要命」</h2>
+    <p class="intro">每次低血壓都是一次短暫的全身低灌流。單次也許無妨，反覆發生就累積成器官傷害。</p>
+    <div class="grid">
+      <div class="card c-red"><h4>心臟</h4><p>心肌頓抑、區域性收縮異常、心衰竭住院與心血管死亡 [1][9][14]。</p></div>
+      <div class="card c-purple"><h4>腦</h4><p>MAP 下降與透析中腦缺血事件有關；反覆 IDH 與額葉萎縮、白質病變、新發失智風險上升有關（綜述引用，非逐項核實）[1][9]。</p></div>
+      <div class="card c-amber"><h4>腸道、通路、腎臟</h4><p>腸繫膜缺血住院與 IDH 呈劑量相關；自體動靜脈瘻管血栓風險約 2 倍；IDH 與透析後殘餘腎功能下降獨立相關 [1][9]。</p></div>
+      <div class="card c-blue"><h4>死亡</h4><p>多個世代研究顯示 IDH 與全因及心血管死亡獨立相關；112,013 名新透析者中，&gt;40% 療程發生 IDH 者死亡 HR 約 1.49（綜述引用）[1][9]。</p></div>
+    </div>
+    <div class="callout red"><h5>「無法洗腎」是什麼意思</h5><p>頑固性 IDH 的病人，常常療程做到一半就必須停機、提早下機，透析劑量不足，容積與毒素控制失敗，形成惡性循環。腎移植後血壓可在數天內恢復正常的個案報告（8 例；SBP 約 96→127 mmHg），讓人推論頑固性 IDH 至少部分是「可逆的體液因子問題」，而不只是結構性血管病變，但這只是小型病例系列 [16]。</p></div>
+  </div>
+</section>
+
+<section class="block" id="dx">
+  <div class="wrap">
+    <div class="label"><span class="n">04</span>診斷標準</div>
+    <h2>定義不一致，才是研究最大的問題</h2>
+    <p class="intro">現行最常用的定義（KDOQI／EBPG 系）：透析中 SBP 下降 ≥20 mmHg 或 MAP 下降 ≥10 mmHg，並伴有症狀；或以「需要處置」（輸生理食鹽水、降超濾、降血流量）來定義 [1][9]。</p>
+    <div class="tw"><table>
+      <thead><tr><th>定義類型</th><th>內容</th><th>與死亡的關係</th><th>證據</th></tr></thead>
+      <tbody>
+        <tr><td>nadir（最低值）型</td><td>透析中 SBP &lt;90 mmHg；透析前 SBP ≥160 者用 &lt;100 mmHg</td><td>與死亡關聯最強 [10]；「達標療程比例越高風險越高」為原資料所述，未逐項核對</td><td><span class="badge g-a">A</span> 兩個世代</td></tr>
+        <tr><td>下降幅度型</td><td>SBP 降 ≥20 或 ≥30 mmHg</td><td>原資料所述關聯弱於 nadir 型；未逐項核對 [10]</td><td><span class="badge g-b">B</span></td></tr>
+        <tr><td>症狀／處置型</td><td>有症狀或需要處置</td><td>處置型：未校正 RR 1.46，校正後 1.01；加到 nadir 定義上也不加強 [10]</td><td><span class="badge g-b">B</span></td></tr>
+      </tbody></table></div>
+    <div class="callout amber"><h5>結論與建議</h5><ul>
+      <li>目前沒有被普遍接受、以硬性結局驗證的 IDH 定義，因此各研究的盛行率差異極大 [9][10]。</li>
+      <li>研究與品管建議至少同時報告 nadir 型與處置型指標 [9][10]。</li>
+      <li>把「3 個月內 ≥4 次」之類任意切點拿來做風險模型，若未校正年齡、糖尿病、心血管病、降壓藥與給藥時間，外部效度有限 [4]。</li></ul></div>
+  </div>
+</section>
+
+<section class="block" id="risk">
+  <div class="wrap">
+    <div class="label"><span class="n">05</span>風險評估</div>
+    <h2>誰容易發生？近十年最實用的進展</h2>
+    <div class="callout green"><h5>傳統臨床風險因子 [9][11]</h5><p>糖尿病、心衰竭（收縮或舒張）、缺血性心臟病、心律不整、血管鈣化、自主神經功能異常、營養不良、高齡、女性、高透析間體重增加（IDWG）與高 UFR、療程短、每週第一次透析（長間隔）。</p></div>
+    <div class="tw"><table>
+      <thead><tr><th>工具</th><th>做法</th><th>目前的位置</th></tr></thead>
+      <tbody>
+        <tr><td>SEVR／augmentation pressure</td><td>透析前測動脈波形（152 人研究：SEVR 每增加 1 SD，IDH 風險 OR 0.43）[8]</td><td>單一研究、可作補充篩檢</td></tr>
+        <tr><td>肺超音波 B-line</td><td>LUST：以 B-line 引導乾體重 [11]</td><td>IDH 次要分析有減少，主要終點無差異；僅 B-line &lt;15 者獲益</td></tr>
+        <tr><td>生物電阻抗（BIS）</td><td>亞洲 RCT，IDH 6.10% vs 6.62% [9]</td><td>對死亡與住院無影響</td></tr>
+        <tr><td>機器學習預測</td><td>7 家醫院 2,007 人深度學習 AUROC 0.90 [7]；雲端即時 XGBoost 可提前 15–75 分鐘預測 SBP &lt;90，AUROC 0.887 [15]</td><td>內部驗證；介入是否改善結局仍待前瞻試驗</td></tr>
+      </tbody></table></div>
+  </div>
+</section>
+
+<section class="block" id="tx">
+  <div class="wrap">
+    <div class="label"><span class="n">06</span>處置證據</div>
+    <h2>哪些站得住腳、哪些被推翻</h2>
+    <div class="tw"><table>
+      <thead><tr><th>處置</th><th>證據</th><th>判讀</th></tr></thead>
+      <tbody>
+        <tr><td>降溫透析（全面常規）</td><td>小型交叉試驗：IDH −70% [2]；大型整群 RCT：硬結局與 SBP 下降皆無差 [3]</td><td><span class="pill p-red">不建議全院常規</span></td></tr>
+        <tr><td>降溫透析（個別 IDH 病人）</td><td>機轉合理；MyTEMP 以全體族群為對象，未專門檢驗頑固性 IDH 子群</td><td><span class="pill p-amber">個案考慮，需追蹤耐受</span></td></tr>
+        <tr><td>降低 UFR、延長或增加療程</td><td>觀察性證據一致 [9][12]；尚無 RCT 證明「為降 IDH 而降 UFR」能降低死亡</td><td><span class="pill p-amber">機轉明確，合理優先</span></td></tr>
+        <tr><td>鈉模式（sodium profiling）</td><td>階梯式在統合分析可降 IDH、線性無效；DOPPS 常規使用與較高死亡相關 [9]</td><td><span class="pill p-red">EBPG 不建議常規</span></td></tr>
+        <tr><td>相對血容積回饋</td><td>8 項研究統合：IDH RR 0.61（0.44–0.86），對死亡檢定力不足 [9]</td><td><span class="pill p-blue">可作選項</span></td></tr>
+        <tr><td>血液透析濾過（HDF）</td><td>多項研究 IDH 次數較少，可能與鈉平衡有關 [9]</td><td><span class="pill p-blue">頑固型的選項</span></td></tr>
+        <tr><td>避免透析中進食、下肢間歇充氣加壓</td><td>前者為合理建議；IPC 小規模研究 IDH 43%→24% [9]</td><td><span class="pill p-blue">低風險可試</span></td></tr>
+        <tr><td>midodrine</td><td>小型研究血壓升高；大型真實世界使用者死亡與住院較高（可能是干擾）[13]</td><td><span class="pill p-red">不宜常規</span></td></tr>
+        <tr><td>mannitol、L-carnitine、vasopressin、sertraline</td><td>觀察性偶有正向，雙盲 RCT 或大型 RCT 未證實；機轉誘人但證據薄 [1][9]</td><td><span class="pill p-amber">證據不足</span></td></tr>
+        <tr><td>降壓藥調整</td><td>證據不足以支持「透析前一律停藥」；β-blocker（carvedilol vs metoprolol）可能與 IDH 風險有關 [1][8][9]</td><td><span class="pill p-amber">個別化檢視</span></td></tr>
+        <tr><td>改腹膜透析</td><td>IDH 主要是血液透析的併發症 [9]</td><td><span class="pill p-blue">頑固型可考慮</span></td></tr>
+        <tr><td>腎移植</td><td>8 例病例系列：移植腎功能建立後血壓迅速恢復 [16]</td><td><span class="pill p-purple">機轉線索</span></td></tr>
+      </tbody></table></div>
+    <div class="callout red"><h5>臨床上最容易犯的兩個錯</h5><ul>
+      <li><b>「低血壓就多脫水少一點」不一定對</b>：如果是血管張力失調或心臟問題，單純減脫水可能只是延後並不能解決，反而造成容積過多。先判斷是前負荷不足還是血管張力喪失，再決定輸液或升壓劑 [5][6]。</li>
+      <li><b>把降溫當作所有人的預設</b>：MyTEMP 的結論是全面常規降溫沒有益處，而且病人更覺得冷 [3]。</li></ul></div>
+    <h3>實務上的「安全透析組合」</h3>
+    <div class="ladder">
+      <div class="step"><b>先排除急症</b> 敗血症、心肌梗塞、心包填塞、肺栓塞、透析器反應 [1]。</div>
+      <div class="step"><b>辨識高風險療程</b> 用即時或事前風險資訊（SEVR、肺超音波、BIS、風險模型）[7][8][11][15]。</div>
+      <div class="step"><b>事先下調目標</b> 降 UFR、延長療程、個別化透析液溫度與鈉濃度，避免療程中進食 [3][9]。</div>
+      <div class="step"><b>療程中 SBP 出現下降軌跡</b> 先判斷是前負荷不足還是血管張力喪失（如被動抬腿、床邊評估），再決定輸液或升壓 [5][6]。</div>
+      <div class="step"><b>頑固型</b> 考慮 HDF、延長／頻繁透析、改腹膜透析，並評估是否為移植候選 [9][16]。</div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="tool">
+  <div class="wrap">
+    <div class="label"><span class="n">07</span>記憶與練習</div>
+    <h2>三型分型：這個病人的 IDH 是哪一型？</h2>
+    <p class="intro">這是整理成教學用的分型框架（綜述分型為依據 [1][6][9]），不是經驗證的診斷工具。選擇臨床線索，看最可能的機轉與處理重點。</p>
+    <div class="tool">
+      <div class="qs">
+        <div><label for="qa">發生時間</label><select id="qa"><option value="early">透析開始後不久（前 1 小時）</option><option value="late">療程後半、隨超濾累積</option></select></div>
+        <div><label for="qb">背景疾病</label><select id="qb"><option value="dm">糖尿病／長期自主神經病變</option><option value="heart">心衰竭、舒張功能異常、冠心病</option><option value="vol">高 IDWG、高 UFR、乾體重偏低</option></select></div>
+        <div><label for="qc">血壓下降時的心率</label><select id="qc"><option value="blunt">心率無法上升（鈍化）</option><option value="brady">突然變慢、噁心冒冷汗</option><option value="fast">心跳加快、逐漸下降</option></select></div>
+      </div>
+      <div class="out" id="out"></div>
+    </div>
+    <div class="callout blue"><h5>附：三型對照表</h5>
+      <p><b>容積依賴型</b>：UFR &gt; 血漿再充填、滲透壓梯度 → 降 UFR、延長療程、限制 IDWG、評估乾體重（BIS、肺超音波）、避免透析中進食。<br>
+      <b>血管運動／自律神經型</b>：矛盾性交感撤退、TPR 驟降、壓力反射失效 → 個別化降溫、避免高 bicarbonate、必要時 norepinephrine；midodrine 證據弱且有安全性訊號。<br>
+      <b>心臟型（幫浦衰竭／頓抑）</b>：舒張功能異常、心肌頓抑、SEVR 低、冠心病 → 心臟評估（echo、必要時冠脈影像）、避免過度降溫或過快移除、考慮 HDF／較高鈣透析液（權衡鈣負荷）、檢視 β-blocker。</p></div>
+  </div>
+</section>
+
+<section class="block" id="gap">
+  <div class="wrap">
+    <div class="label"><span class="n">08</span>共識與缺口</div>
+    <h2>已相對確立 vs 仍未確立</h2>
+    <div class="grid">
+      <div class="card c-green"><h4>相對確立</h4><ul>
+        <li>IDH 是多因子；「容積不足」不是唯一主因 [1][5][8]。</li>
+        <li>自律神經異常與矛盾性交感撤退是部分病人（尤其頑固型）的核心 [6]。</li>
+        <li>nadir 型定義（&lt;90；透析前 ≥160 者 &lt;100）最能抓住死亡風險 [10]。</li>
+        <li>反覆 IDH 與心肌頓抑、通路栓塞、殘餘腎功能流失有關 [1][9][14]。</li>
+        <li>降溫透析對生理終點有效、對硬結局無效，不宜全院常規 [2][3]。</li></ul></div>
+      <div class="card c-amber"><h4>仍未確立</h4><ul>
+        <li>沒有以預後驗證的共識定義，盛行率與風險因子難以彼此比較 [4][9][10]。</li>
+        <li>缺少以 IDH 為標的、具硬結局檢定力的 RCT（UFR、鈉模式、midodrine、AI 指引介入皆是）[1][9][13][15]。</li>
+        <li>AI／即時預測能否降低 IDH 並改善預後，尚待前瞻驗證 [7][15]。</li>
+        <li>肺超音波指引的益處為何在女性較弱（再充填率、體液分布的性別差異）仍待釐清 [11]。</li></ul></div>
+    </div>
+    <div class="callout amber"><h5>請自行確認</h5><p>我沒有查到台灣專屬的 IDH 流行病學資料、本土指引或健保對 HDF、延長透析等的給付規定；用在臨床前請對照所在機構的規範與腎臟科意見。</p></div>
+  </div>
+</section>
+
+<section class="block" id="quiz">
+  <div class="wrap">
+    <div class="label"><span class="n">09</span>自我檢核</div>
+    <h2>八題觀念測驗</h2>
+    <div id="quizBox"></div>
+    <p class="score" id="score"></p>
+  </div>
+</section>
+
+<section class="block" id="refs" style="border-bottom:none;">
+  <div class="wrap">
+    <div class="label"><span class="n">10</span>參考文獻</div>
+    <h2>References</h2>
+    <p style="font-size:.85rem;color:var(--dim);">「已核對」＝這次回到原文摘要或可靠摘述比對過；「引用既有」＝文獻存在，但這次沒有重新比對其中的數字。</p>
+    <ol class="refs">
+      <li>Reeves PB, Mc Causland FR. Mechanisms, clinical implications, and treatment of intradialytic hypotension. <em>Clin J Am Soc Nephrol</em>. 2018;13(8):1297-1303. DOI: 10.2215/CJN.12141017 <span class="st u">引用既有</span></li>
+      <li>Mustafa RA, Bdair F, Akl EA, et al. Effect of lowering the dialysate temperature in chronic hemodialysis: a systematic review and meta-analysis. <em>Clin J Am Soc Nephrol</em>. 2016;11(3):442-457. DOI: 10.2215/CJN.04580415 <span class="st v">已核對（摘要）</span></li>
+      <li>Garg AX, Al-Jaishi AA, Dixon SN, et al. Personalised cooler dialysate for patients receiving maintenance haemodialysis (MyTEMP). <em>Lancet</em>. 2022;400(10364):1693-1703. DOI: 10.1016/S0140-6736(22)01805-0 <span class="st v">已核對（試驗摘要整理）</span></li>
+      <li>Hussain I, Rafique S, Tabish M. Critical insights into the risk profile of intradialytic hypotension in maintenance hemodialysis. <em>Int Urol Nephrol</em>. 2025;58(3):1111-1112. DOI: 10.1007/s11255-025-04702-z <span class="st u">引用既有</span></li>
+      <li>Berger D, Takala J. Hypotension and hypovolemia during hemodialysis: is the usual suspect innocent? <em>Crit Care</em>. 2016;20. DOI: 10.1186/s13054-016-1307-4 <span class="st u">引用既有</span></li>
+      <li>Shafi T, Mullangi S, Jaar BG, Silber H. Autonomic dysfunction as a mechanism of intradialytic blood pressure instability. <em>Semin Dial</em>. 2017;30(6):537-544. DOI: 10.1111/sdi.12635 <span class="st u">引用既有</span></li>
+      <li>Lee H, Moon SJ, Kim SW, et al. Prediction of intradialytic hypotension using pre-dialysis features: a deep learning-based artificial intelligence model. <em>Nephrol Dial Transplant</em>. 2023;38(10):2310-2320. DOI: 10.1093/ndt/gfad064 <span class="st u">引用既有</span></li>
+      <li>Iwashima Y, Fukushima H, Horio T, Rai T, Ishimitsu T. Blood pressure, arterial waveform, and arterial stiffness during hemodialysis and their clinical implications in intradialytic hypotension. <em>Hypertens Res</em>. 2022;46(3):697-707. DOI: 10.1038/s41440-022-01126-5 <span class="st u">引用既有</span></li>
+      <li>Kanbay M, Ertuglu LA, Afsar B, et al. An update review of intradialytic hypotension: concept, risk factors, clinical implications and management. <em>Clin Kidney J</em>. 2020;13(6):981-993. DOI: 10.1093/ckj/sfaa078 <span class="st u">引用既有（綜述，內含多項未逐項核實的數字）</span></li>
+      <li>Flythe JE, Xue H, Lynch KE, Curhan GC, Brunelli SM. Association of mortality risk with various definitions of intradialytic hypotension. <em>J Am Soc Nephrol</em>. 2015;26(3):724-734. DOI: 10.1681/ASN.2014020222 <span class="st v">已核對（社論摘述）</span></li>
+      <li>Torino C, Mallamaci F, Tripepi R, Mezzatesta S, Tripepi G, Zoccali C. The use of lung ultrasound monitoring and the risk of intradialysis hypotension in hemodialysis patients: an analysis in the context of a randomized clinical trial. <em>Nephrol Dial Transplant</em>. 2025;40(5):1059-1061. DOI: 10.1093/ndt/gfaf015 <span class="st v">已核對（研究信摘要）</span></li>
+      <li>Movilli E, Gaggia P, Zubani R, et al. Association between high ultrafiltration rates and mortality in uraemic patients on regular haemodialysis: a 5-year prospective observational multicentre study. <em>Nephrol Dial Transplant</em>. 2007;22(12):3547-3552. DOI: 10.1093/ndt/gfm466 <span class="st u">引用既有</span></li>
+      <li>Brunelli SM, Cohen DE, Marlowe G, Van Wyck D. The impact of midodrine on outcomes in patients with intradialytic hypotension. <em>Am J Nephrol</em>. 2018;48(5):381-388. DOI: 10.1159/000494806 <span class="st v">已核對（摘要）</span></li>
+      <li>Hur L, Islam A, Penny JD, Dorie J, McIntyre CW. Coronary artery disease and intradialytic myocardial ischemia in hemodialysis: an exploratory study using intradialytic imaging. <em>Kidney Med</em>. 2025;7(12):101126. DOI: 10.1016/j.xkme.2025.101126 <span class="st u">引用既有</span></li>
+      <li>Zhang H, Wang LC, Chaudhuri S, et al. Real-time prediction of intradialytic hypotension using machine learning and cloud computing infrastructure. <em>Nephrol Dial Transplant</em>. 2023;38(7):1761-1769. DOI: 10.1093/ndt/gfad070 <span class="st u">引用既有</span></li>
+      <li>Muscroft L, Zehnder D, Fletcher S, et al. Rapid resolution of severe sustained low blood pressure in haemodialysis patients after successful renal transplantation. <em>Nephrol Dial Transplant</em>. 2012;27(11):4223-4227. DOI: 10.1093/ndt/gfs338 <span class="st u">引用既有</span></li>
+    </ol>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><span>N-Teaching 神經科教學研究部 · 教學用途，不做為個別病人之診療依據</span><span><a href="index.html">返回首頁</a></span></div>
+</footer>
+<script>
+
+const QUIZ=[
+ {q:'MyTEMP 試驗（個人化降溫透析）的主要結論是什麼？',o:['降低 IDH 70%，建議全面採用','心血管複合終點 aHR 1.00，且未降低透析中 SBP 下降或 IDH','死亡率顯著下降','只對糖尿病有效'],a:1,e:'84 個中心整群隨機，15,413 人；主要終點 aHR 1.00（0.89–1.11），SBP 下降 26.6 vs 27.1 mmHg。70% 是較早期小型交叉試驗的 IDH 降幅。'},
+ {q:'Flythe 2015 比較多種 IDH 定義，哪一種與死亡關聯最強？',o:['SBP 下降 ≥20 mmHg 且有症狀','需要輸生理食鹽水的處置型','nadir SBP <90 mmHg（透析前 SBP ≥160 者 <100）','MAP 下降 ≥10 mmHg'],a:2,e:'絕對最低值型定義最強，且療程中達標比例越高風險越高；症狀或處置型校正後關聯消失。'},
+ {q:'「矛盾性交感撤退」是指什麼？',o:['超濾時交感活性本應上升，易發生 IDH 者在血壓崩落時反而驟降','透析時副交感過度興奮','腎上腺素過度分泌','迷走神經張力下降'],a:0,e:'自主神經異常的病人低血壓時 TPR 反而下降，單純補容積無法改善，需要升壓劑拉回 TPR。'},
+ {q:'Mustafa 2016 統合分析中，降溫透析「不適感增加約 3 倍」的統計意義是？',o:['高度顯著','邊緣顯著','未達統計顯著（95% CI 0.88–9.82）','沒有報告'],a:2,e:'點估計 2.95，但區間跨過 1。重點是不確定性大，不是「明確增加 3 倍」。'},
+ {q:'LUST 試驗的 IDH 分析，下列何者正確？',o:['主要終點顯著改善','IDH 是次要／安全性觀察；益處見於男性與 B-line <15 者','益處在女性最大','只在 B-line >15 者獲益'],a:1,e:'IR ratio 0.68 是次要分析，主要複合終點 HR 0.88 未達顯著；女性幾乎無差異（4.2 vs 4.3）。'},
+ {q:'關於 midodrine 在 IDH 的敘述，哪一項最合理？',o:['已證實可降低死亡','可常規用於所有透析病人','大型真實世界資料顯示使用者結局較差，但可能有殘餘干擾，不宜常規使用','完全沒有升壓效果'],a:2,e:'死亡 IRR 1.37、住院 1.31；使用者本來就較嚴重，作者結論是「與明顯獲益不相容」。'},
+ {q:'血壓下降最陡的時間點最常在？',o:['療程最後 30 分鐘','前四分之一療程（約前 30–60 分鐘）','整個療程均勻下降','下機後一小時'],a:1,e:'這段移除的液體很少，所以不能只用脫水過多解釋；與滲透壓變化及代償啟動有關。'},
+ {q:'一位療程中突然出現噁心、冒冷汗、心率變慢、血壓崩落的病人，最先考慮的機轉是？',o:['單純脫水過多','Bezold-Jarisch 樣的反射性血管擴張與心搏過慢','高血鈣','透析液過冷'],a:1,e:'心室充填不足刺激機械受器→迷走傳入抑制血管運動中樞。處置先排除急症，並辨明是前負荷不足還是血管張力喪失。'}
+];
+const R={
+ vol:{t:'偏容積依賴型',p:'p-blue',f:['療程後半、隨超濾累積','高 IDWG／高 UFR、乾體重可能偏低'],n:['降 UFR、延長或增加療程、限制 IDWG','用 BIS 或肺超音波重新評估乾體重；避免透析中進食','注意：不要因此一律少脫水，先確認不是血管或心臟問題']},
+ auto:{t:'偏血管運動／自律神經型',p:'p-purple',f:['糖尿病或長期自主神經病變','心率無法上升，或血壓崩落當下無代償'],n:['個別化降溫（個案試用，追蹤耐受）、避免高 bicarbonate','輸液無效時考慮 norepinephrine；midodrine 證據弱且有安全性訊號','評估是否需要轉為 HDF 或其他模式']},
+ heart:{t:'偏心臟型（舒張功能／頓抑）',p:'p-red',f:['心衰竭、LVH、冠心病','透析中或透析後出現心肌缺血徵象'],n:['心臟評估（echo，必要時冠脈影像）','避免過快移除與過度降溫，可考慮 HDF、較高鈣透析液（權衡鈣負荷）','檢視 β-blocker 與降壓藥時間']},
+ vagal:{t:'偏反射性（Bezold-Jarisch 樣）',p:'p-amber',f:['突然的心搏過慢、噁心冒冷汗','前負荷不足時刺激心室機械受器'],n:['立刻暫停超濾、抬腿、必要時給液','之後降 UFR、改善乾體重判斷','需先排除心肌梗塞、心包填塞等急症']}
+};
+function decide(a,b,c){ if(c==='brady')return 'vagal'; if(b==='heart')return 'heart'; if(b==='dm'||c==='blunt')return 'auto'; if(b==='vol'||a==='late')return 'vol'; return 'auto'; }
+(function(){
+  var qa=document.getElementById('qa'),qb=document.getElementById('qb'),qc=document.getElementById('qc'),out=document.getElementById('out');
+  function li(a){return a.map(function(x){return '<li>'+x+'</li>';}).join('');}
+  function render(){var r=R[decide(qa.value,qb.value,qc.value)];
+    out.innerHTML='<p class="title">'+r.t+' <span class="pill '+r.p+'">教學推論</span></p><div class="box"><h6>符合的線索</h6><ul>'+li(r.f)+'</ul></div><div class="box"><h6>處理重點</h6><ul>'+li(r.n)+'</ul></div><div class="box"><h6>注意</h6><ul><li>先排除敗血症、心肌梗塞、心包填塞、肺栓塞、透析器反應。</li><li>實際病人常是混合型。</li></ul></div>';}
+  [qa,qb,qc].forEach(function(s){s.addEventListener('change',render);});render();
+})();
+
+(function(){
+  var box=document.getElementById('quizBox'),sc=document.getElementById('score'),right=0,done=0;
+  QUIZ.forEach(function(q,qi){
+    var c=document.createElement('div');c.className='qcard';
+    c.innerHTML='<h5><span>Q'+(qi+1)+'</span>'+q.q+'</h5><div class="o"></div><div class="exp"><b>解析：</b>'+q.e+'</div>';
+    var o=c.querySelector('.o');
+    q.o.forEach(function(t,oi){
+      var b=document.createElement('button');b.className='qopt';b.type='button';b.textContent=t;
+      b.addEventListener('click',function(){
+        if(c.classList.contains('done'))return;
+        c.classList.add('done');
+        var all=o.querySelectorAll('.qopt');all[q.a].classList.add('ok');
+        if(oi!==q.a){b.classList.add('no');}else{right++;}
+        done++;sc.textContent='目前：答對 '+right+' / '+done+'（共 '+QUIZ.length+' 題）';
+      });
+      o.appendChild(b);
+    });
+    box.appendChild(c);
+  });
+})();
+
+</script>
+</body>
+</html>
