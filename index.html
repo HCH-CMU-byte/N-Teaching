@@ -342,6 +342,75 @@ footer a  { color: var(--blue); text-decoration: none; font-size: 12px; }
   .card-grid { padding: 0 14px; gap: 12px; }
   .hero-stats { gap: 20px; }
 }
+
+/* ════════════════════════════════
+   寬螢幕兩側欄（手動加入，不在 NT 自動產生標記內，所以不會被覆蓋）
+   左：分類目錄　右：最近更新、隨機推薦、學習連結
+   只在螢幕寬度 ≥ 1400px 時出現；較窄的螢幕（筆電小螢幕、iPad、手機）版面與原本完全相同
+   內容由頁面底部的程式依卡片自動產生，新增頁面後會自動出現在目錄與推薦裡
+   ════════════════════════════════ */
+.nt-aside { display: none; }
+@media (min-width: 1400px) {
+  .nt-shell {
+    display: grid;
+    grid-template-columns: minmax(200px, 1fr) minmax(0, 880px) minmax(240px, 1fr);
+    column-gap: 24px;
+    padding: 0 16px;
+  }
+  .nt-main { min-width: 0; }
+  .nt-aside.is-ready {
+    display: block;
+    position: sticky; top: 78px; align-self: start;
+    max-height: calc(100vh - 94px); overflow-y: auto;
+    margin-top: 40px; padding-bottom: 24px;
+    scrollbar-width: thin;
+  }
+  .nt-aside-left  { justify-self: end;   width: 100%; max-width: 240px; }
+  .nt-aside-right { justify-self: start; width: 100%; max-width: 290px; }
+}
+.side-box {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 12px 12px;
+  margin-bottom: 16px;
+}
+.side-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11.5px; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--text3); padding: 0 6px 8px; margin-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+}
+.side-head b { font-family: 'Noto Sans TC', sans-serif; font-size: 13.5px; font-weight: 700; letter-spacing: .04em; color: var(--text); text-transform: none; }
+.side-btn {
+  font: inherit; font-size: 11.5px; letter-spacing: .04em; cursor: pointer;
+  color: var(--text2); background: transparent;
+  border: 1px solid var(--border2); border-radius: 99px; padding: 1px 9px;
+}
+.side-btn:hover, .side-btn:focus-visible { color: var(--text); border-color: var(--blue); outline: none; }
+.side-list { list-style: none; }
+.side-list a {
+  display: flex; align-items: flex-start; gap: 8px;
+  padding: 7px 6px; border-radius: 6px;
+  color: var(--text2); text-decoration: none;
+  font-size: 13.5px; line-height: 1.5;
+  transition: background .12s, color .12s;
+}
+.side-list a:hover, .side-list a:focus-visible { background: var(--bg3); color: var(--text); outline: none; }
+.side-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; margin-top: 7px; background: var(--c, var(--blue)); }
+.side-txt { flex: 1; min-width: 0; }
+.side-ttl { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.side-meta { display: block; font-size: 11.5px; color: var(--text3); margin-top: 1px; }
+.side-num {
+  flex: none; margin-left: auto; padding-left: 6px;
+  font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: var(--text3);
+}
+/* 左側目錄：目前捲到的分類會亮起 */
+.side-toc a.is-active { background: var(--bg3); color: var(--text); box-shadow: inset 3px 0 0 var(--c, var(--blue)); }
+.side-toc a.is-active .side-num { color: var(--c, var(--blue)); }
+.side-list a[target="_blank"] .side-ttl::after { content: ' ↗'; color: var(--text3); }
+@media print { .nt-aside { display: none !important; } }
 </style>
 </head>
 <body>
@@ -440,7 +509,6 @@ footer a  { color: var(--blue); text-decoration: none; font-size: 12px; }
 <a href="neuropathy-drug-therapy_nm.html" data-file="neuropathy-drug-therapy_nm.html" class="nt-extra" style="display:none">周邊神經病變的藥物治療：指引、劑量與德力靜</a>
 <a href="neuropathy-neuromodulation-intervention_nm.html" data-file="neuropathy-neuromodulation-intervention_nm.html" class="nt-extra" style="display:none">周邊神經病變的神經調控與介入治療</a>
 <a href="neuropathy-etiology-specific_nm.html" data-file="neuropathy-etiology-specific_nm.html" class="nt-extra" style="display:none">依病因的周邊神經病變治療</a>
-<a href="dialysis-intradialytic-hypotension_nm.html" data-file="dialysis-intradialytic-hypotension_nm.html" class="nt-extra" style="display:none">洗腎中低血壓（IDH）：從生理機轉到近十年證據</a>
 <a href="facial_palsy_noninfectious.html" data-file="facial_palsy_noninfectious.html" class="nt-extra" style="display:none">急性單側顏面神經麻痺之非感染性病因｜診斷與治療教學整理</a>
 <a href="dialysis-trace-metals_nm.html" data-file="dialysis-trace-metals_nm.html" class="nt-extra" style="display:none">慢性洗腎患者的微量金屬異常：盛行率、機轉共識與神經學後果</a>
 </div>
@@ -457,6 +525,14 @@ footer a  { color: var(--blue); text-decoration: none; font-size: 12px; }
 
 
 <!-- ══════════════════════════════════════════════════
+     寬螢幕三欄外框（手動加入；放在 NT 標記外，自動更新不會刪掉）
+     左右兩欄只在螢幕寬度 ≥ 1400px 出現，內容由頁面底部的程式自動產生
+     ══════════════════════════════════════════════════ -->
+<div class="nt-shell">
+<aside class="nt-aside nt-aside-left" id="ntAsideLeft" aria-label="分類目錄"></aside>
+<main class="nt-main">
+
+<!-- ══════════════════════════════════════════════════
      Hero
      ══════════════════════════════════════════════════ -->
 <div class="hero">
@@ -468,7 +544,7 @@ footer a  { color: var(--blue); text-decoration: none; font-size: 12px; }
   </p>
   <div class="hero-stats">
     <div class="stat">
-      <span class="stat-num"><!--NT:COUNT-->47<!--/NT:COUNT--></span>
+      <span class="stat-num"><!--NT:COUNT-->46<!--/NT:COUNT--></span>
       <span class="stat-label">主題模組</span>
     </div>
   </div>
@@ -837,7 +913,7 @@ html{scroll-behavior:smooth;}
 </div>
 </div>
 <div class="nt-section">
-<div class="section-label lab-green" id="cat-neuromuscular"><span class="cat-ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="12" r="2.5"/><path d="M8 12h4M12 12l4-6M12 12h5M12 12l4 6"/><circle cx="18" cy="5" r="1.7"/><circle cx="19" cy="12" r="1.7"/><circle cx="18" cy="19" r="1.7"/></svg></span><span class="cat-name">神經肌肉疾病 · Neuromuscular Disease</span><span class="cat-count">11 頁</span></div>
+<div class="section-label lab-green" id="cat-neuromuscular"><span class="cat-ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="12" r="2.5"/><path d="M8 12h4M12 12l4-6M12 12h5M12 12l4 6"/><circle cx="18" cy="5" r="1.7"/><circle cx="19" cy="12" r="1.7"/><circle cx="18" cy="19" r="1.7"/></svg></span><span class="cat-name">神經肌肉疾病 · Neuromuscular Disease</span><span class="cat-count">10 頁</span></div>
 <div class="card-grid">
 <a class="topic-card card-green" href="myasthenic-crisis.html" data-text="肌無力危象治療流程（2026 實證更新） 依時間線整合管理肌無力危象，標示各項處置的實證等級與近期變動。 Myasthenia Gravis 肌無力危象 IVIG 血漿置換" title="最後更新：2026-10-20">
 <span class="card-icon">⚡</span>
@@ -908,15 +984,6 @@ html{scroll-behavior:smooth;}
 <div class="card-title">依病因的周邊神經病變治療</div>
 <div class="card-desc">依病因的周邊神經病變治療：糖尿病、化療（含冷凍與壓迫預防）、帶狀皰疹（含疫苗）、腕隧道（含超音波導引注射）、免疫性、遺傳性與外傷性神經病變的預防、病因治療與症狀控制。</div>
 <div class="card-tags"><span class="tag">帶狀皰疹疫苗</span><span class="tag">化療神經病變</span><span class="tag">腕隧道</span><span class="tag">CIDP</span></div>
-<div class="card-footer"><span>已上線</span><span class="arrow">→</span></div>
-</a>
-
-<a class="topic-card card-green" href="dialysis-intradialytic-hypotension_nm.html" data-text="洗腎中低血壓（IDH）：從生理機轉到近十年證據 洗腎中低血壓（IDH）為什麼會發生、為什麼會要命：容積、心臟、血管、神經調控四層機轉；診斷定義（nadir SBP）、風險評估、近十年各種處置的證據（降溫、UFR、鈉模式、midodrine、肺超音波）與頑固性 IDH 的選項。 Dialysis · IDH 洗腎 透析中低血壓 自律神經 降溫透析 MyTEMP" title="最後更新：2026-12-19">
-<span class="card-icon">📉</span>
-<div class="card-category">Dialysis · IDH <span class="coming-badge" style="color:var(--teal);border-color:var(--teal-bd);">NEW</span></div>
-<div class="card-title">洗腎中低血壓（IDH）：從生理機轉到近十年證據</div>
-<div class="card-desc">洗腎中低血壓（IDH）為什麼會發生、為什麼會要命：容積、心臟、血管、神經調控四層機轉；診斷定義（nadir SBP）、風險評估、近十年各種處置的證據（降溫、UFR、鈉模式、midodrine、肺超音波）與頑固性 IDH 的選項。</div>
-<div class="card-tags"><span class="tag">洗腎</span><span class="tag">透析中低血壓</span><span class="tag">自律神經</span><span class="tag">降溫透析</span></div>
 <div class="card-footer"><span>已上線</span><span class="arrow">→</span></div>
 </a>
 
@@ -996,11 +1063,167 @@ html{scroll-behavior:smooth;}
 </script>
 <!-- NT:SECTIONS:END -->
 
+</main>
+<aside class="nt-aside nt-aside-right" id="ntAsideRight" aria-label="最近更新與推薦"></aside>
+</div><!-- /.nt-shell -->
+
+
 <!-- ── FOOTER ── -->
 <footer>
   <p>© 2026 HCH Neurology Learning with AI · 僅供醫療自學教育用途</p>
   <a href="https://github.com/HCH-CMU-byte/NCS-Teaching" target="_blank">GitHub →</a>
 </footer>
+
+<!-- ══════════════════════════════════════════════════
+     右側「學習連結」清單（手動維護；放在 NT 標記外，自動更新不會刪掉）
+     要加連結：照下面範例格式，在 [ ] 中間加一行，每行結尾要有逗號
+       { title: '連結名稱', url: 'https://網址', note: '一句說明（可留空）' },
+     清單是空的時候，右側不會顯示這個區塊
+     ══════════════════════════════════════════════════ -->
+<script>
+window.NT_LEARNING_LINKS = [
+  // { title: '連結名稱', url: 'https://example.org/', note: '一句說明' },
+  { title: '華盛頓大學神經肌肉疾病網站', url: 'https://neuromuscular.wustl.edu', note: 'neuromuscular.wustl.edu' },
+  { title: '神經學檢查教學網站（含影片）', url: 'https://learninglink.oup.com/access/the-neuroexam-video#tag_01-introduction-to-the-neurological-exam', note: 'learninglink.oup.com' },
+  { title: '美國神經學會網站', url: 'https://www.aan.com', note: 'www.aan.com' },
+  { title: '台灣神經學學會', url: 'https://www.neuro.org.tw', note: 'www.neuro.org.tw' },
+];
+</script>
+
+<!-- ══════════════════════════════════════════════════
+     寬螢幕兩側欄的程式（手動加入；放在 NT 標記外，自動更新不會刪掉）
+     依頁面上的卡片自動產生：分類目錄、最近更新（依卡片的「最後更新」日期）、隨機推薦
+     ══════════════════════════════════════════════════ -->
+<script>
+(function () {
+  var RECENT_N = 5, RANDOM_N = 3;
+  var left = document.getElementById('ntAsideLeft');
+  var right = document.getElementById('ntAsideRight');
+  if (!left || !right) return;
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function colorOf(node, prefix) {
+    var m = (node.className || '').match(new RegExp('(?:^|\\s)' + prefix + '-([a-z]+)'));
+    return m ? 'var(--' + m[1] + ', var(--blue))' : 'var(--blue)';
+  }
+  function shortName(s) { return (s || '').split('·')[0].trim(); }
+  function box(title, extra) {
+    var b = el('div', 'side-box'), h = el('div', 'side-head');
+    h.appendChild(el('b', null, title));
+    if (extra) h.appendChild(extra);
+    b.appendChild(h);
+    var ul = el('ul', 'side-list');
+    b.appendChild(ul);
+    return { box: b, list: ul };
+  }
+  function item(href, title, meta, color, external) {
+    var li = el('li'), a = el('a');
+    a.href = href;
+    if (external) { a.target = '_blank'; a.rel = 'noopener'; }
+    var dot = el('span', 'side-dot');
+    dot.style.setProperty('--c', color);
+    var t = el('span', 'side-txt');
+    t.appendChild(el('span', 'side-ttl', title));
+    if (meta) t.appendChild(el('span', 'side-meta', meta));
+    a.appendChild(dot); a.appendChild(t); li.appendChild(a);
+    return li;
+  }
+
+  /* ── 讀取頁面上的分類與卡片 ── */
+  var sections = [], cards = [];
+  document.querySelectorAll('.nt-section').forEach(function (sec) {
+    var lab = sec.querySelector('.section-label[id]');
+    if (!lab) return;
+    var nameEl = lab.querySelector('.cat-name');
+    var s = { id: lab.id, label: lab, name: shortName(nameEl ? nameEl.textContent : lab.textContent), color: colorOf(lab, 'lab'), n: 0 };
+    sec.querySelectorAll('.topic-card').forEach(function (c, i) {
+      if (c.classList.contains('coming-soon') || !c.getAttribute('href')) return;
+      var t = c.querySelector('.card-title');
+      var d = (c.getAttribute('title') || '').match(/\d{4}-\d{2}-\d{2}/);
+      cards.push({ href: c.getAttribute('href'), title: t ? t.textContent.trim() : c.textContent.trim(),
+                   date: d ? d[0] : '', cat: s.name, color: colorOf(c, 'card'), order: cards.length });
+      s.n++;
+    });
+    if (s.n) sections.push(s);
+  });
+  if (!cards.length) return;
+
+  /* ── 左側：分類目錄 ── */
+  var toc = box('分類目錄', el('span', null, cards.length + ' 頁'));
+  toc.list.classList.add('side-toc');
+  var tocLinks = {};
+  sections.forEach(function (s) {
+    var li = el('li'), a = el('a');
+    a.href = '#' + s.id;
+    a.style.setProperty('--c', s.color);
+    var dot = el('span', 'side-dot'); dot.style.setProperty('--c', s.color);
+    var t = el('span', 'side-txt'); t.appendChild(el('span', 'side-ttl', s.name));
+    a.appendChild(dot); a.appendChild(t); a.appendChild(el('span', 'side-num', String(s.n)));
+    li.appendChild(a); toc.list.appendChild(li);
+    tocLinks[s.id] = a;
+  });
+  left.appendChild(toc.box);
+
+  /* 捲動時標出目前所在的分類 */
+  function markActive() {
+    var cur = null, line = 120;
+    sections.forEach(function (s) { if (s.label.getBoundingClientRect().top - line <= 0) cur = s.id; });
+    Object.keys(tocLinks).forEach(function (id) { tocLinks[id].classList.toggle('is-active', id === cur); });
+  }
+  var ticking = false;
+  window.addEventListener('scroll', function () {
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(function () { ticking = false; markActive(); });
+  }, { passive: true });
+  markActive();
+
+  /* ── 右側上：最近更新（依卡片的「最後更新」日期由新到舊；同一天依首頁排列順序） ── */
+  var recent = cards.filter(function (c) { return c.date; }).sort(function (a, b) {
+    return a.date < b.date ? 1 : a.date > b.date ? -1 : a.order - b.order;
+  }).slice(0, RECENT_N);
+  var rb = box('最近更新');
+  recent.forEach(function (c) {
+    rb.list.appendChild(item(c.href, c.title, c.date.slice(5).replace('-', '/') + ' · ' + c.cat, c.color));
+  });
+  if (recent.length) right.appendChild(rb.box);
+
+  /* ── 右側中：隨機推薦（排除已列在「最近更新」的頁面；每次打開頁面換一批，也可按「換一批」） ── */
+  var inRecent = {};
+  recent.forEach(function (c) { inRecent[c.href] = 1; });
+  var pool = cards.filter(function (c) { return !inRecent[c.href]; });
+  if (pool.length < RANDOM_N) pool = cards.slice();
+  var btn = el('button', 'side-btn', '換一批');
+  btn.type = 'button';
+  var pb = box('隨機推薦', btn);
+  function shuffle() {
+    var a = pool.slice();
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = a[i]; a[i] = a[j]; a[j] = x; }
+    pb.list.textContent = '';
+    a.slice(0, RANDOM_N).forEach(function (c) { pb.list.appendChild(item(c.href, c.title, c.cat, c.color)); });
+  }
+  btn.addEventListener('click', shuffle);
+  shuffle();
+  right.appendChild(pb.box);
+
+  /* ── 右側下：學習連結（清單在上方的 NT_LEARNING_LINKS；空的就不顯示） ── */
+  var links = (window.NT_LEARNING_LINKS || []).filter(function (l) {
+    return l && l.title && /^https?:\/\//i.test(l.url || '');
+  });
+  if (links.length) {
+    var lb = box('學習連結');
+    links.forEach(function (l) { lb.list.appendChild(item(l.url, l.title, l.note || '', 'var(--text3)', true)); });
+    right.appendChild(lb.box);
+  }
+
+  left.classList.add('is-ready');
+  right.classList.add('is-ready');
+})();
+</script>
 
 </body>
 </html>
