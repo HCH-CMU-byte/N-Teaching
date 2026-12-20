@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="nt:category" content="electro">
+<meta name="nt:label" content="AEP">
+<meta name="nt:icon" content="👂">
+<meta name="nt:summary" content="聽覺誘發電位（ABR／BAEP）在眩暈評估的適用場景、波形判讀與正常值，搭配 VEMP、vHIT、HINTS+ 與 MRI 分辨中樞或周邊，並附檢查品質與降噪清單。">
+<meta name="nt:tags" content="ABR, BAEP, VEMP, 眩暈, 中樞與周邊">
+<meta name="nt:order" content="20">
+<meta name="nt:updated" content="2026-12-18">
+<title>聽覺誘發電位與眩暈：中樞或周邊的判讀</title>
+<style>
+:root{
+  --bg:#0f1319;--bg-card:#19202b;--bg-card-hover:#202939;--border:#2c3546;
+  --text:#e9edf4;--text-dim:#9aa6b9;--text-faint:#647087;
+  --blue:#62aef0;--blue-dim:#2c5080;
+  --coral:#f0866b;--coral-dim:#7b4136;
+  --gold:#e3b24c;--gold-dim:#86692b;
+  --green:#5cc79b;--green-dim:#265c48;
+  --purple:#a98ee6;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;scroll-padding-top:70px;}
+body{background:var(--bg);color:var(--text);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",-apple-system,sans-serif;line-height:1.75;font-size:16px;}
+.en{font-family:Georgia,"Times New Roman",serif;font-style:italic;color:var(--text-dim);font-size:.86em;}
+a{color:var(--gold);text-decoration:none;} a:hover{text-decoration:underline;}
+
+.topnav{position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:12px 28px;
+  background:rgba(15,19,25,.93);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);flex-wrap:wrap;gap:8px;}
+.brand{display:flex;align-items:center;}
+.logo-mark{width:30px;height:30px;border-radius:7px;background:linear-gradient(135deg,var(--blue),var(--coral));display:flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:800;color:#0f1319;}
+.brand:hover{text-decoration:none;}
+.nav-links{display:flex;gap:2px;flex-wrap:wrap;align-items:center;}
+.nav-links a{color:var(--text-dim);font-size:.86rem;padding:7px 11px;border-radius:6px;transition:all .15s;}
+.nav-links a:hover{color:var(--text);background:var(--bg-card);text-decoration:none;}
+.nav-links a.home{color:var(--gold);}
+
+.hero{padding:60px 28px 38px;max-width:980px;margin:0 auto;border-bottom:1px solid var(--border);}
+.eyebrow{display:inline-flex;gap:8px;color:var(--blue);font-size:.82rem;letter-spacing:.05em;border:1px solid var(--blue-dim);padding:4px 12px;border-radius:20px;margin-bottom:18px;}
+.hero h1{font-size:2rem;font-weight:800;line-height:1.4;background:linear-gradient(90deg,var(--text) 45%,var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent;}
+.hero .subtitle{margin-top:14px;color:var(--text-dim);max-width:760px;}
+.hero-meta{display:flex;gap:26px;margin-top:24px;flex-wrap:wrap;}
+.hero-meta div{font-size:.8rem;color:var(--text-faint);} .hero-meta b{color:var(--text);display:block;font-size:1.05rem;}
+
+section{max-width:980px;margin:0 auto;padding:50px 28px;border-bottom:1px solid var(--border);}
+.section-label{color:var(--gold);font-size:.78rem;letter-spacing:.08em;font-weight:700;display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+.section-label::before{content:"";width:22px;height:2px;background:var(--gold);}
+h2{font-size:1.45rem;font-weight:700;margin-bottom:8px;} h2 .en{display:block;font-size:.72rem;margin-top:3px;font-weight:400;}
+h3{font-size:1.08rem;font-weight:700;margin:28px 0 10px;} h3 .en{font-size:.72rem;font-weight:400;}
+p{color:var(--text-dim);margin-bottom:14px;} p b,li b{color:var(--text);font-weight:600;}
+ul,ol{margin:10px 0 16px 22px;color:var(--text-dim);} li{margin-bottom:7px;}
+.lede{margin-bottom:22px;}
+
+.chip{display:inline-flex;align-items:center;gap:3px;font-size:.7rem;font-weight:700;padding:2px 8px;border-radius:5px;vertical-align:middle;margin:0 2px;white-space:nowrap;}
+.g-rct{background:rgba(92,199,155,.13);color:var(--green);border:1px solid var(--green-dim);}
+.g-meta{background:rgba(98,174,240,.13);color:var(--blue);border:1px solid var(--blue-dim);}
+.g-cohort{background:rgba(227,178,76,.13);color:var(--gold);border:1px solid var(--gold-dim);}
+.g-guide{background:rgba(240,134,107,.12);color:var(--coral);border:1px solid var(--coral-dim);}
+.g-cons{background:rgba(169,142,230,.13);color:var(--purple);border:1px solid #50407f;}
+.g-expert{background:rgba(154,166,185,.12);color:var(--text-dim);border:1px solid var(--border);}
+.v-ok{background:rgba(92,199,155,.13);color:var(--green);border:1px solid var(--green-dim);}
+.v-fix{background:rgba(240,134,107,.12);color:var(--coral);border:1px solid var(--coral-dim);}
+.v-warn{background:rgba(227,178,76,.13);color:var(--gold);border:1px solid var(--gold-dim);}
+.v-na{background:rgba(154,166,185,.12);color:var(--text-dim);border:1px solid var(--border);}
+.legend{display:flex;gap:14px 20px;flex-wrap:wrap;margin:16px 0;padding:13px 16px;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;font-size:.78rem;color:var(--text-dim);}
+
+.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:18px;}
+.card{background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:18px;transition:all .18s;}
+.card:hover{border-color:var(--gold-dim);background:var(--bg-card-hover);transform:translateY(-2px);}
+.card .icon{font-size:1.4rem;display:block;margin-bottom:8px;}
+.card .cat{font-size:.7rem;color:var(--blue);letter-spacing:.05em;font-weight:700;margin-bottom:4px;}
+.card h4{font-size:.98rem;margin-bottom:6px;} .card p{font-size:.85rem;margin-bottom:0;}
+.card .foot{margin-top:11px;font-size:.74rem;color:var(--text-faint);border-top:1px solid var(--border);padding-top:9px;}
+
+.table-wrap{overflow-x:auto;margin:16px 0;border:1px solid var(--border);border-radius:8px;}
+table{width:100%;border-collapse:collapse;font-size:.85rem;min-width:700px;}
+th{background:rgba(227,178,76,.08);color:var(--gold);text-align:left;padding:10px 13px;font-size:.76rem;border-bottom:1px solid var(--border);}
+td{padding:10px 13px;border-bottom:1px solid var(--border);color:var(--text-dim);vertical-align:top;} tr:last-child td{border-bottom:none;} td b{color:var(--text);}
+
+.callout{background:rgba(98,174,240,.06);border:1px solid var(--blue-dim);border-left:3px solid var(--blue);border-radius:6px;padding:15px 18px;margin:18px 0;color:var(--text-dim);font-size:.9rem;}
+.callout b{color:var(--blue);}
+.callout.warn{background:rgba(240,134,107,.06);border-color:var(--coral-dim);border-left-color:var(--coral);} .callout.warn b{color:var(--coral);}
+
+.flow{display:flex;flex-wrap:wrap;gap:0;align-items:stretch;margin:18px 0;}
+.flow-step{flex:1 1 150px;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:13px 14px;min-width:140px;}
+.flow-step .n{font-size:.7rem;color:var(--gold);font-weight:700;letter-spacing:.05em;}
+.flow-step h5{font-size:.9rem;margin:3px 0;} .flow-step p{font-size:.78rem;margin:0;}
+.flow-arrow{display:flex;align-items:center;color:var(--text-faint);padding:0 6px;}
+
+.svgbox{background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:14px;margin:18px 0;overflow-x:auto;}
+.svgbox svg{display:block;margin:0 auto;max-width:100%;height:auto;}
+.svgbox .cap{font-size:.78rem;color:var(--text-faint);text-align:center;margin-top:8px;}
+
+.q{background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:18px;margin:14px 0;}
+.q h4{font-size:.96rem;margin-bottom:10px;line-height:1.6;}
+.q .opt{display:block;width:100%;text-align:left;background:var(--bg);color:var(--text-dim);border:1px solid var(--border);border-radius:7px;padding:9px 13px;margin-bottom:7px;cursor:pointer;font-size:.88rem;font-family:inherit;transition:all .15s;}
+.q .opt:hover{border-color:var(--gold-dim);color:var(--text);}
+.q .opt.right{border-color:var(--green);color:var(--green);background:rgba(92,199,155,.08);}
+.q .opt.wrong{border-color:var(--coral);color:var(--coral);background:rgba(240,134,107,.08);}
+.q .why{display:none;margin-top:10px;font-size:.84rem;color:var(--text-dim);border-top:1px dashed var(--border);padding-top:10px;}
+.q.done .why{display:block;}
+.score{margin-top:12px;font-size:.9rem;color:var(--gold);font-weight:700;}
+
+.ref-list{list-style:none;margin:0;padding:0;}
+.ref-list li{padding:11px 0;border-bottom:1px solid var(--border);font-size:.82rem;color:var(--text-dim);display:flex;gap:11px;} .ref-list li:last-child{border-bottom:none;}
+.ref-num{color:var(--gold);font-weight:700;flex-shrink:0;min-width:34px;}
+.ref-list .doi{color:var(--text-faint);font-size:.76rem;}
+.ref-sub{font-size:.78rem;color:var(--blue);margin:22px 0 4px;font-weight:700;letter-spacing:.04em;}
+
+footer{max-width:980px;margin:0 auto;padding:34px 28px 60px;color:var(--text-faint);font-size:.8rem;}
+@media(max-width:700px){.hero h1{font-size:1.5rem;}section{padding:38px 18px;}}
+</style>
+</head>
+<body>
+<script src="assets/site-header.js"></script>
+
+<nav class="topnav">
+  <a href="index.html" class="brand" aria-label="回 N-Teaching 首頁"><span class="logo-mark">N</span></a>
+  <div class="nav-links">
+    <a href="index.html" class="home">← 首頁</a>
+    <a href="#core">核心訊息</a>
+    <a href="#family">名詞</a>
+    <a href="#waves">波形與正常值</a>
+    <a href="#patterns">判讀模式</a>
+    <a href="#uses">適用場景</a>
+    <a href="#cvp">中樞或周邊</a>
+    <a href="#tests">互補檢查</a>
+    <a href="#quality">品質與雜訊</a>
+    <a href="#flow">實務流程</a>
+    <a href="#check">可信度查核</a>
+    <a href="#quiz">自我測驗</a>
+    <a href="#refs">參考文獻</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="eyebrow">● 電生理 · 誘發電位 <span class="en">Auditory Evoked Potentials &amp; Vertigo</span></div>
+  <h1>聽覺誘發電位（ABR／BAEP）在眩暈評估的角色：何時用、怎麼判讀、如何分辨中樞與周邊</h1>
+  <p class="subtitle">聽性腦幹反應（ABR，神經科常稱 BAEP）看的是「聽覺路徑」，不是前庭路徑。它能協助找出耳蝸後與腦幹聽覺路徑的病灶，但無法單獨分辨中樞型或周邊型眩暈。本頁整理適用場景、波形判讀、與 VEMP、vHIT、HINTS+、MRI 如何互補，以及提高檢查品質的做法；所有數字與引用都已和原始文獻核對。</p>
+  <div class="hero-meta">
+    <div><b>約 25%</b>聽力與 MRI 正常的眩暈病人 ABR 異常（選擇性族群）</div>
+    <div><b>58%</b>ABR 對 ≤1 cm 聽神經瘤的敏感度</div>
+    <div><b>99.2%</b>HINTS+ 對中樞病灶的敏感度（受訓者）</div>
+    <div><b>53%</b>小型（≤10 mm）中風在 48 小時內 DWI 偽陰性</div>
+  </div>
+</div>
+
+<!-- ===================== 1 ===================== -->
+<section id="core">
+  <div class="section-label">核心訊息</div>
+  <h2>先記住五件事 <span class="en">Five take-home messages</span></h2>
+  <div class="card-grid">
+    <div class="card"><span class="icon">👂</span><div class="cat">路徑不同</div><h4>ABR 測聽覺，VEMP 測耳石器</h4><p>ABR 反映聽神經到下丘的聽覺路徑；cVEMP／oVEMP 反映球囊、橢圓囊、前庭神經與腦幹前庭反射。兩者定位價值不同。</p></div>
+    <div class="card"><span class="icon">🚫</span><div class="cat">不能單獨鑑別</div><h4>正常 ABR 不能排除中樞型眩暈</h4><p>小腦與單純前庭核病灶常不影響 ABR；異常 ABR 也不一定能解釋眩暈。</p></div>
+    <div class="card"><span class="icon">🧲</span><div class="cat">影像優先</div><h4>懷疑聽神經瘤就排內聽道 MRI</h4><p>ABR 對 ≤1 cm 腫瘤只抓到 7/12（58%），不可用正常 ABR 取消 MRI。</p><div class="foot"><span class="chip g-cohort">回溯世代</span> Schmidt 2001</div></div>
+    <div class="card"><span class="icon">🚨</span><div class="cat">急性眩暈</div><h4>急性前庭症候群看 HINTS+ 與 MRI，不是 ABR</h4><p>受訓者執行 HINTS+ 的敏感度高於 48 小時內的 DWI；早期 MRI 陰性不能排除後循環中風。</p><div class="foot"><span class="chip g-cohort">前瞻世代</span> Newman-Toker 2013</div></div>
+    <div class="card"><span class="icon">📏</span><div class="cat">常模</div><h4>切點要用本院常模</h4><p>設備、濾波、刺激速率、性別、年齡與聽損都會改變潛伏期。文獻數字只能當教學參考。</p><div class="foot"><span class="chip g-guide">學會標準</span> ASHA、CSCN</div></div>
+  </div>
+</section>
+
+<!-- ===================== 2 ===================== -->
+<section id="family">
+  <div class="section-label">名詞與家族</div>
+  <h2>「聽覺誘發電位」不只 ABR <span class="en">The AEP family</span></h2>
+  <p>病歷上寫 auditory evoked potential，眩暈門診通常指的是 ABR。依潛伏期可分為下列幾類；VEMP 雖然也用聲音刺激，但記錄的是肌肉反射，屬於<b>前庭</b>誘發電位。</p>
+  <div class="table-wrap"><table>
+    <tr><th>檢查</th><th>潛伏期</th><th>主要來源</th><th>在頭暈評估的用途</th></tr>
+    <tr><td><b>電耳蝸圖</b>（ECochG）</td><td>0–5 ms</td><td>耳蝸毛細胞與聽神經遠端（SP、AP）</td><td>SP/AP 比值增加可支持內淋巴水腫，但敏感度有限</td></tr>
+    <tr><td><b>聽性腦幹反應</b>（ABR／BAEP）</td><td>1–10 ms</td><td>聽神經 → 耳蝸核 → 上橄欖核 → 外側蹄系 → 下丘</td><td>耳蝸後病灶、腦幹聽覺路徑、聽閾估計、術中監測</td></tr>
+    <tr><td><b>中潛伏期反應</b>（MLR）</td><td>10–80 ms</td><td>視丘—聽覺皮質</td><td>眩暈評估少用</td></tr>
+    <tr><td><b>皮質聽覺誘發電位</b>（P1-N1-P2、P300）</td><td>&gt;50 ms</td><td>聽覺皮質與聯合皮質</td><td>眩暈評估少用；認知研究較多</td></tr>
+    <tr><td><b>前庭誘發肌電位</b>（cVEMP、oVEMP）</td><td>10–25 ms</td><td>球囊／下前庭神經（cVEMP）；橢圓囊／上前庭神經（oVEMP）</td><td>耳石器與前庭神經分支定位、上半規管裂隙、梅尼爾氏症、腦幹前庭路徑</td></tr>
+  </table></div>
+</section>
+
+<!-- ===================== 3 ===================== -->
+<section id="waves">
+  <div class="section-label">波形與正常值</div>
+  <h2>ABR 波形從哪裡來 <span class="en">Wave generators and reference values</span></h2>
+  <p>臨床上穩定可量的是<b>波 I、III、V</b>。最重要的指標是波間間隔（interpeak latency, IPL），因為它扣掉了外耳、中耳與耳蝸的延遲，比較能反映神經傳導。</p>
+
+  <div class="svgbox">
+<svg viewBox="0 0 760 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ABR 波形示意：正常、耳蝸後病灶、傳導性聽損" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, WenQuanYi Zen Hei, sans-serif">
+<rect x="0" y="0" width="760" height="560" fill="#151b25" rx="8"/>
+<line x1="70" y1="30" x2="70" y2="515" stroke="#2c3546" stroke-width="1" stroke-dasharray="2 4"/>
+<text x="70" y="533" fill="#9aa6b9" font-size="12" text-anchor="middle">0</text>
+<line x1="132" y1="30" x2="132" y2="515" stroke="#2c3546" stroke-width="1" stroke-dasharray="2 4"/>
+<text x="132" y="533" fill="#9aa6b9" font-size="12" text-anchor="middle">1</text>
+<line x1="194" y1="30" x2="194" y2="515" stroke="#2c3546" stroke-width="1" stroke-dasharray="2 4"/>
+<text x="194" y="533" fill="#9aa6b9" font-size="12" text-anchor="middle">2</text>
+<line x1="256" y1="30" x2="256" y2="515" stroke="#2c3546" stroke-width="1" stroke-dasharray="2 4"/>
+<text x="256" y="533" fill="#9aa6b9" font-size="12" text-anchor="middle">3</text>
+<line x1="318" y1="30" x2="318" y2="515" stroke="#2c3546" stroke-width="1" stroke-dasharray="2 4"/>
+<text x="318" y="533" fill="#9aa6b9" font-size="12" text-anchor="middle">4</text>
+<line x1="380" y1="30" x2="380" y2="515" stroke="#2c3546" stroke-width="1" stroke-dasharray="2 4"/>
+<text x="380" y="533" fill="#9aa6b9" font-size="12" text-anchor="middle">5</text>
+<line x1="442" y1="30" x2="442" y2="515" stroke="#2c3546" stroke-width="1" stroke-dasharray="2 4"/>
+<text x="442" y="533" fill="#9aa6b9" font-size="12" text-anchor="middle">6</text>
+<line x1="504" y1="30" x2="504" y2="515" stroke="#2c3546" stroke-width="1" stroke-dasharray="2 4"/>
+<text x="504" y="533" fill="#9aa6b9" font-size="12" text-anchor="middle">7</text>
+<line x1="566" y1="30" x2="566" y2="515" stroke="#2c3546" stroke-width="1" stroke-dasharray="2 4"/>
+<text x="566" y="533" fill="#9aa6b9" font-size="12" text-anchor="middle">8</text>
+<line x1="628" y1="30" x2="628" y2="515" stroke="#2c3546" stroke-width="1" stroke-dasharray="2 4"/>
+<text x="628" y="533" fill="#9aa6b9" font-size="12" text-anchor="middle">9</text>
+<line x1="690" y1="30" x2="690" y2="515" stroke="#2c3546" stroke-width="1" stroke-dasharray="2 4"/>
+<text x="690" y="533" fill="#9aa6b9" font-size="12" text-anchor="middle">10</text>
+<text x="380" y="552" fill="#9aa6b9" font-size="12" text-anchor="middle">潛伏期（ms）· click 80 dB nHL · 同側記錄（頭頂—同側乳突）</text>
+<line x1="417" y1="40" x2="417" y2="515" stroke="#62aef0" stroke-width="1" stroke-dasharray="4 3" opacity=".55"/>
+<text x="423" y="40" fill="#62aef0" font-size="11" opacity=".85">正常波 V 位置</text>
+<line x1="70" y1="125" x2="690" y2="125" stroke="#2c3546" stroke-width="1"/>
+<path d="M70.0,125.0 L72.5,125.0 L75.0,125.0 L77.4,125.0 L79.9,125.0 L82.4,125.0 L84.9,125.0 L87.4,125.0 L89.8,125.0 L92.3,125.0 L94.8,125.0 L97.3,125.0 L99.8,125.0 L102.2,125.0 L104.7,125.0 L107.2,125.0 L109.7,125.0 L112.2,125.0 L114.6,125.0 L117.1,125.0 L119.6,125.0 L122.1,125.0 L124.6,125.0 L127.0,125.0 L129.5,125.0 L132.0,124.9 L134.5,124.8 L137.0,124.7 L139.4,124.4 L141.9,123.9 L144.4,123.2 L146.9,122.2 L149.4,120.7 L151.8,118.8 L154.3,116.4 L156.8,113.7 L159.3,110.9 L161.8,108.3 L164.2,106.1 L166.7,104.6 L169.2,104.1 L171.7,104.6 L174.2,106.1 L176.6,108.3 L179.1,110.9 L181.6,113.7 L184.1,116.4 L186.6,118.8 L189.0,120.7 L191.5,122.2 L194.0,123.2 L196.5,123.9 L199.0,124.4 L201.4,124.6 L203.9,124.7 L206.4,124.7 L208.9,124.6 L211.4,124.4 L213.8,124.0 L216.3,123.4 L218.8,122.6 L221.3,121.7 L223.8,120.5 L226.2,119.2 L228.7,118.0 L231.2,116.9 L233.7,116.0 L236.2,115.6 L238.6,115.6 L241.1,116.0 L243.6,116.9 L246.1,118.0 L248.6,119.2 L251.0,120.5 L253.5,121.7 L256.0,122.6 L258.5,123.4 L261.0,123.9 L263.4,124.3 L265.9,124.5 L268.4,124.6 L270.9,124.5 L273.4,124.3 L275.8,123.9 L278.3,123.3 L280.8,122.4 L283.3,121.2 L285.8,119.7 L288.2,117.9 L290.7,115.8 L293.2,113.5 L295.7,111.2 L298.2,109.1 L300.6,107.5 L303.1,106.4 L305.6,106.0 L308.1,106.4 L310.6,107.5 L313.0,109.1 L315.5,111.2 L318.0,113.5 L320.5,115.8 L323.0,117.9 L325.4,119.7 L327.9,121.2 L330.4,122.4 L332.9,123.3 L335.4,123.9 L337.8,124.3 L340.3,124.4 L342.8,124.4 L345.3,124.2 L347.8,123.8 L350.2,123.1 L352.7,122.1 L355.2,120.7 L357.7,119.0 L360.2,116.9 L362.6,114.6 L365.1,112.3 L367.6,110.3 L370.1,108.7 L372.6,107.9 L375.0,107.7 L377.5,108.4 L380.0,109.6 L382.5,111.2 L385.0,112.8 L387.4,114.1 L389.9,114.9 L392.4,114.9 L394.9,114.2 L397.4,112.7 L399.8,110.4 L402.3,107.7 L404.8,104.7 L407.3,101.7 L409.8,99.0 L412.2,96.9 L414.7,95.6 L417.2,95.4 L419.7,96.1 L422.2,97.9 L424.6,100.5 L427.1,103.9 L429.6,107.7 L432.1,111.8 L434.6,115.8 L437.0,119.7 L439.5,123.4 L442.0,126.7 L444.5,129.7 L447.0,132.4 L449.4,134.7 L451.9,136.8 L454.4,138.7 L456.9,140.4 L459.4,141.9 L461.8,143.2 L464.3,144.2 L466.8,145.0 L469.3,145.6 L471.8,145.8 L474.2,145.8 L476.7,145.6 L479.2,145.0 L481.7,144.2 L484.2,143.3 L486.6,142.1 L489.1,140.8 L491.6,139.4 L494.1,137.9 L496.6,136.4 L499.0,135.0 L501.5,133.5 L504.0,132.2 L506.5,131.0 L509.0,129.8 L511.4,128.8 L513.9,127.9 L516.4,127.1 L518.9,126.3 L521.4,125.7 L523.8,125.1 L526.3,124.6 L528.8,124.2 L531.3,123.8 L533.8,123.4 L536.2,123.0 L538.7,122.7 L541.2,122.4 L543.7,122.1 L546.2,121.8 L548.6,121.5 L551.1,121.2 L553.6,120.9 L556.1,120.6 L558.6,120.4 L561.0,120.1 L563.5,119.9 L566.0,119.7 L568.5,119.6 L571.0,119.5 L573.4,119.4 L575.9,119.3 L578.4,119.3 L580.9,119.3 L583.4,119.4 L585.8,119.5 L588.3,119.6 L590.8,119.7 L593.3,119.9 L595.8,120.1 L598.2,120.4 L600.7,120.6 L603.2,120.9 L605.7,121.1 L608.2,121.4 L610.6,121.7 L613.1,122.0 L615.6,122.2 L618.1,122.5 L620.6,122.7 L623.0,123.0 L625.5,123.2 L628.0,123.4 L630.5,123.6 L633.0,123.8 L635.4,124.0 L637.9,124.1 L640.4,124.2 L642.9,124.3 L645.4,124.4 L647.8,124.5 L650.3,124.6 L652.8,124.7 L655.3,124.7 L657.8,124.8 L660.2,124.8 L662.7,124.9 L665.2,124.9 L667.7,124.9 L670.2,124.9 L672.6,124.9 L675.1,125.0 L677.6,125.0 L680.1,125.0 L682.6,125.0 L685.0,125.0 L687.5,125.0 L690.0,125.0" fill="none" stroke="#62aef0" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="497.8" y="63" fill="#62aef0" font-size="13.5" font-weight="700">① 正常</text>
+<text x="497.8" y="81" fill="#9aa6b9" font-size="12">I–V 間隔約 4.0 ms</text>
+<line x1="70" y1="300" x2="690" y2="300" stroke="#2c3546" stroke-width="1"/>
+<path d="M70.0,300.0 L72.5,300.0 L75.0,300.0 L77.4,300.0 L79.9,300.0 L82.4,300.0 L84.9,300.0 L87.4,300.0 L89.8,300.0 L92.3,300.0 L94.8,300.0 L97.3,300.0 L99.8,300.0 L102.2,300.0 L104.7,300.0 L107.2,300.0 L109.7,300.0 L112.2,300.0 L114.6,300.0 L117.1,300.0 L119.6,300.0 L122.1,300.0 L124.6,300.0 L127.0,300.0 L129.5,300.0 L132.0,300.0 L134.5,299.9 L137.0,299.9 L139.4,299.8 L141.9,299.5 L144.4,299.2 L146.9,298.6 L149.4,297.7 L151.8,296.5 L154.3,294.8 L156.8,292.8 L159.3,290.4 L161.8,287.8 L164.2,285.4 L166.7,283.2 L169.2,281.7 L171.7,281.0 L174.2,281.3 L176.6,282.4 L179.1,284.2 L181.6,286.6 L184.1,289.1 L186.6,291.6 L189.0,293.8 L191.5,295.7 L194.0,297.1 L196.5,298.2 L199.0,298.9 L201.4,299.4 L203.9,299.7 L206.4,299.8 L208.9,299.9 L211.4,300.0 L213.8,300.0 L216.3,300.0 L218.8,300.0 L221.3,300.0 L223.8,299.9 L226.2,299.9 L228.7,299.8 L231.2,299.7 L233.7,299.6 L236.2,299.5 L238.6,299.3 L241.1,299.0 L243.6,298.7 L246.1,298.4 L248.6,298.0 L251.0,297.6 L253.5,297.1 L256.0,296.7 L258.5,296.3 L261.0,295.9 L263.4,295.7 L265.9,295.5 L268.4,295.4 L270.9,295.5 L273.4,295.7 L275.8,295.9 L278.3,296.3 L280.8,296.7 L283.3,297.1 L285.8,297.6 L288.2,298.0 L290.7,298.4 L293.2,298.7 L295.7,299.0 L298.2,299.3 L300.6,299.5 L303.1,299.6 L305.6,299.7 L308.1,299.7 L310.6,299.7 L313.0,299.6 L315.5,299.5 L318.0,299.3 L320.5,299.1 L323.0,298.7 L325.4,298.2 L327.9,297.6 L330.4,296.8 L332.9,296.0 L335.4,295.0 L337.8,293.9 L340.3,292.8 L342.8,291.7 L345.3,290.7 L347.8,289.8 L350.2,289.2 L352.7,288.7 L355.2,288.6 L357.7,288.7 L360.2,289.2 L362.6,289.8 L365.1,290.7 L367.6,291.7 L370.1,292.8 L372.6,293.9 L375.0,295.0 L377.5,296.0 L380.0,296.8 L382.5,297.6 L385.0,298.2 L387.4,298.7 L389.9,299.1 L392.4,299.3 L394.9,299.5 L397.4,299.7 L399.8,299.8 L402.3,299.8 L404.8,299.8 L407.3,299.7 L409.8,299.6 L412.2,299.4 L414.7,299.2 L417.2,298.9 L419.7,298.5 L422.2,297.9 L424.6,297.3 L427.1,296.7 L429.6,295.9 L432.1,295.0 L434.6,294.2 L437.0,293.3 L439.5,292.5 L442.0,291.8 L444.5,291.2 L447.0,290.7 L449.4,290.3 L451.9,290.0 L454.4,289.8 L456.9,289.6 L459.4,289.4 L461.8,289.1 L464.3,288.7 L466.8,288.2 L469.3,287.5 L471.8,286.8 L474.2,285.9 L476.7,285.1 L479.2,284.4 L481.7,283.8 L484.2,283.4 L486.6,283.3 L489.1,283.5 L491.6,284.1 L494.1,285.0 L496.6,286.2 L499.0,287.7 L501.5,289.5 L504.0,291.4 L506.5,293.4 L509.0,295.5 L511.4,297.5 L513.9,299.5 L516.4,301.4 L518.9,303.2 L521.4,304.8 L523.8,306.3 L526.3,307.7 L528.8,308.9 L531.3,309.9 L533.8,310.9 L536.2,311.6 L538.7,312.2 L541.2,312.7 L543.7,313.0 L546.2,313.2 L548.6,313.2 L551.1,313.1 L553.6,312.9 L556.1,312.5 L558.6,312.0 L561.0,311.4 L563.5,310.8 L566.0,310.0 L568.5,309.3 L571.0,308.5 L573.4,307.7 L575.9,306.9 L578.4,306.1 L580.9,305.3 L583.4,304.6 L585.8,304.0 L588.3,303.4 L590.8,302.9 L593.3,302.4 L595.8,302.0 L598.2,301.6 L600.7,301.3 L603.2,301.1 L605.7,300.8 L608.2,300.7 L610.6,300.5 L613.1,300.4 L615.6,300.3 L618.1,300.2 L620.6,300.2 L623.0,300.1 L625.5,300.1 L628.0,300.1 L630.5,300.0 L633.0,300.0 L635.4,300.0 L637.9,300.0 L640.4,300.0 L642.9,300.0 L645.4,300.0 L647.8,300.0 L650.3,300.0 L652.8,300.0 L655.3,300.0 L657.8,300.0 L660.2,300.0 L662.7,300.0 L665.2,300.0 L667.7,300.0 L670.2,300.0 L672.6,300.0 L675.1,300.0 L677.6,300.0 L680.1,300.0 L682.6,300.0 L685.0,300.0 L687.5,300.0 L690.0,300.0" fill="none" stroke="#f0866b" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="497.8" y="238" fill="#f0866b" font-size="13.5" font-weight="700">② 耳蝸後（例：小腦橋腦角腫瘤側）</text>
+<text x="497.8" y="256" fill="#9aa6b9" font-size="12">波 I 正常；I–III、I–V 延長；波 V 變小</text>
+<line x1="70" y1="465" x2="690" y2="465" stroke="#2c3546" stroke-width="1"/>
+<path d="M70.0,465.0 L72.5,465.0 L75.0,465.0 L77.4,465.0 L79.9,465.0 L82.4,465.0 L84.9,465.0 L87.4,465.0 L89.8,465.0 L92.3,465.0 L94.8,465.0 L97.3,465.0 L99.8,465.0 L102.2,465.0 L104.7,465.0 L107.2,465.0 L109.7,465.0 L112.2,465.0 L114.6,465.0 L117.1,465.0 L119.6,465.0 L122.1,465.0 L124.6,465.0 L127.0,465.0 L129.5,465.0 L132.0,465.0 L134.5,465.0 L137.0,465.0 L139.4,465.0 L141.9,465.0 L144.4,465.0 L146.9,465.0 L149.4,465.0 L151.8,465.0 L154.3,465.0 L156.8,465.0 L159.3,465.0 L161.8,465.0 L164.2,465.0 L166.7,465.0 L169.2,465.0 L171.7,464.9 L174.2,464.9 L176.6,464.8 L179.1,464.7 L181.6,464.4 L184.1,464.1 L186.6,463.5 L189.0,462.8 L191.5,461.9 L194.0,460.7 L196.5,459.3 L199.0,457.7 L201.4,456.1 L203.9,454.6 L206.4,453.3 L208.9,452.3 L211.4,451.8 L213.8,451.8 L216.3,452.3 L218.8,453.3 L221.3,454.6 L223.8,456.1 L226.2,457.7 L228.7,459.3 L231.2,460.7 L233.7,461.9 L236.2,462.8 L238.6,463.5 L241.1,464.0 L243.6,464.4 L246.1,464.5 L248.6,464.6 L251.0,464.6 L253.5,464.4 L256.0,464.2 L258.5,463.9 L261.0,463.4 L263.4,462.9 L265.9,462.2 L268.4,461.5 L270.9,460.9 L273.4,460.2 L275.8,459.7 L278.3,459.4 L280.8,459.3 L283.3,459.4 L285.8,459.7 L288.2,460.2 L290.7,460.9 L293.2,461.5 L295.7,462.2 L298.2,462.9 L300.6,463.4 L303.1,463.9 L305.6,464.2 L308.1,464.4 L310.6,464.6 L313.0,464.6 L315.5,464.5 L318.0,464.3 L320.5,463.9 L323.0,463.3 L325.4,462.5 L327.9,461.4 L330.4,460.1 L332.9,458.5 L335.4,456.7 L337.8,454.9 L340.3,453.1 L342.8,451.6 L345.3,450.5 L347.8,449.9 L350.2,449.9 L352.7,450.5 L355.2,451.6 L357.7,453.1 L360.2,454.9 L362.6,456.7 L365.1,458.5 L367.6,460.1 L370.1,461.4 L372.6,462.5 L375.0,463.3 L377.5,463.9 L380.0,464.3 L382.5,464.5 L385.0,464.6 L387.4,464.5 L389.9,464.3 L392.4,463.8 L394.9,463.2 L397.4,462.3 L399.8,461.0 L402.3,459.5 L404.8,457.8 L407.3,456.0 L409.8,454.3 L412.2,452.9 L414.7,451.9 L417.2,451.5 L419.7,451.7 L422.2,452.5 L424.6,453.5 L427.1,454.7 L429.6,455.8 L432.1,456.6 L434.6,456.7 L437.0,456.3 L439.5,455.2 L442.0,453.4 L444.5,451.2 L447.0,448.6 L449.4,445.9 L451.9,443.4 L454.4,441.3 L456.9,439.8 L459.4,439.1 L461.8,439.3 L464.3,440.4 L466.8,442.4 L469.3,445.1 L471.8,448.3 L474.2,451.7 L476.7,455.3 L479.2,458.9 L481.7,462.2 L484.2,465.3 L486.6,468.1 L489.1,470.6 L491.6,472.9 L494.1,474.9 L496.6,476.7 L499.0,478.3 L501.5,479.7 L504.0,481.0 L506.5,482.0 L509.0,482.9 L511.4,483.5 L513.9,483.9 L516.4,484.0 L518.9,483.9 L521.4,483.5 L523.8,482.9 L526.3,482.1 L528.8,481.1 L531.3,480.0 L533.8,478.8 L536.2,477.5 L538.7,476.2 L541.2,474.9 L543.7,473.6 L546.2,472.4 L548.6,471.3 L551.1,470.3 L553.6,469.4 L556.1,468.6 L558.6,467.9 L561.0,467.3 L563.5,466.8 L566.0,466.4 L568.5,466.1 L571.0,465.8 L573.4,465.6 L575.9,465.4 L578.4,465.3 L580.9,465.2 L583.4,465.2 L585.8,465.1 L588.3,465.1 L590.8,465.1 L593.3,465.0 L595.8,465.0 L598.2,465.0 L600.7,465.0 L603.2,465.0 L605.7,465.0 L608.2,465.0 L610.6,465.0 L613.1,465.0 L615.6,465.0 L618.1,465.0 L620.6,465.0 L623.0,465.0 L625.5,465.0 L628.0,465.0 L630.5,465.0 L633.0,465.0 L635.4,465.0 L637.9,465.0 L640.4,465.0 L642.9,465.0 L645.4,465.0 L647.8,465.0 L650.3,465.0 L652.8,465.0 L655.3,465.0 L657.8,465.0 L660.2,465.0 L662.7,465.0 L665.2,465.0 L667.7,465.0 L670.2,465.0 L672.6,465.0 L675.1,465.0 L677.6,465.0 L680.1,465.0 L682.6,465.0 L685.0,465.0 L687.5,465.0 L690.0,465.0" fill="none" stroke="#e3b24c" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="497.8" y="403" fill="#e3b24c" font-size="13.5" font-weight="700">③ 傳導性聽損</text>
+<text x="497.8" y="421" fill="#9aa6b9" font-size="12">所有波一起往後移；I–V 間隔正常</text>
+<text x="169" y="96" fill="#e9edf4" font-size="13" font-weight="700" text-anchor="middle">I</text>
+<text x="306" y="98" fill="#e9edf4" font-size="13" font-weight="700" text-anchor="middle">III</text>
+<text x="417" y="87" fill="#e9edf4" font-size="13" font-weight="700" text-anchor="middle">V</text>
+<text x="237" y="108" fill="#647087" font-size="13" font-weight="700" text-anchor="middle">II</text>
+<text x="374" y="100" fill="#647087" font-size="13" font-weight="700" text-anchor="middle">IV</text>
+<line x1="169" y1="158" x2="306" y2="158" stroke="#62aef0" stroke-width="1.4"/>
+<line x1="169" y1="154" x2="169" y2="162" stroke="#62aef0" stroke-width="1.4"/>
+<line x1="306" y1="154" x2="306" y2="162" stroke="#62aef0" stroke-width="1.4"/>
+<text x="237.5" y="173" fill="#62aef0" font-size="11.5" text-anchor="middle">I–III ≈ 2.1</text>
+<line x1="306" y1="158" x2="417" y2="158" stroke="#62aef0" stroke-width="1.4"/>
+<line x1="306" y1="154" x2="306" y2="162" stroke="#62aef0" stroke-width="1.4"/>
+<line x1="417" y1="154" x2="417" y2="162" stroke="#62aef0" stroke-width="1.4"/>
+<text x="361.5" y="173" fill="#62aef0" font-size="11.5" text-anchor="middle">III–V ≈ 1.9</text>
+<line x1="169" y1="190" x2="417" y2="190" stroke="#62aef0" stroke-width="1.4"/>
+<line x1="169" y1="186" x2="169" y2="194" stroke="#62aef0" stroke-width="1.4"/>
+<line x1="417" y1="186" x2="417" y2="194" stroke="#62aef0" stroke-width="1.4"/>
+<text x="293.0" y="205" fill="#62aef0" font-size="11.5" text-anchor="middle">I–V ≈ 4.0 ms</text>
+<text x="172" y="273" fill="#e9edf4" font-size="13" font-weight="700" text-anchor="middle">I</text>
+<text x="355" y="281" fill="#e9edf4" font-size="13" font-weight="700" text-anchor="middle">III</text>
+<text x="488" y="275" fill="#e9edf4" font-size="13" font-weight="700" text-anchor="middle">V</text>
+<line x1="172" y1="330" x2="355" y2="330" stroke="#f0866b" stroke-width="1.4"/>
+<line x1="172" y1="326" x2="172" y2="334" stroke="#f0866b" stroke-width="1.4"/>
+<line x1="355" y1="326" x2="355" y2="334" stroke="#f0866b" stroke-width="1.4"/>
+<text x="263.5" y="345" fill="#f0866b" font-size="11.5" text-anchor="middle">I–III ≈ 2.9（延長）</text>
+<line x1="172" y1="362" x2="488" y2="362" stroke="#f0866b" stroke-width="1.4"/>
+<line x1="172" y1="358" x2="172" y2="366" stroke="#f0866b" stroke-width="1.4"/>
+<line x1="488" y1="358" x2="488" y2="366" stroke="#f0866b" stroke-width="1.4"/>
+<text x="330.0" y="377" fill="#f0866b" font-size="11.5" text-anchor="middle">I–V ≈ 5.1 ms（延長）</text>
+<text x="213" y="444" fill="#e9edf4" font-size="13" font-weight="700" text-anchor="middle">I</text>
+<text x="349" y="442" fill="#e9edf4" font-size="13" font-weight="700" text-anchor="middle">III</text>
+<text x="461" y="430" fill="#e9edf4" font-size="13" font-weight="700" text-anchor="middle">V</text>
+<line x1="213" y1="500" x2="461" y2="500" stroke="#e3b24c" stroke-width="1.4"/>
+<line x1="213" y1="496" x2="213" y2="504" stroke="#e3b24c" stroke-width="1.4"/>
+<line x1="461" y1="496" x2="461" y2="504" stroke="#e3b24c" stroke-width="1.4"/>
+<text x="337.0" y="515" fill="#e3b24c" font-size="11.5" text-anchor="middle">I–V ≈ 4.0 ms（正常）</text>
+</svg>
+    <div class="cap">示意圖（依典型數值繪製，非病人實際紀錄）。比較三條線：病灶位置不同，延遲出現的地方也不同。</div>
+  </div>
+
+  <div class="card-grid">
+    <div class="card"><div class="cat">波 I</div><h4>聽神經遠端</h4><p>耳蝸旁的聽神經動作電位。波 I 存在代表耳蝸有輸出，是判斷「耳蝸後」的起點。</p></div>
+    <div class="card"><div class="cat">波 III</div><h4>下段橋腦</h4><p>耳蝸核至上橄欖核一帶。I–III 延長反映<b>聽神經近端到下橋腦</b>的傳導變慢，小腦橋腦角腫瘤的典型表現。</p></div>
+    <div class="card"><div class="cat">波 V</div><h4>外側蹄系終止於下丘處</h4><p>最大、最穩定的波；接近聽閾時仍可辨認，用來估計聽閾與比較兩耳。III–V 延長反映橋腦上段到中腦。</p></div>
+  </div>
+
+  <h3>教學參考值 <span class="en">Typical adult values, click 70–80 dB nHL</span></h3>
+  <div class="table-wrap"><table>
+    <tr><th>指標</th><th>典型平均</th><th>常見上限（教學參考）</th><th>說明</th></tr>
+    <tr><td><b>波 I 潛伏期</b></td><td>約 1.5–1.7 ms</td><td>—</td><td>受傳導性聽損與耳蝸聽損影響</td></tr>
+    <tr><td><b>波 III 潛伏期</b></td><td>約 3.6–3.9 ms</td><td>—</td><td></td></tr>
+    <tr><td><b>波 V 潛伏期</b></td><td>約 5.5–5.8 ms</td><td>約 6.2–6.4 ms</td><td>女性略短；年齡與高頻聽損會延長</td></tr>
+    <tr><td><b>I–III 間隔</b></td><td>約 2.0–2.2 ms</td><td>約 2.4–2.5 ms</td><td>聽神經近端到下橋腦</td></tr>
+    <tr><td><b>III–V 間隔</b></td><td>約 1.8–2.0 ms</td><td>約 2.3–2.4 ms</td><td>上橋腦到中腦</td></tr>
+    <tr><td><b>I–V 間隔</b></td><td>約 3.9–4.1 ms</td><td>約 4.4–4.5 ms</td><td>整體腦幹傳導</td></tr>
+    <tr><td><b>兩耳波 V 差</b>（IT5）</td><td>&lt;0.1 ms</td><td>&gt;0.2–0.3 ms 視為異常</td><td>單側高頻聽損時需校正（見下一節）</td></tr>
+    <tr><td><b>V/I 振幅比</b></td><td>&gt;1</td><td>&lt;0.5 可疑</td><td>振幅變異大，只作輔助</td></tr>
+  </table></div>
+  <div class="callout"><b>怎麼訂本院切點：</b>加拿大臨床神經生理學會的最低標準建議每個實驗室以相同條件記錄至少 10 位正常成人，並以<b>平均值 + 2.3 個標準差</b>作為延長的上限；只有「延長」算異常。上表是多本教科書常見數值的範圍，換了機器或參數就要重新建立。</div>
+</section>
+
+<!-- ===================== 4 ===================== -->
+<section id="patterns">
+  <div class="section-label">判讀模式</div>
+  <h2>從波形看病灶在哪一段 <span class="en">Pattern recognition</span></h2>
+  <p>判讀前先看<b>純音聽力圖</b>：ABR 的數字要和聽損型態一起解讀，否則容易把耳蝸聽損誤判成耳蝸後病灶。</p>
+  <div class="table-wrap"><table>
+    <tr><th>型態</th><th>ABR 表現</th><th>常見原因</th><th>下一步</th></tr>
+    <tr><td><b>傳導性聽損</b></td><td>所有波一起延遲，I–V 正常；高強度時早期波可能消失</td><td>中耳積液、耳硬化症、耵聹</td><td>耳鏡、鼓室圖；VEMP 改用骨導振動</td></tr>
+    <tr><td><b>耳蝸性聽損</b></td><td>波 I 變小或延遲；I–V 正常或略短；陡降型高頻聽損會讓波 V 延遲</td><td>老年性聽損、噪音、梅尼爾氏症</td><td>依聽力圖校正兩耳差；必要時 ECochG、VEMP</td></tr>
+    <tr><td><b>耳蝸後（聽神經／小腦橋腦角）</b></td><td>波 I 正常，<b>I–III 與 I–V 延長</b>、兩耳波 V 差加大，或 III、V 消失</td><td>前庭神經鞘瘤（聽神經瘤）、腦膜瘤</td><td><b>內聽道 MRI（含顯影）</b>，ABR 正常也要做</td></tr>
+    <tr><td><b>下段腦幹</b></td><td>I–III 延長，III–V 正常</td><td>延腦外側／橋腦梗塞、脫髓鞘、腫瘤</td><td>腦部 MRI，評估中樞眼動徵象</td></tr>
+    <tr><td><b>上段腦幹</b></td><td>III–V 延長，或 IV–V 複合波消失、變形</td><td>橋腦上段至中腦病灶</td><td>腦部 MRI</td></tr>
+    <tr><td><b>全部波消失</b></td><td>I、III、V 都不見</td><td>重度聽損，或全面性腦幹衰竭</td><td>先確認聽力；無波 I 時無法定位</td></tr>
+    <tr><td><b>聽神經病變</b>（auditory neuropathy）</td><td>ABR 消失或嚴重異常，但耳聲傳射（OAE）或耳蝸微音電位存在</td><td>先天、高膽紅素血症、遺傳性神經病變</td><td>加做 OAE，不要誤判為重度耳蝸聽損</td></tr>
+    <tr><td><b>技術問題</b></td><td>波形無法重複、基線雜訊大</td><td>肌電、電源干擾、電極</td><td>不要判讀，修正後重測</td></tr>
+  </table></div>
+
+  <h3>兩耳波 V 差的聽損校正 <span class="en">Interaural wave V difference</span></h3>
+  <p>比較兩耳波 V 潛伏期：<b>IT5 = 波 V（患側）− 波 V（健側）</b>。Selters 與 Brackmann（1977）的常用做法是：4000 Hz 聽閾超過 50 dB 時，每多 10 dB 扣掉 0.1 ms，再看是否大於約 0.2 ms。這只是篩檢用的經驗法則，校正後仍異常就安排 MRI。</p>
+  <div class="callout warn"><b>常見誤判：</b>單側高頻聽損的老人，波 V 延遲常是耳蝸造成的。看 I–V 間隔（若波 I 可見）比只看波 V 絕對潛伏期可靠。</div>
+</section>
+
+<!-- ===================== 5 ===================== -->
+<section id="uses">
+  <div class="section-label">適用場景</div>
+  <h2>什麼時候該排 ABR <span class="en">When AEP helps, and when it does not</span></h2>
+  <div class="legend">
+    <span><span class="chip g-guide">學會標準</span> 學會或專業組織文件</span>
+    <span><span class="chip g-meta">統合分析</span></span>
+    <span><span class="chip g-cohort">世代／病例系列</span></span>
+    <span><span class="chip g-expert">專家意見／回顧</span></span>
+  </div>
+  <h3>適合</h3>
+  <div class="card-grid">
+    <div class="card"><span class="icon">🎯</span><div class="cat">場景 1</div><h4>眩暈合併單側聽損、耳鳴或耳悶</h4><p>先做純音聽力與語音辨識。聽損不對稱又找不到耳蝸原因時，ABR 可協助判斷是否為耳蝸後型態；最終仍以 MRI 為準。</p><div class="foot"><span class="chip g-expert">回顧</span> Renga 2019</div></div>
+    <div class="card"><span class="icon">🧠</span><div class="cat">場景 2</div><h4>懷疑腦幹聽覺路徑病灶</h4><p>腦幹脫髓鞘、腫瘤或缺血時可提供功能性證據；但 MRI 敏感度較高，多發性硬化的 2017 McDonald 準則不以誘發電位作為診斷依據。</p><div class="foot"><span class="chip g-cohort">病例系列</span> Welsh 2002</div></div>
+    <div class="card"><span class="icon">🔍</span><div class="cat">場景 3</div><h4>MRI 不能做時篩檢小腦橋腦角腫瘤</h4><p>如心律調節器、嚴重幽閉恐懼。要清楚告知病人：正常結果不能排除小腫瘤。</p><div class="foot"><span class="chip g-cohort">回溯世代</span> Schmidt 2001</div></div>
+    <div class="card"><span class="icon">🩺</span><div class="cat">場景 4</div><h4>無法配合行為聽力檢查</h4><p>嬰幼兒、意識不清、智能障礙或懷疑偽聾；ABR 不受鎮靜與麻醉明顯影響，可估計聽閾。</p><div class="foot"><span class="chip g-guide">學會標準</span> ASHA</div></div>
+    <div class="card"><span class="icon">🛠️</span><div class="cat">場景 5</div><h4>術中監測</h4><p>小腦橋腦角手術、微血管減壓術時監測聽神經功能。與眩暈定位是不同目的。</p><div class="foot"><span class="chip g-guide">學會標準</span></div></div>
+  </div>
+  <h3>不適合或不足以單獨使用</h3>
+  <div class="table-wrap"><table>
+    <tr><th>情境</th><th>為什麼不用 ABR</th><th>改用</th></tr>
+    <tr><td><b>急性前庭症候群</b>（持續眩暈、自發性眼振）</td><td>不能分辨前庭神經炎與後循環中風</td><td>HINTS+、神經學檢查、MRI（見 <a href="hemodynamic-dizziness_stroke.html#ddx">血流動力學頭暈頁</a> 的 HINTS 準確度）</td></tr>
+    <tr><td><b>典型 BPPV</b></td><td>聽覺路徑正常</td><td>Dix-Hallpike、仰臥滾轉試驗、眼振觀察</td></tr>
+    <tr><td><b>起身或站立時頭暈</b></td><td>多為血流動力學因素</td><td>主動站立／傾斜測試，見 <a href="hemodynamic-dizziness_stroke.html">血流動力學頭暈頁</a></td></tr>
+    <tr><td><b>單純頭暈、無聽覺或神經學症狀</b></td><td>診斷率低</td><td>病史時序分類（TiTrATE）與床旁檢查</td></tr>
+    <tr><td><b>排除聽神經瘤</b></td><td>小腫瘤漏失率高</td><td>內聽道 MRI</td></tr>
+    <tr><td><b>梅尼爾氏症診斷</b></td><td>ABR 對內淋巴水腫無特異性</td><td>聽力圖序列追蹤、ECochG、VEMP 頻率調諧、內淋巴水腫 MRI</td></tr>
+  </table></div>
+</section>
+
+<!-- ===================== 6 ===================== -->
+<section id="cvp">
+  <div class="section-label">中樞或周邊</div>
+  <h2>如何結合資料判斷中樞型或周邊型 <span class="en">Central vs peripheral</span></h2>
+  <p>沒有任何一條波形能單獨判定中樞或周邊。可靠的順序是：<b>先依時序與誘發因子分型（TiTrATE 的三種急性型態，加上慢性持續型）→ 床旁眼動檢查 → 再選電生理與影像</b>。</p>
+
+  <div class="flow">
+    <div class="flow-step"><div class="n">時序 1</div><h5>急性持續</h5><p>數天的持續眩暈＋眼振：前庭神經炎 vs 後循環中風 → HINTS+、MRI</p></div>
+    <div class="flow-arrow">·</div>
+    <div class="flow-step"><div class="n">時序 2</div><h5>誘發性發作</h5><p>翻身、起身誘發：BPPV、姿勢性低血壓、中樞性位置眼振</p></div>
+    <div class="flow-arrow">·</div>
+    <div class="flow-step"><div class="n">時序 3</div><h5>自發性反覆發作</h5><p>前庭偏頭痛、梅尼爾氏症、後循環 TIA</p></div>
+    <div class="flow-arrow">·</div>
+    <div class="flow-step"><div class="n">時序 4</div><h5>慢性持續</h5><p>持續性姿勢—知覺性頭暈（PPPD）、雙側前庭病變、退化性疾病</p></div>
+  </div>
+
+  <h3>ABR 與 VEMP 的中樞／周邊線索 <span class="en">Electrophysiologic clues</span></h3>
+  <div class="table-wrap"><table>
+    <tr><th>檢查</th><th>主要來源</th><th>較支持周邊</th><th>較支持中樞</th></tr>
+    <tr><td><b>ABR</b></td><td>聽神經 → 下丘</td><td>正常；或符合聽力圖的耳蝸型態</td><td>波 I 正常但 I–III、III–V 延長或波消失（腦幹）；但正常不能排除中樞</td></tr>
+    <tr><td><b>cVEMP</b><br>（p13–n23）</td><td>球囊、下前庭神經、<b>同側</b>前庭脊髓徑到胸鎖乳突肌</td><td>患側振幅下降或消失（兩側不對稱比升高）；梅尼爾氏症可見 1000 Hz 反應較 500 Hz 好；上半規管裂隙可見振幅變大、閾值降低</td><td>潛伏期延長（如多發性硬化、腦幹病灶），且排除電極位置誤差；cVEMP 是同側路徑，<b>沒有「交叉」異常</b></td></tr>
+    <tr><td><b>oVEMP</b><br>（n10）</td><td>橢圓囊、上前庭神經，經<b>交叉</b>路徑（含內側縱束）至對側下斜肌</td><td>刺激患側時，對側眼的 n10 變小或消失（如上前庭神經炎）</td><td>潛伏期延長；內側縱束或中腦病灶時 oVEMP 異常而 cVEMP 正常；中腦病灶異常率較高</td></tr>
+  </table></div>
+  <div class="callout"><b>不對稱比公式：</b>AR =（大側振幅 − 小側振幅）÷（大側振幅 + 小側振幅）× 100%。文獻中未校正背景肌電的正常上限約 35–46%，校正後約 30%，必須用本院常模。上前庭神經炎約 70% 有 oVEMP 異常，cVEMP 約 40%（Rosengren 2019）。</div>
+
+  <h3>床旁檢查仍是主角 <span class="en">Bedside first</span></h3>
+  <div class="card-grid">
+    <div class="card"><div class="cat">HINTS+</div><h4>頭衝動、眼振方向、斜視偏差＋床旁聽力</h4><p>前瞻研究中，HINTS 對中風敏感度 96.5%、特異度 84.4%；加上床旁聽力（HINTS+）對中樞病灶敏感度 99.2%、特異度 97.0%。只適用於急性前庭症候群，執行者需受訓。</p><div class="foot"><span class="chip g-cohort">前瞻世代</span> Newman-Toker 2013</div></div>
+    <div class="card"><div class="cat">AICA 中風</div><h4>可能「看起來像周邊」</h4><p>內耳迷路與小腦同時缺血時，頭衝動測試可能異常、又有突發聽損。急性眩暈合併新的單側聽損時，要先當作血管事件處理。</p><div class="foot"><span class="chip g-expert">回顧</span> Fracica 2022；Gurley 2021</div></div>
+    <div class="card"><div class="cat">其他眼動</div><h4>超越 HINTS 的中樞徵象</h4><p>垂直或扭轉型眼振、平滑追蹤與掃視異常、眼球側推、眼傾斜反應、主觀視覺垂直偏移、無法坐穩或行走。</p><div class="foot"><span class="chip g-expert">回顧</span> Fracica 2022</div></div>
+  </div>
+</section>
+
+<!-- ===================== 7 ===================== -->
+<section id="tests">
+  <div class="section-label">互補檢查</div>
+  <h2>哪些檢查可以提高判斷正確率 <span class="en">Complementary tests</span></h2>
+
+  <h3>水平半規管三項檢查 <span class="en">Caloric, vHIT, rotary chair</span></h3>
+  <p>Fattahi 等人（2024）回溯 150 位完成三項檢查的病人（周邊 71、中樞 79），以「是否有周邊前庭損傷」為目標：</p>
+  <div class="table-wrap"><table>
+    <tr><th>檢查</th><th>敏感度</th><th>特異度</th><th>AUC</th></tr>
+    <tr><td><b>溫差試驗</b></td><td>74.7%</td><td>83.5%</td><td>0.840</td></tr>
+    <tr><td><b>旋轉椅</b></td><td>76.1%</td><td>78.5%</td><td>0.802</td></tr>
+    <tr><td><b>vHIT</b></td><td>47.9%</td><td>89.9%</td><td>0.704</td></tr>
+    <tr><td><b>vHIT＋溫差</b></td><td colspan="2">—</td><td>0.848</td></tr>
+    <tr><td><b>vHIT＋旋轉椅</b></td><td colspan="2">—</td><td>0.809</td></tr>
+    <tr><td><b>三項合併</b></td><td colspan="2">—</td><td>0.869</td></tr>
+  </table></div>
+  <div class="callout warn"><b>解讀限制：</b>中樞組有 65% 是前庭偏頭痛，不是中風；周邊組約 31% 是梅尼爾氏症。這些數字說明 vHIT 適合「確認」周邊損傷、不適合單獨篩檢，不能直接套用到急診的中風鑑別。研究內 vHIT 增益切點也有 0.7 與 0.8 兩種寫法。</div>
+
+  <h3>其他工具</h3>
+  <div class="card-grid">
+    <div class="card"><span class="icon">🧲</span><div class="cat">影像</div><h4>MRI 時機</h4><p>電腦斷層對後循環中風不敏感，不能用來排除。小型（≤10 mm）中風在 48 小時內 DWI 偽陰性達 53%（8/15）；臨床仍懷疑時，數天後重做 MRI（薄切 DWI）。</p><div class="foot"><span class="chip g-cohort">世代</span> Saber Tehrani 2014</div></div>
+    <div class="card"><span class="icon">⚡</span><div class="cat">多種刺激 VEMP</div><h4>聲音、骨導振動、電流</h4><p>聲音誘發 cVEMP 消失但電流誘發保留，提示病變在球囊受器而非神經；中耳傳導問題時改用骨導振動。</p><div class="foot"><span class="chip g-expert">系統性回顧</span> Yang 2025</div></div>
+    <div class="card"><span class="icon">📈</span><div class="cat">聽力學</div><h4>先做純音聽力與鼓室圖</h4><p>語音辨識、耳聲傳射（OAE）、ECochG 可分辨中耳、耳蝸、聽神經病變與內淋巴水腫，也是解讀 ABR 的前提。</p></div>
+  </div>
+</section>
+
+<!-- ===================== 8 ===================== -->
+<section id="quality">
+  <div class="section-label">品質與雜訊</div>
+  <h2>提高檢查員正確率、減少雜訊 <span class="en">Technique and quality control</span></h2>
+
+  <h3>ABR 技術清單</h3>
+  <div class="table-wrap"><table>
+    <tr><th>項目</th><th>建議</th><th>依據</th></tr>
+    <tr><td><b>環境</b></td><td>安靜或隔音室，遠離電氣干擾；病人平躺放鬆，能睡更好</td><td>ASHA</td></tr>
+    <tr><td><b>電極</b></td><td>前額或頭頂為主動電極，同側乳突／耳垂為參考；阻抗 ≤5 kΩ 且兩側相近；加做對側記錄有助分開波 IV 與 V</td><td>ASHA</td></tr>
+    <tr><td><b>濾波</b></td><td>高通約 30–100 Hz、低通約 3000 Hz（低通不低於 1500 Hz）。過窄會讓波峰變圓、潛伏期改變</td><td>ASHA、CSCN</td></tr>
+    <tr><td><b>刺激</b></td><td>100 μs click，神經學用途多用疏相（rarefaction），兩種極性分開平均；60–90 dB nHL</td><td>CSCN、ASHA</td></tr>
+    <tr><td><b>速率</b></td><td>想看清所有波時 ≤10 次／秒；神經學檢查 10–30 次／秒。速率越快，波 I、III 越先變小，波 V 最耐受</td><td>ASHA、CSCN</td></tr>
+    <tr><td><b>電源干擾</b></td><td>台灣市電 60 Hz：速率避開 60 的整數分之一（如 10、12、15、20、30），改用 11.1、21.1 次／秒等非整數，避免雜訊被同步平均成假波</td><td>原則性建議</td></tr>
+    <tr><td><b>遮蔽</b></td><td>刺激強度可能跨耳傳導時，對側耳加遮蔽噪音</td><td>ASHA</td></tr>
+    <tr><td><b>平均與重複</b></td><td>每次約 1000–4000 次平均；每個條件<b>至少做兩次</b>，兩條線重疊才判讀</td><td>CSCN、ASHA</td></tr>
+    <tr><td><b>判讀紀律</b></td><td>波形無法重複就不判讀；放鬆肌肉、增加平均次數、檢查電極後重測</td><td></td></tr>
+  </table></div>
+
+  <h3>VEMP 技術重點</h3>
+  <ul>
+    <li><b>cVEMP：</b>主動電極放胸鎖乳突肌上半，參考電極放胸骨上切跡附近；病人抬頭或轉頭維持肌肉收縮。常用 500 Hz 短音（tone burst），每次 100–200 次平均，至少兩次。</li>
+    <li><b>背景肌電要監測並校正：</b>肌肉收縮既是訊號來源也是變異來源。建議以刺激前的整流肌電校正振幅；最低收縮量文獻建議約 50–80 μV，依實驗室而定。</li>
+    <li><b>oVEMP：</b>電極放下眼瞼下方約 1 cm，參考電極再往下約 2 cm；病人往上看。可用聲音或前額骨導振動。</li>
+    <li><b>年齡：</b>60 歲以上約 5–15% 正常人沒有聲音誘發 cVEMP，oVEMP 消失更常見；要用年齡常模並與健側比較。</li>
+  </ul>
+
+  <h3>判讀流程的品質控制</h3>
+  <div class="card-grid">
+    <div class="card"><div class="cat">雙人判讀</div><h4>盲性獨立標記波峰</h4><p>意見不一致或低信心的波形交由資深人員複核。</p></div>
+    <div class="card"><div class="cat">本院常模</div><h4>設備或參數改變就重建</h4><p>不直接套用文獻切點；定期檢查常模是否仍適用。</p></div>
+    <div class="card"><div class="cat">結果回饋</div><h4>與 MRI、手術、追蹤診斷比對</h4><p>定期統計偽陽性與偽陰性，作為院內稽核與教學素材。</p></div>
+    <div class="card"><div class="cat">AI 輔助</div><h4>可輔助標記，不取代判讀</h4><p>已有深度學習模型可自動標記 ABR 波峰並給出信心分數，但仍需在多中心、異質資料上驗證後才能臨床使用。</p><div class="foot"><span class="chip g-cohort">方法學研究</span> McKearney 2024</div></div>
+    <div class="card"><div class="cat">床旁檢查訓練</div><h4>錄影眼動、模擬操作、再認證</h4><p>vHIT 頭部速度不足或甩動過大都會造成錯誤；先觀察眼振，再做頭衝動測試。</p></div>
+  </div>
+</section>
+
+<!-- ===================== 9 ===================== -->
+<section id="flow">
+  <div class="section-label">實務流程</div>
+  <h2>眩暈病人何時、如何安排誘發電位 <span class="en">Practical pathway</span></h2>
+  <div class="flow">
+    <div class="flow-step"><div class="n">STEP 1</div><h5>病史分型</h5><p>急性持續、誘發性、自發反覆或慢性</p></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step"><div class="n">STEP 2</div><h5>床旁檢查</h5><p>眼振、HINTS+、步態、神經學檢查；紅旗直接走血管路線</p></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step"><div class="n">STEP 3</div><h5>耳鏡＋純音聽力</h5><p>單側聽損、耳鳴、耳悶是分流點</p></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step"><div class="n">STEP 4</div><h5>依問題選檢查</h5><p>周邊：vHIT、溫差、VEMP<br>耳蝸後：MRI（ABR 輔助）<br>中樞：MRI，必要時重做</p></div>
+  </div>
+  <div class="callout warn"><b>安全原則：</b>中樞與周邊難以區分，尤其合併血管危險因子、突發聽損、嚴重步態不穩或任何中樞眼動徵象時，先當作中樞病因處理並安排影像。</div>
+</section>
+
+<!-- ===================== 10 ===================== -->
+<section id="check">
+  <div class="section-label">可信度查核</div>
+  <h2>原始資料哪些可信、哪些已修正 <span class="en">Verification notes</span></h2>
+  <p class="lede">原始資料為 AI 生成的文獻整理（2026-11-29）。10 篇引用都確認存在，作者、期刊與 DOI 正確；主軸（ABR 是輔助定位工具、不能單獨分辨中樞與周邊、不能取代 MRI）可信。以下列出逐項查核結果。</p>
+  <div class="table-wrap"><table>
+    <tr><th>原始敘述</th><th>判定</th><th>查核結果與修正</th></tr>
+    <tr><td>聽力與 MRI 正常的眩暈病人約 25% ABR 異常</td><td><span class="chip v-ok">✓ 正確</span></td><td>Welsh 2002 摘要原文；但為單一中心選擇性族群，本頁已加註。</td></tr>
+    <tr><td>ABR 對聽神經瘤整體敏感度約 90%，≤1 cm 約 58%</td><td><span class="chip v-ok">✓ 正確</span></td><td>Schmidt 2001：58 位病人，≤1 cm 為 7/12。</td></tr>
+    <tr><td>溫差 74.7%／83.5%、vHIT 47.9%／89.9%、AUC 0.704→0.848／0.809、三項 0.869</td><td><span class="chip v-ok">✓ 正確</span></td><td>Fattahi 2024 數字相符；本頁補上中樞組多為前庭偏頭痛的限制。</td></tr>
+    <tr><td>波 III 主要來自耳蝸核；I–III 延長提示「低位腦幹／耳蝸核附近」</td><td><span class="chip v-fix">▲ 已修正</span></td><td>I–III 反映<b>聽神經近端到下橋腦</b>，小腦橋腦角腫瘤（腦幹外）最典型；原寫法漏掉聽神經本身。</td></tr>
+    <tr><td>表 1：cVEMP 中樞型可見「左右交叉異常」</td><td><span class="chip v-fix">▲ 已修正</span></td><td>cVEMP 走同側路徑；交叉型異常屬於 oVEMP。</td></tr>
+    <tr><td>濾波高頻截止 3–5 kHz、低頻截止 1–30 Hz</td><td><span class="chip v-fix">▲ 已修正</span></td><td>ASHA 與加拿大標準：高通 30–100 Hz、低通約 3000 Hz。原引用（Mair 1982）是兩頁的研討會摘要，不足以支持這些技術細節，已改引學會文件。</td></tr>
+    <tr><td>DWI 在發病 72 小時內 10–20% 偽陰性，小病灶近 50%；72 小時後重做</td><td><span class="chip v-warn">△ 已調整</span></td><td>原始研究的時窗是 <b>48 小時</b>：整體 14.3%（15/105），≤10 mm 為 53%（Newman-Toker 2013；Saber Tehrani 2014）。</td></tr>
+    <tr><td>cVEMP 背景肌電至少 &gt;50 μV</td><td><span class="chip v-warn">△ 已調整</span></td><td>各實驗室不同，國際回顧建議約 80 μV 並以背景肌電校正振幅；改寫為「50–80 μV，依常模」。</td></tr>
+    <tr><td>波 V 兩耳差 &gt;0.2–0.3 ms、V/I 振幅比 &lt;0.5</td><td><span class="chip v-ok">✓ 合理</span></td><td>為常用經驗值；補上 Selters &amp; Brackmann 聽損校正法。</td></tr>
+    <tr><td>CRNN 可將 95.9% 的波標記誤差控制在 ±0.1 ms</td><td><span class="chip v-na">○ 未能核對數字</span></td><td>文章存在（Int J Audiol 2025;64(7)），但未取得原文確認該百分比，本頁不引用此數字。</td></tr>
+    <tr><td>原始資料缺少的內容</td><td><span class="chip v-ok">＋ 已補充</span></td><td>正常值表與本院常模建立方式、聽損對 ABR 的影響、聽神經病變、HINTS+ 準確度、TiTrATE 分型、不對稱比公式、台灣 60 Hz 電源干擾設定。</td></tr>
+  </table></div>
+</section>
+
+<!-- ===================== 11 ===================== -->
+<section id="quiz">
+  <div class="section-label">自我測驗</div>
+  <h2>五題快速檢視 <span class="en">Self-check</span></h2>
+  <div id="quiz-box"></div>
+  <div class="score" id="score">點選答案即顯示解析</div>
+</section>
+
+<!-- ===================== 12 ===================== -->
+<section id="refs">
+  <div class="section-label">參考文獻</div>
+  <h2>Reference List</h2>
+  <div class="ref-sub">原始資料引用（已核對）</div>
+  <ul class="ref-list">
+    <li><span class="ref-num">[1]</span><div>Renga V. Clinical evaluation of patients with vestibular dysfunction. <i>Neurol Res Int.</i> 2019;2019:3931548. <span class="doi">doi:10.1155/2019/3931548</span></div></li>
+    <li><span class="ref-num">[2]</span><div>Welsh LW, Welsh JJ, Rosen LG. Evaluation of vertigo by auditory brain stem response. <i>Ann Otol Rhinol Laryngol.</i> 2002;111(8):730-735. <span class="doi">doi:10.1177/000348940211100813</span></div></li>
+    <li><span class="ref-num">[3]</span><div>Murofushi T. Clinical application of vestibular evoked myogenic potential (VEMP). <i>Auris Nasus Larynx.</i> 2016;43(4):367-376. <span class="doi">doi:10.1016/j.anl.2015.12.006</span></div></li>
+    <li><span class="ref-num">[4]</span><div>Fattahi CB, Zaro C, Chung JJ, Lewis RF, Chari DA. Comparative utility of vestibular function tests in patients with peripheral and central vestibular dysfunction. <i>J Otol.</i> 2024;19(1):5-9. <span class="doi">doi:10.1016/j.joto.2023.10.002</span></div></li>
+    <li><span class="ref-num">[5]</span><div>Mair IWS, Laukli E, Elverland HH. ABR wave identification. <i>Acta Otolaryngol Suppl.</i> 1982;386:23-24. <span class="doi">doi:10.3109/00016488209108460</span>（研討會摘要；技術細節已改引 [11][12]）</div></li>
+    <li><span class="ref-num">[6]</span><div>Schmidt RJ, Sataloff RT, Newman J, Spiegel JR, Myers DL. The sensitivity of auditory brainstem response testing for the diagnosis of acoustic neuromas. <i>Arch Otolaryngol Head Neck Surg.</i> 2001;127(1):19-22. <span class="doi">doi:10.1001/archotol.127.1.19</span></div></li>
+    <li><span class="ref-num">[7]</span><div>Fracica E, Hale D, Gold DR. Diagnosing and localizing the acute vestibular syndrome: beyond the HINTS exam. <i>J Neurol Sci.</i> 2022;442:120451. <span class="doi">doi:10.1016/j.jns.2022.120451</span></div></li>
+    <li><span class="ref-num">[8]</span><div>Gurley KL, Edlow JA. Diagnosis of patients with acute dizziness. <i>Emerg Med Clin North Am.</i> 2021;39(1):181-201. <span class="doi">doi:10.1016/j.emc.2020.09.011</span></div></li>
+    <li><span class="ref-num">[9]</span><div>Yang TH, Young YH. Clinical usefulness of vestibular-evoked myogenic potential testing: a review. <i>J Formos Med Assoc.</i> 2025;124(12):1120-1127. <span class="doi">doi:10.1016/j.jfma.2024.11.008</span></div></li>
+    <li><span class="ref-num">[10]</span><div>McKearney RM, Simpson DM, Bell SL. Automated wave labelling of the auditory brainstem response using machine learning. <i>Int J Audiol.</i> 2025;64(7):766-771. <span class="doi">doi:10.1080/14992027.2024.2404537</span></div></li>
+  </ul>
+  <div class="ref-sub">本頁補充文獻</div>
+  <ul class="ref-list">
+    <li><span class="ref-num">[11]</span><div>American Speech-Language-Hearing Association. Short latency auditory evoked potentials. ASHA Relevant Paper; 1987. <span class="doi">asha.org/policy/RP1987-00024</span></div></li>
+    <li><span class="ref-num">[12]</span><div>Canadian Society of Clinical Neurophysiologists. Minimum standards for clinical evoked potential studies. <i>Can J Neurol Sci.</i> 1994;21(1).</div></li>
+    <li><span class="ref-num">[13]</span><div>Selters WA, Brackmann DE. Acoustic tumor detection with brain stem electric response audiometry. <i>Arch Otolaryngol.</i> 1977;103(4):181-187.</div></li>
+    <li><span class="ref-num">[14]</span><div>Rosengren SM, Colebatch JG, Young AS, Govender S, Welgampola MS. Vestibular evoked myogenic potentials in practice: methods, pitfalls and clinical applications. <i>Clin Neurophysiol Pract.</i> 2019;4:47-68. <span class="doi">doi:10.1016/j.cnp.2019.01.005</span></div></li>
+    <li><span class="ref-num">[15]</span><div>Newman-Toker DE, Kerber KA, Hsieh YH, et al. HINTS outperforms ABCD2 to screen for stroke in acute continuous vertigo and dizziness. <i>Acad Emerg Med.</i> 2013;20(10):986-996. <span class="doi">doi:10.1111/acem.12223</span></div></li>
+    <li><span class="ref-num">[16]</span><div>Saber Tehrani AS, Kattah JC, Mantokoudis G, et al. Small strokes causing severe vertigo: frequency of false-negative MRIs and nonlacunar mechanisms. <i>Neurology.</i> 2014;83(2):169-173. <span class="doi">doi:10.1212/WNL.0000000000000573</span></div></li>
+    <li><span class="ref-num">[17]</span><div>Newman-Toker DE, Edlow JA. TiTrATE: a novel approach to diagnosing acute dizziness and vertigo. <i>Neurol Clin.</i> 2015;33(3):577-599.</div></li>
+    <li><span class="ref-num">[18]</span><div>Thompson AJ, Banwell BL, Barkhof F, et al. Diagnosis of multiple sclerosis: 2017 revisions of the McDonald criteria. <i>Lancet Neurol.</i> 2018;17(2):162-173. <span class="doi">doi:10.1016/S1474-4422(17)30470-2</span></div></li>
+    <li><span class="ref-num">[19]</span><div>Starr A, Picton TW, Sininger Y, Hood LJ, Berlin CI. Auditory neuropathy. <i>Brain.</i> 1996;119(3):741-753. <span class="doi">doi:10.1093/brain/119.3.741</span></div></li>
+  </ul>
+  <p style="font-size:.8rem;margin-top:18px;">相關頁面：<a href="hemodynamic-dizziness_stroke.html">血流動力學相關頭暈</a>（HINTS 準確度、Bárány 血管性眩暈準則）、<a href="ncs.html">神經傳導檢查</a>、<a href="neuro-ultrasound.html">神經超音波</a>（後循環血管評估）。</p>
+</section>
+
+<footer>HCH-CMU／HCH-FYH 神經科教學研究部 · N-Teaching · 最後更新 2026-12-18。本頁供教學使用，數值為教學參考，臨床判讀請以各實驗室常模與個別病人狀況為準。</footer>
+
+<script>
+/* 自我測驗：要新增題目，複製一個 {...} 區塊再修改文字即可 */
+var QUIZ = [
+  { q: "一位 68 歲眩暈病人，聽力與腦部 MRI 正常，ABR 也正常。下列敘述何者最正確？",
+    opts: ["可排除中樞型眩暈", "ABR 正常不能排除中樞型眩暈，例如小腦或前庭核病灶", "可排除聽神經瘤，不需追蹤", "應改做 ECochG 確認中樞病灶"],
+    a: 1, why: "ABR 反映聽覺路徑；小腦與單純前庭核病灶常不影響 ABR，ABR 正常不能排除中樞型眩暈。" },
+  { q: "ABR 顯示波 I 正常，I–III 與 I–V 間隔延長，兩耳波 V 差 0.5 ms（已依聽力圖校正）。最合理的下一步？",
+    opts: ["診斷耳蝸性聽損", "安排含顯影的內聽道 MRI", "重複 ABR 即可", "安排溫差試驗"],
+    a: 1, why: "這是耳蝸後型態，最常見於小腦橋腦角腫瘤，應以 MRI 確認。" },
+  { q: "所有波一起往後延遲，但 I–V 間隔正常，最可能是？",
+    opts: ["腦幹脫髓鞘", "傳導性聽損", "小腦橋腦角腫瘤", "上段腦幹梗塞"],
+    a: 1, why: "傳導性聽損讓刺激實際強度下降，所有波同步延遲，神經傳導（I–V）不受影響。" },
+  { q: "關於 VEMP，下列何者正確？",
+    opts: ["cVEMP 經交叉路徑，故交叉型異常提示中樞", "oVEMP 主要反映橢圓囊與上前庭神經，經交叉路徑到對側下斜肌", "VEMP 消失必定代表中樞病灶", "老年人 VEMP 消失一律視為異常"],
+    a: 1, why: "cVEMP 為同側路徑；oVEMP 經交叉路徑。振幅下降或消失多屬非特異，老年人需用年齡常模。" },
+  { q: "急性持續性眩暈合併新的右耳突發聽損，HINTS 頭衝動測試異常。最安全的處置？",
+    opts: ["頭衝動異常表示周邊，診斷前庭神經炎", "先安排 ABR 再決定", "當作可能的 AICA 中風，安排 MRI 與血管評估", "安排 vHIT 篩檢即可"],
+    a: 2, why: "AICA 中風可同時造成迷路與小腦缺血，頭衝動可能異常；HINTS+ 加入聽力就是為了抓這類病人。" }
+];
+var answered = 0, correct = 0;
+(function build(){
+  var box = document.getElementById("quiz-box");
+  QUIZ.forEach(function(item, qi){
+    var d = document.createElement("div"); d.className = "q";
+    var h = document.createElement("h4"); h.textContent = (qi+1) + ". " + item.q; d.appendChild(h);
+    item.opts.forEach(function(o, oi){
+      var b = document.createElement("button"); b.className = "opt"; b.type = "button"; b.textContent = o;
+      b.onclick = function(){
+        if (d.classList.contains("done")) return;
+        d.classList.add("done"); answered++;
+        var btns = d.querySelectorAll(".opt");
+        btns[item.a].classList.add("right");
+        if (oi === item.a) { correct++; } else { b.classList.add("wrong"); }
+        document.getElementById("score").textContent = "目前答對 " + correct + " / " + answered + "（共 " + QUIZ.length + " 題）";
+      };
+      d.appendChild(b);
+    });
+    var w = document.createElement("div"); w.className = "why"; w.textContent = "解析：" + item.why; d.appendChild(w);
+    box.appendChild(d);
+  });
+})();
+</script>
+</body>
+</html>

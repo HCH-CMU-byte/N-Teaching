@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="nt:category" content="dementia">
+<meta name="nt:label" content="Nocturia">
+<meta name="nt:icon" content="🌙">
+<meta name="nt:title" content="老人夜尿與頻尿：跨專科評估與處置">
+<meta name="nt:summary" content="從泌尿科、神經科與老年醫學角度整理老人夜尿與頻尿的診斷、排尿日誌判讀與處置，比較攝護腺肥大、巴金森氏症、腦中風、失智症與衰弱長者的差異，並逐項查核數字與引用。">
+<meta name="nt:tags" content="夜尿, 頻尿, 夜間多尿, 排尿日誌, 巴金森氏症, 失智症, 腦中風, desmopressin, mirabegron">
+<meta name="nt:order" content="5">
+<meta name="nt:updated" content="2026-12-18">
+<title>老人夜尿與頻尿：泌尿科、神經科與老年醫學的跨專科評估與處置</title>
+<style>
+:root{
+  --bg:#0f1319;--bg-card:#19202b;--bg-card-hover:#202939;--border:#2c3546;
+  --text:#e9edf4;--text-dim:#9aa6b9;--text-faint:#647087;
+  --blue:#62aef0;--blue-dim:#2c5080;
+  --coral:#f0866b;--coral-dim:#7b4136;
+  --gold:#e3b24c;--gold-dim:#86692b;
+  --green:#5cc79b;--green-dim:#265c48;
+  --purple:#a98ee6;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;scroll-padding-top:70px;}
+body{background:var(--bg);color:var(--text);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",-apple-system,sans-serif;line-height:1.75;font-size:16px;}
+.en{font-family:Georgia,"Times New Roman",serif;font-style:italic;color:var(--text-dim);font-size:.86em;}
+a{color:var(--gold);text-decoration:none;} a:hover{text-decoration:underline;}
+
+.topnav{position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:12px 28px;
+  background:rgba(15,19,25,.93);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);flex-wrap:wrap;gap:8px;}
+.brand{display:flex;align-items:center;}
+.logo-mark{width:30px;height:30px;border-radius:7px;background:linear-gradient(135deg,var(--blue),var(--coral));display:flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:800;color:#0f1319;}
+.brand:hover{text-decoration:none;}
+.nav-links{display:flex;gap:2px;flex-wrap:wrap;align-items:center;}
+.nav-links a{color:var(--text-dim);font-size:.86rem;padding:7px 11px;border-radius:6px;transition:all .15s;}
+.nav-links a:hover{color:var(--text);background:var(--bg-card);text-decoration:none;}
+.nav-links a.home{color:var(--gold);}
+
+.hero{padding:60px 28px 38px;max-width:980px;margin:0 auto;border-bottom:1px solid var(--border);}
+.eyebrow{display:inline-flex;gap:8px;color:var(--blue);font-size:.82rem;letter-spacing:.05em;border:1px solid var(--blue-dim);padding:4px 12px;border-radius:20px;margin-bottom:18px;}
+.hero h1{font-size:2rem;font-weight:800;line-height:1.4;background:linear-gradient(90deg,var(--text) 45%,var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent;}
+.hero .subtitle{margin-top:14px;color:var(--text-dim);max-width:760px;}
+.hero-meta{display:flex;gap:26px;margin-top:24px;flex-wrap:wrap;}
+.hero-meta div{font-size:.8rem;color:var(--text-faint);} .hero-meta b{color:var(--text);display:block;font-size:1.05rem;}
+
+section{max-width:980px;margin:0 auto;padding:50px 28px;border-bottom:1px solid var(--border);}
+.section-label{color:var(--gold);font-size:.78rem;letter-spacing:.08em;font-weight:700;display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+.section-label::before{content:"";width:22px;height:2px;background:var(--gold);}
+h2{font-size:1.45rem;font-weight:700;margin-bottom:8px;} h2 .en{display:block;font-size:.72rem;margin-top:3px;font-weight:400;}
+h3{font-size:1.08rem;font-weight:700;margin:28px 0 10px;} h3 .en{font-size:.72rem;font-weight:400;}
+p{color:var(--text-dim);margin-bottom:14px;} p b,li b{color:var(--text);font-weight:600;}
+ul,ol{margin:10px 0 16px 22px;color:var(--text-dim);} li{margin-bottom:7px;}
+.lede{margin-bottom:22px;}
+
+.chip{display:inline-flex;align-items:center;gap:3px;font-size:.7rem;font-weight:700;padding:2px 8px;border-radius:5px;vertical-align:middle;margin:0 2px;white-space:nowrap;}
+.g-rct{background:rgba(92,199,155,.13);color:var(--green);border:1px solid var(--green-dim);}
+.g-meta{background:rgba(98,174,240,.13);color:var(--blue);border:1px solid var(--blue-dim);}
+.g-cohort{background:rgba(227,178,76,.13);color:var(--gold);border:1px solid var(--gold-dim);}
+.g-guide{background:rgba(240,134,107,.12);color:var(--coral);border:1px solid var(--coral-dim);}
+.g-cons{background:rgba(169,142,230,.13);color:var(--purple);border:1px solid #50407f;}
+.g-expert{background:rgba(154,166,185,.12);color:var(--text-dim);border:1px solid var(--border);}
+.v-ok{background:rgba(92,199,155,.13);color:var(--green);border:1px solid var(--green-dim);}
+.v-fix{background:rgba(240,134,107,.12);color:var(--coral);border:1px solid var(--coral-dim);}
+.v-warn{background:rgba(227,178,76,.13);color:var(--gold);border:1px solid var(--gold-dim);}
+.v-na{background:rgba(154,166,185,.12);color:var(--text-dim);border:1px solid var(--border);}
+.legend{display:flex;gap:14px 20px;flex-wrap:wrap;margin:16px 0;padding:13px 16px;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;font-size:.78rem;color:var(--text-dim);}
+
+.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:18px;}
+.card{background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:18px;transition:all .18s;}
+.card:hover{border-color:var(--gold-dim);background:var(--bg-card-hover);transform:translateY(-2px);}
+.card .icon{font-size:1.4rem;display:block;margin-bottom:8px;}
+.card .cat{font-size:.7rem;color:var(--blue);letter-spacing:.05em;font-weight:700;margin-bottom:4px;}
+.card h4{font-size:.98rem;margin-bottom:6px;} .card p{font-size:.85rem;margin-bottom:0;}
+.card .foot{margin-top:11px;font-size:.74rem;color:var(--text-faint);border-top:1px solid var(--border);padding-top:9px;}
+
+.table-wrap{overflow-x:auto;margin:16px 0;border:1px solid var(--border);border-radius:8px;}
+table{width:100%;border-collapse:collapse;font-size:.85rem;min-width:700px;}
+th{background:rgba(227,178,76,.08);color:var(--gold);text-align:left;padding:10px 13px;font-size:.76rem;border-bottom:1px solid var(--border);}
+td{padding:10px 13px;border-bottom:1px solid var(--border);color:var(--text-dim);vertical-align:top;} tr:last-child td{border-bottom:none;} td b{color:var(--text);}
+
+.callout{background:rgba(98,174,240,.06);border:1px solid var(--blue-dim);border-left:3px solid var(--blue);border-radius:6px;padding:15px 18px;margin:18px 0;color:var(--text-dim);font-size:.9rem;}
+.callout b{color:var(--blue);}
+.callout.warn{background:rgba(240,134,107,.06);border-color:var(--coral-dim);border-left-color:var(--coral);} .callout.warn b{color:var(--coral);}
+
+.flow{display:flex;flex-wrap:wrap;gap:0;align-items:stretch;margin:18px 0;}
+.flow-step{flex:1 1 150px;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:13px 14px;min-width:140px;}
+.flow-step .n{font-size:.7rem;color:var(--gold);font-weight:700;letter-spacing:.05em;}
+.flow-step h5{font-size:.9rem;margin:3px 0;} .flow-step p{font-size:.78rem;margin:0;}
+.flow-arrow{display:flex;align-items:center;color:var(--text-faint);padding:0 6px;}
+
+.svgbox{background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:14px;margin:18px 0;overflow-x:auto;}
+.svgbox svg{display:block;margin:0 auto;max-width:100%;height:auto;}
+.svgbox .cap{font-size:.78rem;color:var(--text-faint);text-align:center;margin-top:8px;}
+
+.q{background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:18px;margin:14px 0;}
+.q h4{font-size:.96rem;margin-bottom:10px;line-height:1.6;}
+.q .opt{display:block;width:100%;text-align:left;background:var(--bg);color:var(--text-dim);border:1px solid var(--border);border-radius:7px;padding:9px 13px;margin-bottom:7px;cursor:pointer;font-size:.88rem;font-family:inherit;transition:all .15s;}
+.q .opt:hover{border-color:var(--gold-dim);color:var(--text);}
+.q .opt.right{border-color:var(--green);color:var(--green);background:rgba(92,199,155,.08);}
+.q .opt.wrong{border-color:var(--coral);color:var(--coral);background:rgba(240,134,107,.08);}
+.q .why{display:none;margin-top:10px;font-size:.84rem;color:var(--text-dim);border-top:1px dashed var(--border);padding-top:10px;}
+.q.done .why{display:block;}
+.score{margin-top:12px;font-size:.9rem;color:var(--gold);font-weight:700;}
+
+.ref-list{list-style:none;margin:0;padding:0;}
+.ref-list li{padding:11px 0;border-bottom:1px solid var(--border);font-size:.82rem;color:var(--text-dim);display:flex;gap:11px;} .ref-list li:last-child{border-bottom:none;}
+.ref-num{color:var(--gold);font-weight:700;flex-shrink:0;min-width:34px;}
+.ref-list .doi{color:var(--text-faint);font-size:.76rem;}
+.ref-sub{font-size:.78rem;color:var(--blue);margin:22px 0 4px;font-weight:700;letter-spacing:.04em;}
+
+footer{max-width:980px;margin:0 auto;padding:34px 28px 60px;color:var(--text-faint);font-size:.8rem;}
+@media(max-width:700px){.hero h1{font-size:1.5rem;}section{padding:38px 18px;}}
+
+/* 本頁新增：排尿日誌計算器 */
+.calc{background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:18px;margin:18px 0;}
+.calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;}
+.calc label{display:block;font-size:.8rem;color:var(--text-dim);margin-bottom:4px;}
+.calc input{width:100%;font:inherit;font-size:.95rem;padding:8px 10px;border-radius:7px;border:1px solid var(--border);background:var(--bg);color:var(--text);}
+.calc input:focus{outline:none;border-color:var(--gold-dim);}
+.calc-out{margin-top:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;}
+.calc-out div{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:10px 12px;font-size:.82rem;color:var(--text-dim);}
+.calc-out b{display:block;font-size:1.15rem;color:var(--text);}
+.calc-out .hit b{color:var(--coral);} .calc-out .ok b{color:var(--green);}
+.calc .note{font-size:.76rem;color:var(--text-faint);margin-top:10px;}
+.mini-h{font-size:.74rem;color:var(--blue);font-weight:700;letter-spacing:.05em;margin:0 0 6px;}
+a.card{display:block;color:inherit;} a.card:hover{text-decoration:none;}
+</style>
+</head>
+<body>
+<script src="assets/site-header.js"></script>
+
+<nav class="topnav">
+  <a href="index.html" class="brand"><span class="logo-mark">N</span></a>
+  <div class="nav-links">
+    <a href="index.html" class="home">← 首頁</a>
+    <a href="#summary">重點</a>
+    <a href="#define">定義</a>
+    <a href="#assess">評估</a>
+    <a href="#mechanism">依機制處置</a>
+    <a href="#comorbid">共病差異</a>
+    <a href="#compare">比較表</a>
+    <a href="#steps">八步流程</a>
+    <a href="#gaps">證據缺口</a>
+    <a href="#check">可信度查核</a>
+    <a href="#quiz">自我測驗</a>
+    <a href="#refs">參考文獻</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="eyebrow">● 老年醫學 · 神經泌尿 <span class="en">Nocturia &amp; Frequency in Older Adults</span></div>
+  <h1>老人夜尿與頻尿：泌尿科、神經科與老年醫學的跨專科評估與處置</h1>
+  <p class="subtitle">同樣是「晚上一直起來尿尿」，在單純攝護腺肥大、巴金森氏症、腦中風、失智症與衰弱長者身上，成因、檢查重點、首選處置與要監測的副作用都不一樣。本頁以排尿日誌為共同語言，整理三科的評估流程與實證，並逐項標示數字與引用的查核結果。</p>
+  <div class="hero-meta">
+    <div><b>NPi &gt; 33%</b>65 歲以上夜間多尿的 ICS 定義</div>
+    <div><b>HR 2.01／1.98</b>夜尿 ≥ 2 次與骨折／死亡（日本 70 歲以上，5 年）</div>
+    <div><b>14%</b>desmopressin 低血鈉（172 人，全為 ≥ 65 歲）</div>
+    <div><b>62.6%</b>有症狀的巴金森氏症病人合併夜間多尿</div>
+  </div>
+</div>
+
+<!-- ===================== 01 重點 ===================== -->
+<section id="summary">
+  <div class="section-label">01 · 重點摘要 <span class="en">Key Points</span></div>
+  <h2>五個帶得走的重點<span class="en">Five take-home messages</span></h2>
+  <p class="lede">老人夜尿很少只有一個原因。通常是「膀胱存不住＋晚上尿做太多＋睡不好」三者交互作用，所以先用排尿日誌把病人分型，再依共病選藥與決定要監測什麼。</p>
+
+  <div class="legend">
+    <span><span class="chip g-guide">指引 Guideline</span></span>
+    <span><span class="chip g-rct">隨機試驗 RCT</span></span>
+    <span><span class="chip g-meta">統合分析 Meta</span></span>
+    <span><span class="chip g-cohort">世代／觀察 Cohort</span></span>
+    <span><span class="chip g-expert">綜述／專家意見</span></span>
+  </div>
+
+  <div class="card-grid">
+    <div class="card"><span class="icon">📒</span><div class="cat">評估</div><h4>先寫 3 天排尿日誌</h4><p>算出夜間多尿指數（NPi）與 24 小時尿量，區分夜間多尿、全天多尿與膀胱容量下降，是三科共用的第一步。</p><div class="foot"><span class="chip g-guide">ICS 2019 共識</span></div></div>
+    <div class="card"><span class="icon">🧓</span><div class="cat">攝護腺肥大</div><h4>α 阻斷劑常解決不了夜尿</h4><p>儲存症狀為主時，加抗膽鹼藥可改善儲存分數；在夜尿次數上，行為治療（每晚少 1.26 次）優於 oxybutynin（0.61 次）。</p><div class="foot"><span class="chip g-meta">Meta</span><span class="chip g-rct">RCT 次分析</span></div></div>
+    <div class="card"><span class="icon">🧠</span><div class="cat">巴金森氏症</div><h4>常是夜間多尿＋自主神經失調</h4><p>62.6% 合併夜間多尿，嚴重夜間多尿與姿勢性低血壓相關（OR 4.9）。殘尿量大或早期尿失禁要想到多系統萎縮症（MSA）。</p><div class="foot"><span class="chip g-cohort">Cohort</span></div></div>
+    <div class="card"><span class="icon">🩺</span><div class="cat">中風與失智</div><h4>先分「存不住」還是「排不乾淨」</h4><p>中風後可能是逼尿肌過動、排空不全、覺察障礙或功能性尿失禁。失智症要避開強抗膽鹼藥，並留意膽鹼酯酶抑制劑本身也會加重急尿。</p><div class="foot"><span class="chip g-guide">Beers 2023</span><span class="chip g-expert">綜述</span></div></div>
+    <div class="card"><span class="icon">⚖️</span><div class="cat">老年醫學</div><h4>療效要和跌倒、低血鈉、認知一起算</h4><p>Beers 2023 建議老人避免用 desmopressin 治療夜尿；泌尿科共識則允許非衰弱長者用低劑量並密切驗血鈉。β3 促效劑認知安全性較好，但 2026 年大型研究未見其降低失智風險。</p><div class="foot"><span class="chip g-guide">指引</span><span class="chip g-cohort">Cohort 2026</span></div></div>
+  </div>
+</section>
+
+<!-- ===================== 02 定義 ===================== -->
+<section id="define">
+  <div class="section-label">02 · 定義與流行病學 <span class="en">Definition &amp; Epidemiology</span></div>
+  <h2>什麼算夜尿？為什麼需要三科一起看<span class="en">Why nocturia is a geriatric syndrome</span></h2>
+
+  <h3>定義</h3>
+  <ul>
+    <li><b>夜尿（nocturia）</b>：國際尿失禁防治學會（ICS）2019 年更新為「主要睡眠期間排尿的次數，且每次排尿前後都在睡眠或打算睡眠」，以排尿日誌計算。<span class="chip g-guide">ICS</span></li>
+    <li>臨床上通常 <b>每晚 ≥ 2 次</b> 才明顯影響生活品質與預後，研究也多用此切點。</li>
+    <li>夜尿常與膀胱過動症（OAB）的頻尿、急尿同時存在，但在老人身上是「儲存功能障礙＋尿量製造過多（含夜間多尿）＋睡眠障礙」的交互作用，常被視為一種老年症候群。</li>
+  </ul>
+
+  <h3>流行病學與後果</h3>
+  <div class="card-grid">
+    <div class="card"><div class="cat">盛行率</div><h4>隨年齡快速上升</h4><p>年輕成人少見，70 歲以上相當普遍；老年男性比女性常見。原稿「20–40 歲每 5 人 1 人、70 歲以上每 5 人 3 人」的確切數字本次未能查核，教學時建議只講方向。</p><div class="foot"><span class="chip v-na">○ 未能查核</span></div></div>
+    <div class="card"><div class="cat">機制分布</div><h4>夜間多尿最常見</h4><p>約八成夜尿病人可測得夜間多尿（Cochrane 2020 研究計畫書引述）。原稿「老人 85%、攝護腺肥大男性 95%、混合型 36%」所引用的文章並無這些數字。</p><div class="foot"><span class="chip v-warn">▲ 部分查核</span></div></div>
+    <div class="card"><div class="cat">預後</div><h4>骨折與死亡風險加倍</h4><p>日本社區 70 歲以上長者追蹤 5 年：夜尿 ≥ 2 次者骨折 HR 2.01（1.04–3.87）、死亡 HR 1.98（1.09–3.59），已校正糖尿病、心臟病、腎病、中風、鎮靜安眠藥與利尿劑。</p><div class="foot"><span class="chip g-cohort">Cohort</span><span class="chip v-ok">✔ 已查核</span></div></div>
+  </div>
+
+  <div class="callout"><b>教學重點：</b>夜尿不是「老了本來就會」，而是可評估、可處理，且與跌倒骨折及死亡相關的指標。夜間起身如廁時跌倒，是夜尿與骨折之間最直接的連結。</div>
+</section>
+
+<!-- ===================== 03 評估 ===================== -->
+<section id="assess">
+  <div class="section-label">03 · 核心評估流程 <span class="en">Assessment</span></div>
+  <h2>從排尿日誌到整體老年評估<span class="en">From bladder diary to comprehensive geriatric assessment</span></h2>
+
+  <h3>3.1 排尿日誌（頻率－容量表）<span class="en">Frequency-volume chart</span></h3>
+  <p>ICS 2019 共識建議記錄 <b>3 天</b>，包含就寢與起床時間、每次尿量，以及<b>隔天早上起床後的第一次尿</b>（算入夜間尿量）。專家對天數未完全一致（17 位中 9 位主張一律 3 天），若記錄日能代表平常狀況，可酌減。<span class="chip g-guide">ICS 2019</span></p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th style="width:24%">分型</th><th style="width:32%">日誌判讀</th><th>指向</th></tr></thead>
+      <tbody>
+        <tr><td><b>夜間多尿（NP）</b></td><td>夜間尿量 ÷ 24 小時尿量（NPi）：<b>65 歲以上 &gt; 33%</b>；年輕成人 &gt; 20%。需先排除全天多尿</td><td>心衰竭、下肢水腫、睡眠呼吸中止症、腎功能下降、晚間飲水、利尿劑時間不當；巴金森氏症與 MSA 的自主神經失調</td></tr>
+        <tr><td><b>全天多尿</b></td><td>24 小時尿量 &gt; 40 mL/kg</td><td>糖尿病控制不佳、尿崩症、原發性多飲、高血鈣</td></tr>
+        <tr><td><b>膀胱容量下降／逼尿肌過動</b></td><td>每次尿量小、白天也頻尿、伴隨急尿</td><td>OAB、神經性膀胱（中風、巴金森氏症、失智症、常壓性水腦症）、膀胱出口阻塞</td></tr>
+        <tr><td><b>睡眠問題為主</b></td><td>尿量與次數不多，但「醒了順便去尿」</td><td>失眠、睡眠呼吸中止症、不寧腿、夜間疼痛、憂鬱</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:.84rem">ICS 共識也提醒：NPi &gt; 33% 的敏感度高、特異度低，且 21–65 歲之間沒有公認切點。原稿另列「夜間尿量 &gt; 6.4 mL/kg」與「夜間利尿速率 ≥ 0.9 mL/min」，屬研究用的替代定義，非 ICS 正式標準，所引用的文章也查無此定義。<span class="chip v-warn">▲ 非正式標準</span></p>
+
+  <div class="calc" id="calc">
+    <div class="mini-h">互動練習 · 排尿日誌計算器</div>
+    <div class="calc-grid">
+      <div><label for="c-wt">體重（kg）</label><input id="c-wt" type="number" min="20" max="200" value="60"></div>
+      <div><label for="c-24">24 小時總尿量（mL）</label><input id="c-24" type="number" min="0" value="2000"></div>
+      <div><label for="c-noc">夜間尿量（mL，含起床第一次）</label><input id="c-noc" type="number" min="0" value="900"></div>
+      <div><label for="c-age">年齡</label><input id="c-age" type="number" min="18" max="110" value="78"></div>
+    </div>
+    <div class="calc-out" id="c-out"></div>
+    <p class="note">僅供教學練習。數字取自單日；臨床請用 3 天平均並配合病史判讀。</p>
+  </div>
+
+  <h3>3.2 病史與理學檢查（三科共同語言）</h3>
+  <ol>
+    <li><b>先問「是尿意叫醒你，還是醒了順便去尿？」</b>這是區分膀胱／尿量問題與睡眠問題的第一刀。</li>
+    <li><b>用藥檢視</b>：利尿劑（給藥時間）、鈣離子阻斷劑（下肢水腫、夜間體液回流）、抗膽鹼藥（口乾導致夜間喝水、殘尿增加）、鎮靜安眠藥、SSRI、NSAID、膽鹼酯酶抑制劑；晚間酒精與咖啡因。</li>
+    <li><b>理學檢查</b>：下肢水腫、肛門指診（攝護腺）、女性萎縮性陰道炎、神經學檢查（肛門括約肌張力、球海綿體反射、下肢肌力、步態）、認知與行動能力。</li>
+    <li><b>檢驗</b>：尿液分析（血尿、糖尿、感染）、腎功能與電解質（含血鈉，日後若考慮 desmopressin 需要基準值）、血糖或 HbA1c。老人無症狀菌尿很常見，沒有症狀不必治療。</li>
+    <li><b>殘尿量（PVR）超音波</b>：區分「儲存問題」與「排空不全」，是決定能否安全使用抗膽鹼藥的關鍵。</li>
+  </ol>
+  <div class="callout warn"><b>修正：</b>原稿寫「老年無症狀菌尿女性 20%、男性 15%」，所引用的文章並無此數字，且盛行率依年齡與是否住在機構差異很大，本頁不採用固定數字。</div>
+
+  <h3>3.3 何時需要進階檢查</h3>
+  <div class="card-grid">
+    <div class="card"><div class="cat">尿動力學檢查</div><h4>會改變治療時才做</h4><p>神經疾病、考慮手術、症狀與殘尿量不一致、治療無效者。巴金森氏症、中風、失智症的逼尿肌過動比例差異很大，結果會直接改變處置。</p></div>
+    <div class="card"><div class="cat">睡眠檢查</div><h4>打鼾、白天嗜睡、夜尿多</h4><p>阻塞性睡眠呼吸中止症會透過心房利鈉胜肽（ANP）增加夜間排鈉與尿量。原稿「≥ 3 次/夜就轉介睡眠檢查」屬專家意見，應配合打鼾與嗜睡等症狀判斷。</p><div class="foot"><span class="chip g-expert">專家意見</span></div></div>
+    <div class="card"><div class="cat">神經科評估</div><h4>認知、動作、自主神經</h4><p>MMSE／MoCA／CDR、UPDRS、臥立位血壓。步態障礙＋認知退化＋尿失禁要考慮常壓性水腦症（NPH），以腰椎放液測試預測分流手術效果。</p></div>
+  </div>
+</section>
+
+<!-- ===================== 04 機制 ===================== -->
+<section id="mechanism">
+  <div class="section-label">04 · 依機制分類的處置 <span class="en">Mechanism-based Management</span></div>
+  <h2>表 1　依機制分型的處置原則<span class="en">Table 1 · Mechanism, clues and first-line actions</span></h2>
+  <p class="lede">先排除腫瘤、感染、結石、尿滯留與高血糖等可逆因素，再依排尿日誌分型處理。</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th style="width:20%">機制</th><th style="width:24%">典型線索</th><th>優先處置</th></tr></thead>
+      <tbody>
+        <tr><td><b>夜間多尿（NP）</b></td><td>65 歲以上 NPi &gt; 33%</td><td>傍晚後限水、處理下肢水腫（白天彈性襪、午後抬腿）、利尿劑改在下午早些時候服用、睡眠呼吸中止症用陽壓呼吸器；desmopressin 只用於嚴選病人（見 5.5）；melatonin 證據有限 [1][3][9]</td></tr>
+        <tr><td><b>全天多尿</b></td><td>24 小時尿量 &gt; 40 mL/kg</td><td>控制血糖、處理高血鈣；必要時以禁水試驗鑑別尿崩症與原發性多飲 [16]</td></tr>
+        <tr><td><b>膀胱容量下降／逼尿肌過動</b></td><td>小量多次、急尿</td><td>行為治療（膀胱訓練、骨盆底肌肉訓練、急尿抑制）、β3 促效劑、抗膽鹼藥（依認知風險挑選）、脛神經或薦神經調控、膀胱內肉毒桿菌素 [1][2]</td></tr>
+        <tr><td><b>排空不全／出口阻塞</b></td><td>尿流細弱、餘滴、殘尿量上升</td><td>α 阻斷劑、5α-還原酶抑制劑（攝護腺較大者）、間歇導尿、攝護腺手術 [3][6]</td></tr>
+        <tr><td><b>睡眠障礙／失眠</b></td><td>難再入睡、快速動眼期睡眠行為障礙、不寧腿</td><td>失眠認知行為治療（CBT-I；簡短版為 BBTI）、處理不寧腿與週期性肢體抽動、調整環境 [1]</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:.84rem">修正：原稿把 BBTI 寫成「失眠認知行為治療」；BBTI 是簡短行為治療（Brief Behavioral Treatment for Insomnia），完整的認知行為治療是 CBT-I。失眠藥物選擇可參考 <a href="insomnia-nonbzd-pharmacotherapy_dementia.html">慢性失眠的非苯二氮平類藥物</a>，但多數安眠藥會增加夜間跌倒風險。</p>
+
+  <div class="callout"><b>容易被忽略的處置：</b>利尿劑若在睡前約 6 小時內服用，會增加夜間尿量；把服藥時間提前到下午早些時候，常就能改善夜尿。下肢水腫者白天穿彈性襪、午後或傍晚抬高下肢，可避免平躺後體液回流造成夜間利尿。<span class="chip g-expert">專家意見</span></div>
+</section>
+
+<!-- ===================== 05 共病 ===================== -->
+<section id="comorbid">
+  <div class="section-label">05 · 不同共病族群的差異 <span class="en">How Comorbidity Changes the Picture</span></div>
+  <h2>同一個症狀，五種不同的病人<span class="en">Same symptom, different patients</span></h2>
+
+  <h3>5.1 單純良性攝護腺肥大（BPH／LUTS）：儲存症狀常單靠 α 阻斷劑不夠</h3>
+  <p>超過一半攝護腺肥大病人合併膀胱過動症狀，而 α 阻斷劑對儲存症狀的效果有限。</p>
+  <div class="card-grid">
+    <div class="card">
+      <div class="cat">起始即合併 α 阻斷劑＋抗膽鹼藥（16 研究、3,548 人）[6]</div>
+      <ul style="margin:6px 0 0 18px;font-size:.85rem">
+        <li>總 IPSS：與單用 α 阻斷劑無差異，SMD −0.03（−0.14 至 0.08）</li>
+        <li>儲存症狀 IPSS：SMD −0.28（−0.40 至 −0.17）</li>
+        <li>生活品質：SMD −0.29（−0.50 至 −0.07）</li>
+        <li>最大尿流速無差異；殘尿量上升 SMD 0.56（0.23–0.89），急性尿滯留未顯著增加</li>
+        <li>不良事件 24.7% vs 19.3%（口乾、便秘、消化不良）</li>
+      </ul>
+      <div class="foot"><span class="chip g-meta">Meta</span><span class="chip v-ok">✔ 已查核</span></div>
+    </div>
+    <div class="card">
+      <div class="cat">加行為治療 vs 加 oxybutynin（MOTIVE 次分析，127 位已用 α 阻斷劑的男性）[7]</div>
+      <ul style="margin:6px 0 0 18px;font-size:.85rem">
+        <li>基線 ≥ 1 次/夜：行為治療每晚少 0.97 次 vs oxybutynin 0.56 次（p = 0.01）</li>
+        <li>基線 ≥ 2 次/夜（76 人）：1.26 次 vs 0.61 次（p = 0.008）</li>
+        <li>原稿另寫「desmopressin 約 −1.3 次、TURP −0.8 至 −1.6 次」作為對照，摘要中查無此比較</li>
+      </ul>
+      <div class="foot"><span class="chip g-rct">RCT 次分析</span><span class="chip v-ok">✔ 主要數字已查核</span></div>
+    </div>
+  </div>
+  <p style="margin-top:14px"><b>臨床含意：</b>男性攝護腺肥大的夜尿，即使解除出口阻塞，若沒處理夜間多尿與行為因素，改善幅度有限；在夜尿次數這一項，行為治療（骨盆底肌肉訓練＋延遲排尿＋急尿抑制）優於抗膽鹼藥。5α-還原酶抑制劑適用於攝護腺較大或 PSA 較高者，單用對夜尿效果有限。Beers 2023 建議<b>有下泌尿道症狀或攝護腺肥大的男性避免強抗膽鹼藥物</b>（指其他用途的藥物，不含治療尿失禁的抗蕈毒鹼藥）[17]。</p>
+
+  <h3>5.2 巴金森氏症：核心是「夜尿＋夜間多尿＋自主神經不穩」</h3>
+  <ul>
+    <li><b>症狀譜</b>：夜尿是最常見的下泌尿道症狀，其次為頻尿與急尿 [8]。原稿列的百分比（夜尿 &gt; 60%、急尿 33–54%、頻尿 16–36%）出自該綜述內文，本次只核對到排序。</li>
+    <li><b>尿動力學</b>：以逼尿肌過動為主，逼尿肌－括約肌協調失調少見，殘尿量通常不高 [8]。</li>
+    <li><b>夜間多尿常被忽略</b>：有下泌尿道症狀的巴金森氏症病人以 72 小時日誌計算，<b>62.6%</b> NPi &gt; 33%；NPi 每增加 5%，夜尿勝算比 1.7（1.5–2.0）；嚴重夜間多尿與姿勢性低血壓相關，OR 4.9（1.56–15.57），NPi 也與心血管自主神經症狀分數相關 [9]。所以巴金森氏症的夜尿常是「全身／腎臟」問題，不只是膀胱。<span class="chip g-cohort">Cohort</span><span class="chip v-ok">✔ 已查核</span></li>
+    <li><b>容易誤判</b>：快速動眼期睡眠行為障礙等睡眠問題使「真夜尿」不易界定；動作遲緩與姿勢不穩讓夜間趕廁所直接放大跌倒風險。姿勢性低血壓的處理可參考 <a href="hemodynamic-dizziness_stroke.html">血流動力學相關頭暈</a>。</li>
+    <li><b>藥物證據</b>：2006 年綜述時尚無巴金森氏症專屬的安慰劑對照試驗 [8]；之後有小型試驗，例如 solifenacin 先導 RCT（23 人，12 週，主要指標整體未達顯著，副作用為便秘與口乾）[22]。仍須監測殘尿量與認知。多巴胺藥物對膀胱的效果不一致；視丘下核深部腦刺激可增加膀胱容量。原稿提到的 pergolide 已因心瓣膜纖維化在多國下市，只具歷史意義。<span class="chip v-fix">▲ 已更新</span></li>
+  </ul>
+  <div class="callout warn"><b>務必區分多系統萎縮症（MSA）與進行性上眼神經核麻痺症（PSP）：</b>MSA 的泌尿症狀常早於動作症狀，殘尿量大、尿失禁普遍，常需清潔間歇導尿；α 阻斷劑常因低血壓受限；desmopressin 可減少夜尿並可能改善晨間低血壓，但要監測血鈉 [8]。PSP 也常見大量殘尿。早期研究可能混入 MSA 病人，因此「巴金森氏症做攝護腺手術預後差」的說法未必成立；考慮手術前應先做尿動力學檢查。延伸閱讀：<a href="parkinsonism-cognitive-decline_PD.html">巴金森症候群與認知退化</a>。</div>
+
+  <h3>5.3 腦中風：表現型決定治療，不可一律當成膀胱過動</h3>
+  <ul>
+    <li><b>病程</b>：急性中風住院者約三分之一以上有尿失禁，部分到 1 年仍持續；持續尿失禁與入住機構、失能及死亡相關；一週內恢復者預後與正常控制者相近 [10]。（個別百分比出自綜述內文，本次未逐一核對）</li>
+    <li><b>四種機轉</b> [10]：
+      <ol>
+        <li>逼尿肌過動與急迫性尿失禁（最常見）</li>
+        <li>逼尿肌收縮力低下合併滿溢性尿失禁：在老人常與抗膽鹼藥、糖尿病神經病變等非中風因素有關</li>
+        <li>覺察障礙型尿失禁：與頂葉及皮質下病灶有關，是不良預後的獨立危險因子</li>
+        <li>功能性尿失禁：膀胱正常，因失語、認知或行動障礙而來不及如廁</li>
+      </ol>
+    </li>
+    <li><b>治療證據</b>：原稿引用「12 個 RCT、724 人」是 2008 年版 Cochrane。<b>2019 年更新版為 20 個試驗、1,338 人</b>，結論仍是「證據不足以指引復健期的排尿照護」；行為治療可能減少 24 小時失禁次數但對生活品質影響小；由尿失禁專科護理師主導的結構化照護，對 3 個月時的禁尿人數<b>可能沒有差異</b>（中等確定性）[19]。原稿「專科排尿照護可能降低尿失禁」是 2005 年版的結論，已被更新。<span class="chip g-meta">Cochrane 2019</span><span class="chip v-fix">▲ 已更新</span></li>
+    <li><b>實務做法</b>：逼尿肌過動先做膀胱訓練或提示排尿至少 6 週，無效再加藥；滿溢性以間歇導尿為主 [10]。中風病程惡化的評估可參考 <a href="stroke_progression.html">惡化型腦中風</a>。</li>
+  </ul>
+
+  <h3>5.4 失智症：不同型別、不同時序、不同用藥風險</h3>
+  <ul>
+    <li><b>盛行率</b>：失智症尿失禁比例 11–93%，取決於族群與評估方式 [11]。<span class="chip v-ok">✔ 已查核</span></li>
+    <li><b>時序具診斷價值</b> [11]：阿茲海默症通常到中晚期才失禁；路易氏體失智症與血管性失智症常在嚴重認知退化前就出現泌尿症狀。小型比較研究中，急尿在路易氏體失智症 93%、巴金森氏症 53%、阿茲海默症 19%，逼尿肌過動分別為 92%、46%、40% [20]。原稿「DLB 失智後 3.2 年 vs AD 6.5 年出現尿失禁」本次未能查核。延伸閱讀：<a href="DLB_clinical_guide.html">路易體失智症臨床快查</a>。</li>
+    <li><b>常壓性水腦症（NPH）</b>：下泌尿道症狀極常見。55 位新診斷者中 90.9% 有漏尿、74.5% 急迫性尿失禁，尿動力學全數有逼尿肌過動 [21]。原稿「LUTS 93%、急尿與頻尿各 64%、尿失禁 57%、分流後恢復 30–70%」出處未能核對。可治療的類失智病因見 <a href="dementia_reversible.html">可治療的類失智症</a>。</li>
+    <li><b>阿茲海默症尿動力學</b>：144 位有尿失禁的病人中逼尿肌過動 57.6%；CDR 與 Barthel 日常生活功能可預測逼尿肌過動 [12]。<span class="chip v-ok">✔ 已查核</span></li>
+    <li><b>藥物陷阱</b>：膽鹼酯酶抑制劑本身可能誘發或加重急尿與尿失禁，常被誤判為病情惡化，接著被加上抗膽鹼藥，形成處方瀑布 [11]。tolterodine 與膽鹼酯酶抑制劑併用曾有急性認知惡化的個案報告。綜述建議優先考慮不易通過血腦障壁或對 M1 受體親和力較低的藥物（如 trospium、darifenacin），而 oxybutynin 最應避免 [11][13]。原稿所述「trospium 50–60 mg 併用 galantamine 6 個月 MMSE 未下降」本次未能核對原文。</li>
+    <li><b>非藥物治療</b>：定時排尿與提示排尿對「不自覺漏尿」者可能有幫助，但失智越重、行動越差，效益越小；單純把廁所門漆成亮色並未改善尿失禁 [11]。手術併發症（泌尿道感染、譫妄、壓瘡、肺炎）明顯高於非失智者，手術多保留給整體狀況與行動較佳者。</li>
+  </ul>
+
+  <h3>5.5 老年醫學觀點：療效要和跌倒、認知、用藥負擔一起算</h3>
+  <div class="card-grid">
+    <div class="card">
+      <div class="cat">Desmopressin：有效，但低血鈉是真的</div>
+      <p>單一中心 172 位用於夜間多尿的病人，<b>14%（24 人）</b>發生低血鈉（&lt; 135 mmol/L），其中 7 人為嚴重低血鈉（&lt; 126 mmol/L）；低血鈉者較年長（78 vs 68 歲），獨立危險因子為年齡（OR 1.15）與較低血紅素（OR 0.64）[4]。</p>
+      <div class="foot"><span class="chip g-cohort">Cohort</span><span class="chip v-ok">✔ 已查核（作者已更正）</span></div>
+    </div>
+    <div class="card">
+      <div class="cat">指引怎麼說：兩派並存</div>
+      <p><b>Beers 2023</b>：老人避免用 desmopressin 治療夜尿或夜間多尿（強建議）[17]。<b>ICS 2019 共識</b>：非衰弱長者可用低劑量，起始後第 3–7 天與 1 個月驗血鈉，加量後 7 天內再驗；血鈉 ≤ 130 不宜開始，&lt; 130 立即停藥；eGFR &lt; 50 不用；女性較易低血鈉 [16]。<b>EAU</b>：65 歲以上即使低劑量也較常發生低血鈉，75 歲以上更要小心 [18]。</p>
+      <div class="foot"><span class="chip g-guide">指引</span></div>
+    </div>
+    <div class="card">
+      <div class="cat">α 阻斷劑與跌倒</div>
+      <p>攝護腺選擇性藥物（tamsulosin、silodosin）仍可能造成姿勢性低血壓。Beers 2023 建議避免把非選擇性 α1 阻斷劑（doxazosin、prazosin、terazosin）當降血壓藥，且女性尿失禁者避免使用 [17]。原稿「約每 12 人有 1 人明顯姿勢性低血壓」本次未能查核。</p>
+      <div class="foot"><span class="chip g-guide">Beers 2023</span></div>
+    </div>
+    <div class="card">
+      <div class="cat">β3 促效劑：PILLAR 試驗 [15]</div>
+      <p>首個專為 ≥ 65 歲急迫性尿失禁病人設計的 RCT（888 人隨機分派，人人至少一項共病，94% 併用藥物）。12 週後 mirabegron 在排尿日誌指標顯著優於安慰劑，<b>MoCA 認知分數兩組無差異</b>，常見不良事件為頭痛與泌尿道感染。</p>
+      <div class="foot"><span class="chip g-rct">RCT</span><span class="chip v-warn">▲ 部分查核</span></div>
+    </div>
+  </div>
+
+  <h3>抗膽鹼藥與失智風險：證據在 2026 年又有新變化</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th style="width:26%">研究</th><th style="width:34%">結果</th><th>解讀</th></tr></thead>
+      <tbody>
+        <tr><td>Welk &amp; McArthur 2020，加拿大安大略省，47,324 位新用抗膽鹼藥 vs 23,662 位新用 mirabegron [23]</td><td>失智 HR <b>1.23</b>（1.12–1.35），男性風險最高</td><td>支持「抗膽鹼藥增加失智風險」。原稿另列男性 1.41、女性 1.08，本次未能核對</td></tr>
+        <tr><td>Welk &amp; McClure 2022，美國 NACC 世代，782 對配對 [14]</td><td>CDR 惡化 OR 1.38（0.93–2.05）、MMSE OR 1.06（0.79–1.43）；oxybutynin／tolterodine OR 1.65（0.98–2.77，p = 0.06）</td><td>整體未見臨床顯著的認知下降，強抗膽鹼藥有接近顯著的趨勢</td></tr>
+        <tr><td><b>Sheyn 2026，JAMA Netw Open，美國 Epic Cosmos 830,393 位 OAB 病人</b> [24]</td><td>與 β3 促效劑相比，高風險抗膽鹼藥 HR <b>0.90</b>（0.87–0.93）、低風險抗膽鹼藥 HR 0.97（0.93–1.01）</td><td>未發現 β3 促效劑在失智風險上較安全；作者認為差異主要來自「認知較差的人被優先開 β3」的選擇偏差。E 值低，小幅干擾就能抹平差異</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout"><b>怎麼教：</b>短期 RCT 確定 oxybutynin 會損害記憶與注意力；長期失智風險的觀察性研究互相矛盾，且有「下泌尿道症狀本身可能是失智前驅表現」的反向因果。實務上，對已有認知障礙、正在用膽鹼酯酶抑制劑或抗膽鹼負擔已高的長者，仍以行為治療與 β3 促效劑為優先、避免 oxybutynin；但不必把 β3 促效劑講成「可預防失智」。<span class="chip g-expert">綜述</span><span class="chip g-guide">Beers 2023</span></div>
+
+  <h3>行為治療的定位</h3>
+  <p>骨盆底肌肉訓練合併急尿抑制與延遲排尿、睡前 2–3 小時限水、減少晚間酒精與咖啡因、白天彈性襪與抬腿、改善口乾以免夜間喝水。對已用 α 阻斷劑、每晚 ≥ 2 次的男性，可每晚少約 1.26 次 [7]。行為治療的 Cochrane 系統性回顧目前<b>仍只有研究計畫書</b>，且骨盆底與膀胱訓練處理不了「尿做太多」的問題，應定位為症狀緩解 [2]。行動不便者提供床邊便盆椅或尿壺、夜燈、吸收用品與皮膚保護 [1]。</p>
+</section>
+
+<!-- ===================== 06 比較表 ===================== -->
+<section id="compare">
+  <div class="section-label">06 · 整合比較表 <span class="en">Comparison by Patient Group</span></div>
+  <h2>表 2　不同共病族群的整合比較<span class="en">Table 2 · Presentation, workup, first choice and evidence</span></h2>
+  <div class="table-wrap">
+    <table style="min-width:900px">
+      <thead><tr><th style="width:12%">族群</th><th style="width:17%">主要表現</th><th style="width:19%">檢查重點</th><th style="width:24%">首選處置</th><th>療效證據與限制</th></tr></thead>
+      <tbody>
+        <tr><td><b>單純攝護腺肥大</b></td><td>頻尿、夜尿、解尿遲疑</td><td>IPSS、最大尿流速、殘尿量、PSA（選擇性）</td><td>α 阻斷劑；儲存症狀為主時加抗膽鹼藥或 β3 促效劑，或直接行為治療</td><td>合併治療儲存 IPSS SMD −0.28、生活品質 −0.29，殘尿量上升但急性尿滯留未增加 [6]；夜尿次數行為治療優於 oxybutynin（1.26 vs 0.61 次）[7]</td></tr>
+        <tr><td><b>巴金森氏症</b></td><td>夜尿最常見、急尿、夜間多尿、姿勢性低血壓</td><td>72 小時排尿日誌（NPi）、殘尿量、臥立位血壓、UPDRS；排除 MSA</td><td>行為治療＋β3 促效劑或低腦穿透性抗膽鹼藥；夜間多尿為主時謹慎考慮 desmopressin（密切驗血鈉）</td><td>專屬 RCT 少且小 [22]；需監測殘尿與認知；視丘下核刺激可增加膀胱容量 [8]；夜間多尿與姿勢性低血壓強相關 [9]</td></tr>
+        <tr><td><b>腦中風</b></td><td>逼尿肌過動／急尿、滿溢、覺察障礙、功能性</td><td>病灶大小與位置、殘尿量、認知與日常功能、尿動力學</td><td>膀胱訓練／提示排尿 ≥ 6 週；逼尿肌過動再加藥；滿溢用間歇導尿</td><td>Cochrane 2019：20 試驗 1,338 人，證據仍不足；專科護理主導照護 3 個月禁尿可能無差異 [19]</td></tr>
+        <tr><td><b>失智症</b>（AD／DLB／VaD／NPH）</td><td>型別決定時序：AD 中晚期；DLB、VaD 早期；NPH 合併步態與認知</td><td>CDR、Barthel、殘尿量、尿動力學；NPH 做腰椎放液測試</td><td>定時／提示排尿；藥物以 β3 促效劑或低腦穿透性抗膽鹼藥為先，避免 oxybutynin；NPH 評估分流</td><td>行為治療在重度失智效益小 [11]；抗膽鹼藥＋膽鹼酯酶抑制劑有認知惡化風險 [11]；抗膽鹼藥與失智關聯的研究互相矛盾 [14][23][24]</td></tr>
+        <tr><td><b>衰弱／多重用藥長者</b></td><td>夜尿＋跌倒＋失眠＋多重共病</td><td>抗膽鹼負擔、跌倒史、血鈉、腎功能、照顧者與居家環境</td><td>行為治療與環境調整為第一線；β3 促效劑；避免 desmopressin 與 oxybutynin</td><td>Mirabegron 在 ≥ 65 歲有效且 MoCA 無變化 [15]；desmopressin 低血鈉 14%，年齡為獨立危險因子 [4]；夜尿與骨折、死亡獨立相關 [5]</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ===================== 07 八步 ===================== -->
+<section id="steps">
+  <div class="section-label">07 · 跨專科整合流程 <span class="en">Eight-step Pathway</span></div>
+  <h2>八個步驟走完一次評估<span class="en">From complaint to follow-up</span></h2>
+  <div class="flow">
+    <div class="flow-step"><div class="n">STEP 1</div><h5>確認困擾</h5><p>次數、困擾程度、急尿或失禁、睡眠</p></div><div class="flow-arrow">›</div>
+    <div class="flow-step"><div class="n">STEP 2</div><h5>3 天排尿日誌</h5><p>NPi、24 小時尿量、每次尿量</p></div><div class="flow-arrow">›</div>
+    <div class="flow-step"><div class="n">STEP 3</div><h5>可逆因素與藥物</h5><p>感染、便秘、水腫、血糖、利尿劑時間、抗膽鹼負擔</p></div><div class="flow-arrow">›</div>
+    <div class="flow-step"><div class="n">STEP 4</div><h5>殘尿量＋尿液</h5><p>儲存型或排空型；必要時尿動力學</p></div>
+  </div>
+  <div class="flow">
+    <div class="flow-step"><div class="n">STEP 5</div><h5>依型分流</h5><p>夜間多尿／膀胱／睡眠，各有首選</p></div><div class="flow-arrow">›</div>
+    <div class="flow-step"><div class="n">STEP 6</div><h5>依共病選藥</h5><p>BPH、巴金森、中風、失智、衰弱</p></div><div class="flow-arrow">›</div>
+    <div class="flow-step"><div class="n">STEP 7</div><h5>安全監測</h5><p>血鈉、認知、殘尿、口乾便秘、姿勢性血壓與跌倒</p></div><div class="flow-arrow">›</div>
+    <div class="flow-step"><div class="n">STEP 8</div><h5>難治轉介</h5><p>神經調控、肉毒桿菌素、攝護腺手術；先權衡手術風險</p></div>
+  </div>
+  <ol style="margin-top:18px">
+    <li><b>確認問題與困擾程度</b>：夜尿次數、是否困擾、是否合併急尿或尿失禁、是否與睡眠障礙並存 [1]。</li>
+    <li><b>3 天排尿日誌</b>：計算 NPi、24 小時尿量、每次尿量與日夜分布 [16]。</li>
+    <li><b>檢視可逆因素與藥物</b>：泌尿道感染、便秘、水腫、血糖、利尿劑與鈣離子阻斷劑的服藥時間、酒精咖啡因、抗膽鹼負擔 [1][17]。</li>
+    <li><b>殘尿量與尿液分析</b>（必要時尿動力學）決定是「儲存型」還是「排空型」[8][10]。</li>
+    <li><b>依型分流</b>：夜間多尿為主 → 限水、抬腿、彈性襪、睡眠呼吸中止症治療、嚴選 desmopressin；膀胱為主 → 行為治療＋膀胱藥物；睡眠為主 → CBT-I、處理不寧腿與睡眠呼吸中止症 [1][2][7]。</li>
+    <li><b>依共病選藥</b>：攝護腺肥大 → α 阻斷劑 ± 儲存症狀用藥 [6]；巴金森氏症 → 監測殘尿量與血壓 [8][9]；中風／失智 → 先區分逼尿肌過動與滿溢，再決定用藥或導尿 [10][11]；高齡或認知風險 → β3 促效劑優先、避免 oxybutynin [15][17]。</li>
+    <li><b>安全監測</b>：desmopressin 驗血鈉 [4][16]；抗膽鹼藥監測認知、殘尿量、口乾便秘；α 阻斷劑監測姿勢性血壓與跌倒 [17]。</li>
+    <li><b>難治者轉介</b>：脛神經刺激、薦神經調控、膀胱內肉毒桿菌素、攝護腺手術；失智或衰弱病人須先權衡手術併發症 [1][11]。</li>
+  </ol>
+</section>
+
+<!-- ===================== 08 證據缺口 ===================== -->
+<section id="gaps">
+  <div class="section-label">08 · 證據缺口 <span class="en">Evidence Gaps</span></div>
+  <h2>為什麼「治療效益」無法在各族群一概而論</h2>
+  <div class="card-grid">
+    <div class="card"><div class="cat">外推性</div><h4>大型試驗排除了我們最常見的病人</h4><p>多數膀胱過動藥物試驗排除失智、神經疾病、行動不便與多重共病者 [11]。PILLAR 是少數專為 ≥ 65 歲設計的例外 [15]。</p></div>
+    <div class="card"><div class="cat">神經族群</div><h4>RCT 少而小</h4><p>巴金森氏症只有小型先導試驗 [22]；中風後尿失禁 20 個試驗、合計 1,338 人，結論仍是證據不足 [19]。</p></div>
+    <div class="card"><div class="cat">行為治療</div><h4>Cochrane 回顧尚未完成</h4><p>行為治療對夜尿的 Cochrane 回顧仍是研究計畫書；對「夜間多尿」這個主要機制原則上無效 [2]。</p></div>
+    <div class="card"><div class="cat">認知風險</div><h4>觀察性研究互相矛盾</h4><p>抗膽鹼藥與失智的關聯有殘餘干擾與反向因果；2026 年大型研究甚至未見 β3 促效劑較安全 [23][24]。決策要同時考慮症狀改善帶來的跌倒與生活品質獲益。</p></div>
+  </div>
+  <div class="callout"><b>結論：</b>老人夜尿／頻尿要以「排尿日誌＋殘尿量＋共病與用藥檢視＋睡眠與認知評估」為共同平台。攝護腺肥大病人的瓶頸在儲存症狀，巴金森氏症在夜間多尿與自主神經不穩，中風在分辨逼尿肌過動與排空不全，失智症在藥物與認知風險的權衡。同一症狀在不同共病下，首選處置、預期療效與安全監測都應不同。</div>
+</section>
+
+<!-- ===================== 09 查核 ===================== -->
+<section id="check">
+  <div class="section-label">09 · 內容可信度查核 <span class="en">Credibility Check</span></div>
+  <h2>原始整理稿中哪些可信、哪些要修正<span class="en">What holds up, what needs correction</span></h2>
+  <p class="lede">原始整理稿為 AI 檢索工具產生的回答。架構與臨床方向大致正確，主要結果數字（日本骨折死亡世代、攝護腺肥大統合分析、MOTIVE 次分析、巴金森氏症夜間多尿、desmopressin 低血鈉、阿茲海默症尿動力學、NACC 世代）都與原文一致。主要問題是：<b>15 篇參考文獻中有 7 篇作者或卷期頁碼錯誤</b>，數個數字掛在不含該數字的文章下；中風照護的結論引用了已被更新的舊版 Cochrane；也缺少 Beers 2023、ICS 2019 共識與 2026 年的新研究。</p>
+
+  <div class="legend">
+    <span><span class="chip v-ok">✔ 已查核</span> 與文獻一致</span>
+    <span><span class="chip v-fix">▲ 需修正</span> 與文獻不符、過時或缺漏</span>
+    <span><span class="chip v-warn">▲ 部分查核</span> 方向對、細節未核或說得太滿</span>
+    <span><span class="chip v-na">○ 未能查核</span> 本次未取得原文</span>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th style="width:32%">原稿的說法</th><th style="width:14%">結果</th><th>說明</th></tr></thead>
+      <tbody>
+        <tr><td>參考文獻 [1] Wagg A, Chen LK, Johnson T 等，Sleep Med Clin 2018;13(1):107–118</td><td><span class="chip v-fix">▲ 需修正</span></td><td>正確作者為 <b>Vaughan CP, Bliwise DL</b>，頁碼 107–116。原稿掛在 [1] 下的「無症狀菌尿女性 20%、男性 15%」「α 阻斷劑每 12 人 1 人姿勢性低血壓」「彈性襪 30–40 mmHg」無法在此文確認。</td></tr>
+        <tr><td>參考文獻 [3] Cornu JN, Abrams P 等，Postgrad Med 2014;126(2):144–155</td><td><span class="chip v-fix">▲ 需修正</span></td><td>同一 DOI 的文章是 <b>Mobley DF, Baum N.</b> 2014;126(2):147–153，是一篇短綜述。掛在 [3] 下的「夜間多尿 85%／95%／混合型 36%」「6.4 mL/kg、0.9 mL/min」「30 位老人 desmopressin 0.1 mg 研究」「系統性回顧低血鈉 7.6%」皆未能查核。</td></tr>
+        <tr><td>參考文獻 [4] Juul KV 等</td><td><span class="chip v-fix">▲ 需修正</span></td><td>作者應為 <b>Choi EY, Park JS, Kim YT, Park SY, Kim GH</b>。數字正確：172 人、14% 低血鈉、7 人嚴重，年齡 OR 1.15、血紅素 OR 0.64。原稿「重度 4%」的切點是 &lt; 126 mmol/L。</td></tr>
+        <tr><td>參考文獻 [8] Fowler CJ（單一作者）</td><td><span class="chip v-warn">▲ 部分查核</span></td><td>題目、期刊、卷期與 DOI 正確；期刊紀錄的第一作者應為 Winge K（Winge K, Fowler CJ），本次未能逐字確認作者順序。</td></tr>
+        <tr><td>參考文獻 [9] Grey J, Young A 等</td><td><span class="chip v-fix">▲ 需修正</span></td><td>作者應為 <b>Smith MD, Cullen A, Portlock GE, Drake MJ, Ben-Shlomo Y, Henderson EJ</b>。62.6%、OR 1.7、嚴重夜間多尿與姿勢性低血壓 OR 4.9 正確；「12.6% NPi &gt; 50%」摘要未提及。</td></tr>
+        <tr><td>參考文獻 [11] Averbeck 等，Neurourol Urodyn 2015;34(2):160–165</td><td><span class="chip v-fix">▲ 需修正</span></td><td>正式刊期為 <b>2017;36(2):245–252</b>（2015 年線上先行）。11–93%、AD 晚期 vs DLB／VaD 早期、偏好低腦穿透性藥物等內容正確。</td></tr>
+        <tr><td>參考文獻 [12] Lee SH, Cho ST, Kim KH 等，Int J Urol 2014;21(12):1224–1230</td><td><span class="chip v-fix">▲ 需修正</span></td><td>作者為 Lee SH, Cho ST, <b>Na HR, Ko SB, Park MH</b>，刊期 <b>21(7):683–687</b>。57.6%、CDR 與日常功能預測逼尿肌過動正確。</td></tr>
+        <tr><td>參考文獻 [13] Welk B, McArthur E. Nat Rev Urol 2021</td><td><span class="chip v-fix">▲ 需修正</span></td><td>此綜述作者為 <b>Welk B, Richardson K, Panicker JN</b>。HR 1.23 其實出自另一篇 Welk &amp; McArthur 2020 BJU Int 世代研究（已補為 [23]）。「指引建議以 β3 為初始治療」是綜述的建議，不是指引。</td></tr>
+        <tr><td>參考文獻 [14] Liss MA 等</td><td><span class="chip v-fix">▲ 需修正</span></td><td>作者應為 <b>Welk B, McClure JA</b>。782 對、OR 1.38、1.06、1.65（p = 0.06）全部正確。</td></tr>
+        <tr><td>日本世代：骨折 HR 2.01、死亡 HR 1.98、跌倒相關骨折 HR 2.20</td><td><span class="chip v-ok">✔ 已查核</span></td><td>前兩者與 5 年追蹤正確；跌倒相關骨折 2.20 本次未能核對。</td></tr>
+        <tr><td>攝護腺肥大統合分析（16 研究、3,548 人）各項 SMD 與不良事件</td><td><span class="chip v-ok">✔ 已查核</span></td><td>全部一致。註：原文結果段的人數與摘要不一致，以摘要為準。</td></tr>
+        <tr><td>MOTIVE：0.97 vs 0.56；1.26 vs 0.61；「desmopressin −1.3、TURP −0.8 至 −1.6」</td><td><span class="chip v-warn">▲ 部分查核</span></td><td>主要結果正確（127 位男性）；與 desmopressin、TURP 的比較摘要未提及。原稿說「在老年女性亦優於安慰劑與藥物」引用同一篇男性研究，屬引用錯置。</td></tr>
+        <tr><td>中風：「12 個 RCT、724 人」「結構化評估＋專科排尿照護可能降低尿失禁」</td><td><span class="chip v-fix">▲ 需修正</span></td><td>已過時。Cochrane 2019：20 試驗、1,338 人；專科護理主導照護對 3 個月禁尿可能無差異。</td></tr>
+        <tr><td>「巴金森氏症從未有安慰劑對照 RCT」；pergolide 可改善</td><td><span class="chip v-fix">▲ 需修正</span></td><td>2006 年時成立；2015 年已有 solifenacin 先導 RCT。pergolide 因心瓣膜纖維化已下市，不應列為選項。</td></tr>
+        <tr><td>失智：DLB 3.2 年 vs AD 6.5 年；NPH LUTS 93% 等；trospium 50–60 mg＋galantamine</td><td><span class="chip v-na">○ 未能查核</span></td><td>改以可查核的 Ransmayr 2008（DLB 急尿 93%）與 Krzastek 2016（NPH 逼尿肌過動 100%）補充。</td></tr>
+        <tr><td>抗膽鹼藥累積 ≥ 90 天失智風險約 +20%、最高累積 OR 1.65；男性 HR 1.41、女性 1.08</td><td><span class="chip v-warn">▲ 部分查核</span></td><td>整體 HR 1.23 已核對；其餘數字未能對應到所引文章。另補 2026 年 83 萬人研究，結論相反，教學時應呈現兩面。</td></tr>
+        <tr><td>PILLAR：8.2 項共病、6.5 種併用藥；各項差值 −0.7、−0.6、−0.94、−0.56、+13.7 mL；72% vs 60%</td><td><span class="chip v-warn">▲ 部分查核</span></td><td>MoCA 無差異、888 人隨機、人人有共病已核對；個別差值本次未取得主論文核對，本頁未列出。</td></tr>
+        <tr><td>「老年人原則上不建議使用 desmopressin」</td><td><span class="chip v-warn">▲ 說得不完整</span></td><td>Beers 2023 確實建議避免（強建議），但 ICS 2019 與 EAU 允許非衰弱長者低劑量使用並驗血鈉；本頁並列兩種立場。</td></tr>
+        <tr><td>Cochrane 行為治療目前僅有 protocol</td><td><span class="chip v-ok">✔ 已查核</span></td><td>CD013746 仍為研究計畫書。作者姓名本次未能確認。</td></tr>
+        <tr><td>表 1「失眠認知行為治療（BBTI）」</td><td><span class="chip v-fix">▲ 需修正</span></td><td>BBTI 是簡短行為治療；認知行為治療是 CBT-I。</td></tr>
+        <tr><td>版面</td><td><span class="chip v-fix">▲ 已修正</span></td><td>兩個表被移到附錄並出現「见附录」「参考文献」等簡體字、「NPi&gt;33\%」等排版殘留、「uparrow」亂碼、「期臨床症狀」錯字；已整併回正文並改為台灣用語（攝護腺、尿動力學、巴金森氏症、排尿日誌）。</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ===================== 10 測驗 ===================== -->
+<section id="quiz">
+  <div class="section-label">10 · 自我測驗 <span class="en">Self-check</span></div>
+  <h2>五題快速檢視</h2>
+  <div id="quiz-box"></div>
+  <div class="score" id="score"></div>
+</section>
+
+<!-- ===================== 11 延伸閱讀 ===================== -->
+<section id="related">
+  <div class="section-label">11 · 延伸閱讀 <span class="en">Related Pages</span></div>
+  <h2>本站相關頁面</h2>
+  <div class="card-grid">
+    <a class="card" href="insomnia-nonbzd-pharmacotherapy_dementia.html"><div class="cat">睡眠</div><h4>慢性失眠的非苯二氮平類藥物</h4><p>夜尿合併失眠時的用藥選擇與跌倒風險。</p></a>
+    <a class="card" href="DLB_clinical_guide.html"><div class="cat">失智症</div><h4>路易體失智症臨床快查</h4><p>早期自主神經症狀與泌尿症狀。</p></a>
+    <a class="card" href="dementia_reversible.html"><div class="cat">失智症</div><h4>可治療的類失智症</h4><p>含常壓性水腦症的評估。</p></a>
+    <a class="card" href="parkinsonism-cognitive-decline_PD.html"><div class="cat">動作障礙</div><h4>巴金森症候群與認知退化</h4><p>巴金森氏症、MSA、PSP 的鑑別。</p></a>
+    <a class="card" href="hemodynamic-dizziness_stroke.html"><div class="cat">腦血管</div><h4>血流動力學相關頭暈</h4><p>姿勢性低血壓的診斷與處理。</p></a>
+    <a class="card" href="delirium-prognosis_dementia.html"><div class="cat">失智症</div><h4>急性譫妄的預後評估</h4><p>抗膽鹼藥、尿滯留與譫妄的關聯。</p></a>
+  </div>
+</section>
+
+<!-- ===================== 12 文獻 ===================== -->
+<section id="refs">
+  <div class="section-label">12 · 參考文獻 <span class="en">References</span></div>
+  <h2>引用來源</h2>
+  <p style="font-size:.84rem">[1]–[15] 為原稿引用（已更正作者與卷期），[16] 以後為本頁新增。</p>
+
+  <div class="ref-sub">原稿引用（已更正）</div>
+  <ul class="ref-list">
+    <li><span class="ref-num">[1]</span><span>Vaughan CP, Bliwise DL. Sleep and nocturia in older adults. <i>Sleep Med Clin.</i> 2018;13(1):107-116. <span class="doi">DOI: 10.1016/j.jsmc.2017.09.010</span>（作者、頁碼已更正）</span></li>
+    <li><span class="ref-num">[2]</span><span>Behavioural interventions for nocturia in adults (Protocol). <i>Cochrane Database Syst Rev.</i> 2020;CD013746. <span class="doi">DOI: 10.1002/14651858.CD013746</span>（研究計畫書；作者未能確認）</span></li>
+    <li><span class="ref-num">[3]</span><span>Mobley DF, Baum N. Etiology, evaluation, and management of nocturia in elderly men and women. <i>Postgrad Med.</i> 2014;126(2):147-153. <span class="doi">DOI: 10.3810/pgm.2014.03.2751</span>（作者、頁碼已更正）</span></li>
+    <li><span class="ref-num">[4]</span><span>Choi EY, Park JS, Kim YT, Park SY, Kim GH. The risk of hyponatremia with desmopressin use for nocturnal polyuria. <i>Am J Nephrol.</i> 2015;41(3):183-190. <span class="doi">DOI: 10.1159/000381562</span> ✔ 已查核（作者已更正）</span></li>
+    <li><span class="ref-num">[5]</span><span>Nakagawa H, Niu K, Hozawa A, et al. Impact of nocturia on bone fracture and mortality in older individuals: a Japanese longitudinal cohort study. <i>J Urol.</i> 2010;184(4):1413-1418. <span class="doi">DOI: 10.1016/j.juro.2010.05.093</span> ✔ 已查核</span></li>
+    <li><span class="ref-num">[6]</span><span>Kim HJ, Sun HY, Choi H, et al. Efficacy and safety of initial combination treatment of an alpha blocker with an anticholinergic medication in benign prostatic hyperplasia patients with lower urinary tract symptoms: updated meta-analysis. <i>PLoS One.</i> 2017;12(1):e0169248. <span class="doi">DOI: 10.1371/journal.pone.0169248</span> ✔ 已查核</span></li>
+    <li><span class="ref-num">[7]</span><span>Johnson TM 2nd, Markland AD, Goode PS, et al. Efficacy of adding behavioural treatment or antimuscarinic drug therapy to α-blocker therapy in men with nocturia. <i>BJU Int.</i> 2013;112(1):100-108. <span class="doi">DOI: 10.1111/j.1464-410X.2012.11736.x</span> ✔ 已查核（作者已更正）</span></li>
+    <li><span class="ref-num">[8]</span><span>Winge K, Fowler CJ. Bladder dysfunction in parkinsonism: mechanisms, prevalence, symptoms, and management. <i>Mov Disord.</i> 2006;21(6):737-745. <span class="doi">DOI: 10.1002/mds.20867</span>（&gt; 10 年）</span></li>
+    <li><span class="ref-num">[9]</span><span>Smith MD, Cullen A, Portlock GE, Drake MJ, Ben-Shlomo Y, Henderson EJ. Nocturnal polyuria is common in Parkinson's and is associated with orthostatic hypotension. <i>Clin Park Relat Disord.</i> 2025. <span class="doi">DOI: 10.1016/j.prdoa.2025.100334</span> ✔ 已查核（作者已更正；卷號未能確認）</span></li>
+    <li><span class="ref-num">[10]</span><span>Mehdi Z, Birns J, Bhalla A. Post-stroke urinary incontinence. <i>Int J Clin Pract.</i> 2013;67(11):1128-1137. <span class="doi">DOI: 10.1111/ijcp.12183</span></span></li>
+    <li><span class="ref-num">[11]</span><span>Averbeck MA, Altaweel W, Manu-Marin A, Madersbacher H. Management of LUTS in patients with dementia and associated disorders. <i>Neurourol Urodyn.</i> 2017;36(2):245-252. <span class="doi">DOI: 10.1002/nau.22928</span>（卷期已更正）</span></li>
+    <li><span class="ref-num">[12]</span><span>Lee SH, Cho ST, Na HR, Ko SB, Park MH. Urinary incontinence in patients with Alzheimer's disease: relationship between symptom status and urodynamic diagnoses. <i>Int J Urol.</i> 2014;21(7):683-687. <span class="doi">DOI: 10.1111/iju.12420</span> ✔ 已查核（作者、卷期已更正）</span></li>
+    <li><span class="ref-num">[13]</span><span>Welk B, Richardson K, Panicker JN. The cognitive effect of anticholinergics for patients with overactive bladder. <i>Nat Rev Urol.</i> 2021;18(11). <span class="doi">DOI: 10.1038/s41585-021-00504-x</span>（作者已更正；頁碼未能確認）</span></li>
+    <li><span class="ref-num">[14]</span><span>Welk B, McClure JA. The impact of anticholinergic use for overactive bladder on cognitive changes in adults with normal cognition, mild cognitive impairment, or dementia. <i>Eur Urol Open Sci.</i> 2022;45. <span class="doi">DOI: 10.1016/j.euros.2022.10.008</span> ✔ 已查核（作者已更正）</span></li>
+    <li><span class="ref-num">[15]</span><span>Wagg A, Staskin D, Engel E, Herschorn S, Kristy RM, Schermer CR. Efficacy, safety, and tolerability of mirabegron in patients aged ≥65 yr with overactive bladder wet: a phase IV, double-blind, randomised, placebo-controlled study (PILLAR). <i>Eur Urol.</i> 2020;77(2):211-220. <span class="doi">DOI: 10.1016/j.eururo.2019.10.002</span></span></li>
+  </ul>
+
+  <div class="ref-sub">本頁新增</div>
+  <ul class="ref-list">
+    <li><span class="ref-num">[16]</span><span>Everaert K, Hervé F, Bosch R, et al. International Continence Society consensus on the diagnosis and treatment of nocturia. <i>Neurourol Urodyn.</i> 2019;38:478-498. <span class="doi">DOI: 10.1002/nau.23939</span> ✔ 已查核</span></li>
+    <li><span class="ref-num">[17]</span><span>2023 American Geriatrics Society Beers Criteria® Update Expert Panel. American Geriatrics Society 2023 updated AGS Beers Criteria® for potentially inappropriate medication use in older adults. <i>J Am Geriatr Soc.</i> 2023. ✔ 已查核（desmopressin、α1 阻斷劑、抗膽鹼藥條目）</span></li>
+    <li><span class="ref-num">[18]</span><span>European Association of Urology. EAU Guidelines on the Management of Non-neurogenic Male LUTS: management of nocturia. uroweb.org（最新版）</span></li>
+    <li><span class="ref-num">[19]</span><span>Thomas LH, et al. Interventions for treating urinary incontinence after stroke in adults. <i>Cochrane Database Syst Rev.</i> 2019;(2):CD004462. <span class="doi">DOI: 10.1002/14651858.CD004462.pub4</span> ✔ 已查核</span></li>
+    <li><span class="ref-num">[20]</span><span>Ransmayr GN, et al. Lower urinary tract symptoms in dementia with Lewy bodies, Parkinson disease, and Alzheimer disease. <i>Neurology.</i> 2008 年 1 月刊出. ✔ 已查核（摘要數字）</span></li>
+    <li><span class="ref-num">[21]</span><span>Krzastek SC, Bruch WM, Robinson SP, Young HF, Klausner AP. Characterization of lower urinary tract symptoms in patients with idiopathic normal pressure hydrocephalus. <i>Neurourol Urodyn.</i> 2016 線上刊出. ✔ 已查核（摘要數字）</span></li>
+    <li><span class="ref-num">[22]</span><span>Zesiewicz TA, Evatt M, Vaughan CP, et al. Randomized, controlled pilot trial of solifenacin succinate for overactive bladder in Parkinson's disease. <i>Parkinsonism Relat Disord.</i> 2015. <span class="doi">DOI: 10.1016/j.parkreldis.2015.02.025</span> ✔ 已查核</span></li>
+    <li><span class="ref-num">[23]</span><span>Welk B, McArthur E. Increased risk of dementia among patients with overactive bladder treated with an anticholinergic medication compared to a beta-3 agonist: a population-based cohort study. <i>BJU Int.</i> 2020. <span class="doi">DOI: 10.1111/bju.15040</span> ✔ 已查核（整體 HR）</span></li>
+    <li><span class="ref-num">[24]</span><span>Sheyn D, Rhodes S, Mohamed Z, Hijaz A. β3-agonists vs anticholinergics and incident dementia in overactive bladder (Epic Cosmos cohort). <i>JAMA Netw Open.</i> 2026.（依 2026-11 新聞摘要查核；正式標題與卷期請回查原文）</span></li>
+  </ul>
+</section>
+
+<footer>
+  本頁依原始 AI 整理稿重新查核、修正並補充，查核日期 2026-12-18。數字與建議請配合最新指引與病人個別狀況判斷；標示「未能查核」者教學時請回查原文。<br>
+  <a href="index.html">← 回 N-Teaching 首頁</a>
+</footer>
+
+<script>
+/* 排尿日誌計算器：改切點只要改下面三個數字 */
+var NPI_OLD = 33, NPI_YOUNG = 20, POLY_MLKG = 40;
+function calcDiary(){
+  var wt = parseFloat(document.getElementById("c-wt").value);
+  var v24 = parseFloat(document.getElementById("c-24").value);
+  var noc = parseFloat(document.getElementById("c-noc").value);
+  var age = parseFloat(document.getElementById("c-age").value);
+  var out = document.getElementById("c-out");
+  if (!(wt > 0) || !(v24 > 0) || !(noc >= 0) || noc > v24) {
+    out.innerHTML = "<div>請輸入合理數值（夜間尿量不可大於 24 小時尿量）。</div>";
+    return;
+  }
+  var npi = noc / v24 * 100;
+  var mlkg = v24 / wt;
+  var cut = age >= 65 ? NPI_OLD : NPI_YOUNG;
+  var poly = mlkg > POLY_MLKG;
+  var np = !poly && npi > cut;
+  out.innerHTML =
+    '<div class="' + (np ? "hit" : "ok") + '"><b>NPi ' + npi.toFixed(1) + '%</b>切點 &gt; ' + cut + '%（' + (age >= 65 ? "65 歲以上" : "年輕成人") + '）</div>' +
+    '<div class="' + (poly ? "hit" : "ok") + '"><b>' + mlkg.toFixed(1) + ' mL/kg</b>24 小時尿量；&gt; ' + POLY_MLKG + ' 為全天多尿</div>' +
+    '<div><b>' + (poly ? "全天多尿" : (np ? "夜間多尿" : "未達多尿標準")) + '</b>' +
+    (poly ? "先找糖尿病、尿崩症、多飲" : (np ? "找水腫、心衰竭、睡眠呼吸中止、自主神經失調" : "看每次尿量與睡眠，考慮膀胱容量或睡眠問題")) + '</div>';
+}
+["c-wt","c-24","c-noc","c-age"].forEach(function(id){ document.getElementById(id).addEventListener("input", calcDiary); });
+calcDiary();
+
+/* 自我測驗：要新增題目，複製一個 {...} 區塊再修改文字即可 */
+var QUIZ = [
+  { q: "80 歲女性，3 天排尿日誌：24 小時尿量 1,800 mL、夜間尿量（含起床第一次）850 mL，體重 55 kg，每次尿量 250–300 mL。最可能的分型是？",
+    opts: ["全天多尿", "夜間多尿", "膀胱容量下降", "日誌正常，純屬睡眠問題"],
+    a: 1, why: "NPi = 850 ÷ 1,800 ≈ 47%，65 歲以上切點為 > 33%；24 小時尿量約 33 mL/kg，未達全天多尿（> 40 mL/kg）；每次尿量不小。應先找水腫、心衰竭、睡眠呼吸中止與晚間飲水。" },
+  { q: "72 歲男性攝護腺肥大，已用 tamsulosin 仍每晚起來 3 次。依 MOTIVE 次分析，下一步加哪一項在「夜尿次數」上效果較好？",
+    opts: ["加 oxybutynin", "加行為治療（骨盆底訓練、延遲排尿、急尿抑制）", "加第二種 α 阻斷劑", "直接安排攝護腺手術"],
+    a: 1, why: "基線 ≥ 2 次/夜者，行為治療每晚減少 1.26 次，oxybutynin 0.61 次（p = 0.008）。" },
+  { q: "68 歲巴金森氏症病人，夜尿 4 次，殘尿量 30 mL，臥立位收縮壓下降 30 mmHg。下列哪一項最該先做？",
+    opts: ["立刻開 oxybutynin", "做排尿日誌評估夜間多尿", "安排攝護腺手術", "增加 levodopa 劑量"],
+    a: 1, why: "巴金森氏症 62.6% 合併夜間多尿，嚴重夜間多尿與姿勢性低血壓高度相關（OR 4.9）。日誌能決定治療方向，夜間多尿用抗膽鹼藥效果有限。" },
+  { q: "78 歲阿茲海默症病人，開始 donepezil 後 2 個月出現急尿與尿失禁。最適當的思考是？",
+    opts: ["病情惡化，加 oxybutynin", "考慮膽鹼酯酶抑制劑引起，評估劑量與時間，避免直接加強抗膽鹼藥", "立刻停掉 donepezil 並改用 tolterodine", "放置長期導尿管"],
+    a: 1, why: "膽鹼酯酶抑制劑本身可誘發急尿；直接加強抗膽鹼藥形成處方瀑布，且有認知惡化個案報告。先檢視時序與劑量，若需藥物以行為治療、β3 促效劑或低腦穿透性藥物為先。" },
+  { q: "關於 desmopressin 用於 80 歲長者的夜間多尿，何者正確？",
+    opts: ["老人低血鈉風險與年輕人相同", "Beers 2023 建議避免；若泌尿科評估後仍使用，應低劑量並在第 3–7 天與 1 個月驗血鈉", "血鈉 128 mmol/L 仍可開始使用", "eGFR 40 不影響使用"],
+    a: 1, why: "單中心 172 人低血鈉 14%，年齡為獨立危險因子。ICS 2019 共識：血鈉 ≤ 130 不開始、< 130 停藥、eGFR < 50 不用。" }
+];
+var answered = 0, correct = 0;
+(function build(){
+  var box = document.getElementById("quiz-box");
+  QUIZ.forEach(function(item, qi){
+    var d = document.createElement("div"); d.className = "q";
+    var h = document.createElement("h4"); h.textContent = (qi+1) + ". " + item.q; d.appendChild(h);
+    item.opts.forEach(function(o, oi){
+      var b = document.createElement("button"); b.className = "opt"; b.type = "button"; b.textContent = o;
+      b.onclick = function(){
+        if (d.classList.contains("done")) return;
+        d.classList.add("done"); answered++;
+        var btns = d.querySelectorAll(".opt");
+        btns[item.a].classList.add("right");
+        if (oi === item.a) { correct++; } else { b.classList.add("wrong"); }
+        document.getElementById("score").textContent = "目前答對 " + correct + " / " + answered + "（共 " + QUIZ.length + " 題）";
+      };
+      d.appendChild(b);
+    });
+    var w = document.createElement("div"); w.className = "why"; w.textContent = "解析：" + item.why; d.appendChild(w);
+    box.appendChild(d);
+  });
+})();
+</script>
+</body>
+</html>
