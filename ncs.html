@@ -3,6 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="nt:category" content="electro">
+<meta name="nt:label" content="NCS / EMG">
+<meta name="nt:icon" content="⚡">
+<meta name="nt:title" content="神經傳導檢查判讀">
+<meta name="nt:summary" content="系統性學習 NCS / EMG 判讀：四步驟架構、傳導阻斷 vs 時間分散（EAN/PNS 2021）、GBS 亞型、解剖變異與技術假影、互動波形模擬器與 16 個臨床病例。">
+<meta name="nt:tags" content="NCS, EMG, 傳導阻斷, GBS">
+<meta name="nt:order" content="1">
+<meta name="nt:status" content="已上線 · 持續更新中">
+<meta name="nt:updated" content="2026-12-22">
 <title>NCS 神經傳導判讀教學｜AI輔助整理自用版</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -138,7 +147,7 @@ table.nv tr:hover td{background:rgba(255,255,255,.02)}
 .wave-box{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:14px}
 .wave-box h4{font-size:12px;color:var(--text3);margin-bottom:10px;font-weight:500}
 canvas.wv{width:100%;display:block;border-radius:4px}
-.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.metrics{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:14px}
 .met{background:var(--bg2);border:1px solid var(--border);border-radius:var(--rs);padding:12px 14px}
 .met .ml{font-size:11px;color:var(--text3);margin-bottom:3px}
 .met .mv{font-family:var(--mono);font-size:19px;font-weight:600;line-height:1}
@@ -243,6 +252,15 @@ footer a{color:var(--blue);text-decoration:none}
   .hero{padding:52px 1.25rem 40px}
   .section{padding:44px 1.25rem}
 }
+/* ── v2026-12: CB vs TD / pitfalls ── */
+.calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:16px}
+.calc-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:18px}
+.calc-card h4{font-size:13px;font-weight:700;margin-bottom:10px;color:var(--text)}
+.calc-card .kv{font-size:13px}
+.crit-list{font-size:13px;color:var(--text2);line-height:1.85;padding-left:1.2rem;margin-top:6px}
+.crit-list li{margin-bottom:2px}
+.interp2{margin-top:10px}
+td.cb{color:var(--blue)} td.td{color:var(--amber)}
 </style>
 </head>
 <body>
@@ -256,9 +274,11 @@ footer a{color:var(--blue);text-decoration:none}
     <div class="nav-links" id="nav-links">
       <a href="#steps" onclick="nc()">四步驟</a>
       <a href="#compare" onclick="nc()">軸突 vs 髓鞘</a>
+      <a href="#cbtd" onclick="nc()">CB vs TD</a>
       <a href="#normals" onclick="nc()">正常值</a>
       <a href="#simulator" onclick="nc()">波形模擬</a>
       <a href="#patterns" onclick="nc()">疾病型態</a>
+      <a href="#pitfalls" onclick="nc()">變異與假影</a>
       <a href="#nmj" onclick="nc()">神經肌肉接點</a>
       <a href="#quiz" onclick="nc()">練習題</a>
       <a href="#howto" onclick="nc()">建構中</a>
@@ -273,14 +293,14 @@ footer a{color:var(--blue);text-decoration:none}
 <section id="hero" class="hero">
   <div class="hero-badge">AI輔助自用 電生理教學資源</div>
   <h1 class="hero-title">神經傳導檢查<br><em>系統性判讀</em>完整指引</h1>
-  <p class="hero-sub">從肢溫確認到疾病診斷，以四步驟架構建立完整的 NCS 判讀邏輯。依據 AANEM 2024、Neurology Education 2025 及華盛頓大學周邊神經學資源編製。</p>
+  <p class="hero-sub">從肢溫確認到疾病診斷，以四步驟架構建立完整的 NCS 判讀邏輯。依據 AANEM 2024、EAN/PNS 2021 CIDP 準則、GBS 電生理分型文獻、Neurology Education 2025 及華盛頓大學周邊神經學資源編製。</p>
   <div class="hero-actions">
     <a href="#steps" class="btn btn-primary">開始學習 →</a>
     <a href="#quiz" class="btn btn-ghost">直接做練習題</a>
   </div>
   <div class="hero-stats">
     <div class="stat"><div class="stat-num">4</div><div class="stat-label">系統步驟</div></div>
-    <div class="stat"><div class="stat-num">14</div><div class="stat-label">臨床情境題</div></div>
+    <div class="stat"><div class="stat-num">16</div><div class="stat-label">臨床情境題</div></div>
     <div class="stat"><div class="stat-num">18</div><div class="stat-label">疾病型態</div></div>
     <div class="stat"><div class="stat-num">2024</div><div class="stat-label">最新 AANEM 標準</div></div>
   </div>
@@ -325,9 +345,9 @@ footer a{color:var(--blue);text-decoration:none}
           <div class="kv"><span class="kv-k">CMAP（運動）意義</span><span class="kv-v">運動軸突存活數</span></div>
           <div class="kv"><span class="kv-k">SNAP（感覺）意義</span><span class="kv-v">感覺軸突存活數</span></div>
           <div class="kv"><span class="kv-k">振幅 ↓↓</span><span class="kv-v"><span class="tag t-red">軸突喪失</span></span></div>
-          <div class="kv"><span class="kv-k">近端 &lt; 遠端 20%</span><span class="kv-v"><span class="tag t-blue">傳導阻斷</span></span></div>
-          <div class="kv"><span class="kv-k">CMAP 時程增寬 &gt;15%</span><span class="kv-v"><span class="tag t-blue">Temporal dispersion</span></span></div>
-          <div class="callout c-warn" style="margin-top:10px">⚠️ 傳導阻斷定義：近端 CMAP 振幅或面積比遠端低 &gt;20%，且波形時程延長 &gt;15% → 脫髓鞘特徵</div>
+          <div class="kv"><span class="kv-k">近端振幅比遠端 ↓ ≥ 30%</span><span class="kv-v"><span class="tag t-blue">傳導阻斷（CB）</span></span></div>
+          <div class="kv"><span class="kv-k">近端負相時程 ↑ &gt; 30%</span><span class="kv-v"><span class="tag t-amber">時間分散（TD）</span></span></div>
+          <div class="callout c-warn" style="margin-top:10px">⚠️ CB 與 TD 是<strong>兩個不同的指標</strong>：CB 看振幅下降，TD 看時程增寬。時程明顯增寬時，振幅下降可能只是相位抵消，不能直接當成 CB。詳見下方「CB vs TD」一節。</div>
         </div>
       </div>
     </div>
@@ -344,7 +364,8 @@ footer a{color:var(--blue);text-decoration:none}
           <div class="kv"><span class="kv-k">正中神經（下限 49 m/s）</span><span class="kv-v">脫髓鞘 &lt; 37 m/s</span></div>
           <div class="kv"><span class="kv-k">腓深神經（下限 40 m/s）</span><span class="kv-v">脫髓鞘 &lt; 30 m/s</span></div>
           <div class="kv"><span class="kv-k">軸突喪失時 NCV</span><span class="kv-v">輕降，仍 ≥ 75% 下限</span></div>
-          <div class="callout c-ok" style="margin-top:10px">✅ 口訣：NCV &lt; 75% 下限 → 脫髓鞘｜NCV 輕降 + 振幅↓ → 軸突喪失</div>
+          <div class="callout c-ok" style="margin-top:10px">✅ 口訣：NCV &lt; 75% 下限 → 脫髓鞘範圍｜NCV 輕降 + 振幅↓ → 軸突喪失</div>
+          <div class="callout c-info" style="margin-top:8px">💡 75% 是一般判讀的教學經驗值；<strong>診斷 CIDP</strong> 時請改用 EAN/PNS 2021：NCV 比下限慢 ≥ 30%（即 &lt; 70% 下限）。</div>
         </div>
       </div>
     </div>
@@ -362,6 +383,7 @@ footer a{color:var(--blue);text-decoration:none}
           <div class="kv"><span class="kv-k">F 波消失 / 明顯延長</span><span class="kv-v">近端脫髓鞘（GBS 早期）</span></div>
           <div class="kv"><span class="kv-k">H-reflex 延長或消失</span><span class="kv-v">S1 神經根或多發神經病</span></div>
           <div class="callout c-warn" style="margin-top:10px">⚠️ 軸突喪失時 DL 僅輕延長，不達 &gt;130% 上限的脫髓鞘閾值</div>
+          <div class="callout c-info" style="margin-top:8px">💡 CIDP（EAN/PNS 2021）的 DL 標準較嚴：比上限長 ≥ 50%（即 &gt; 150% 上限），且正中神經須排除腕隧道症候群。</div>
         </div>
       </div>
     </div>
@@ -403,6 +425,63 @@ footer a{color:var(--blue);text-decoration:none}
     </div>
   </div>
   <div class="callout c-warn" style="margin-top:16px">⚠️ <strong>混合型（Mixed）很常見！</strong>嚴重軸突喪失丟失快纖維，也會讓 NCV 輕度下降；判斷時以哪個異常更顯著為主，再整合 EMG 及病史。</div>
+</section>
+<hr class="div">
+
+<!-- SECTION 2b: CB vs TD (v2026-12) -->
+<section id="cbtd" class="section">
+  <div class="section-header">
+    <div class="eyebrow">Key Concept · EAN/PNS 2021</div>
+    <h2 class="section-title">傳導阻斷 <span>vs</span> 時間分散</h2>
+    <p class="section-desc">近端刺激的 CMAP 變小，可能是真的傳導阻斷（CB），也可能是波形變寬造成的相位抵消（TD），還可能只是技術誤差。三者要分開判斷。</p>
+  </div>
+  <div class="nv-table-wrap">
+  <table class="nv">
+    <thead><tr><th>項目</th><th>傳導阻斷（Conduction Block, CB）</th><th>異常時間分散（Temporal Dispersion, TD）</th></tr></thead>
+    <tbody>
+      <tr><td>EAN/PNS 2021 定義</td><td class="cb">近端相對遠端<strong>負相峰 CMAP 振幅下降 ≥ 30%</strong></td><td class="td">近端相對遠端<strong>負相峰 CMAP 時程增加 &gt; 30%</strong></td></tr>
+      <tr><td>前提／例外</td><td>遠端負相峰振幅需 ≥ 正常下限 20%；<strong>脛神經不採用</strong>（正常人膝窩刺激振幅本來就常明顯較低）</td><td>脛神經需時程增加 <strong>≥ 100%</strong> 才算</td></tr>
+      <tr><td>時程條件</td><td>2021 CIDP 標準<strong>未另訂時程上限</strong>，CB 與 TD 各自計分。MMN 準則（EFNS/PNS 2010）判定「明確 CB」則要求時程增加 ≤ 30%</td><td>—</td></tr>
+      <tr><td>振幅下降的機轉</td><td>部分軸突的動作電位無法通過局部病灶</td><td>快慢纖維抵達時間錯開，正負相互相抵消（phase cancellation）</td></tr>
+      <tr><td>常見於</td><td>CIDP、MMN、AIDP；AMAN 的可逆性傳導衰竭也可呈 CB 樣變化</td><td>後天性、非均勻脫髓鞘（CIDP、AIDP）；均勻性的 CMT1 通常不明顯</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="calc-grid">
+    <div class="calc-card">
+      <h4>🧮 計算例 A：符合 CB</h4>
+      <div class="kv"><span class="kv-k">遠端（腕）</span><span class="kv-v">6.0 mV／時程 5.0 ms</span></div>
+      <div class="kv"><span class="kv-k">近端（肘）</span><span class="kv-v">3.6 mV／時程 5.6 ms</span></div>
+      <div class="kv"><span class="kv-k">振幅下降</span><span class="kv-v"><span class="tag t-blue">40%</span></span></div>
+      <div class="kv"><span class="kv-k">時程增加</span><span class="kv-v"><span class="tag t-teal">12%</span></span></div>
+      <div class="callout c-ok">✅ 振幅下降 ≥ 30%，時程幾乎未增寬 → 振幅下降可歸因於 CB</div>
+    </div>
+    <div class="calc-card">
+      <h4>🧮 計算例 B：TD 為主</h4>
+      <div class="kv"><span class="kv-k">遠端（腕）</span><span class="kv-v">6.0 mV／時程 5.0 ms</span></div>
+      <div class="kv"><span class="kv-k">近端（肘）</span><span class="kv-v">3.6 mV／時程 7.5 ms</span></div>
+      <div class="kv"><span class="kv-k">振幅下降</span><span class="kv-v"><span class="tag t-blue">40%</span></span></div>
+      <div class="kv"><span class="kv-k">時程增加</span><span class="kv-v"><span class="tag t-amber">50%</span></span></div>
+      <div class="callout c-warn">⚠️ 符合異常 TD；振幅下降至少有一部分來自相位抵消，<strong>不能單憑振幅就寫「CB」</strong></div>
+    </div>
+  </div>
+
+  <div class="callout c-warn" style="margin-top:16px">⚠️ <strong>相位抵消有多大？</strong>電腦模擬研究顯示，單純的異常時間分散就可以讓 CMAP <strong>面積</strong>下降達 50%，振幅下降可能更多（Rhee 1990）。因此振幅下降合併明顯增寬時，要一起看<strong>面積</strong>（受相位抵消影響較小）與<strong>時程</strong>，並以臨床與其他神經的發現整體判斷。</div>
+  <div class="callout c-red">🚫 <strong>先排除假性 CB：</strong>近端刺激不足、Martin-Gruber 吻合、脛神經近端刺激、刺激段過長、遠端振幅太低（&lt; 正常下限 20%）都會讓近端看起來「變小」。請見下方 <a href="#pitfalls" style="color:inherit">解剖變異與技術假影</a>。</div>
+  <div class="callout c-info">
+    💡 <strong>EAN/PNS 2021 典型 CIDP 的運動傳導標準（強烈支持脫髓鞘，任一項）：</strong>
+    <ul class="crit-list">
+      <li>DL 比上限長 ≥ 50%（兩條神經；正中神經排除腕隧道症候群）</li>
+      <li>NCV 比下限慢 ≥ 30%（兩條神經）</li>
+      <li>F 波潛時比上限長 ≥ 20%（遠端 CMAP &lt; 下限 80% 時需 ≥ 50%）（兩條神經）</li>
+      <li>F 波消失（兩條神經，且遠端 CMAP ≥ 下限 20%）＋ 另一條神經有其他脫髓鞘參數</li>
+      <li>運動 CB（如上表）於兩條神經，或一條神經 ＋ 另一條神經有其他脫髓鞘參數</li>
+      <li>異常 TD（如上表）於兩條神經</li>
+      <li>遠端 CMAP 時程延長於一條神經 ＋ 另一條神經有其他脫髓鞘參數</li>
+    </ul>
+    <div style="margin-top:6px">判定：上述標準符合於 <strong>≥ 2 條運動神經 → CIDP</strong>；僅 1 條 → <strong>possible CIDP</strong>。典型 CIDP 另需 <strong>≥ 2 條感覺神經</strong>傳導異常。</div>
+  </div>
 </section>
 <hr class="div">
 
@@ -473,7 +552,7 @@ footer a{color:var(--blue);text-decoration:none}
   <div class="section-header">
     <div class="eyebrow">Interactive Tool</div>
     <h2 class="section-title">CMAP 波形<span>互動模擬器</span></h2>
-    <p class="section-desc">選擇預設情境，或手動調整振幅、NCV、遠端潛時、近遠端比，即時觀察波形變化與自動判讀結果。</p>
+    <p class="section-desc">選擇預設情境，或手動調整振幅、NCV、遠端潛時、近遠端振幅比與近端時程增加，即時觀察波形變化，並練習分辨傳導阻斷與時間分散。</p>
   </div>
   <div class="sim-top">
     <div class="sim-card">
@@ -483,6 +562,7 @@ footer a{color:var(--blue);text-decoration:none}
         <button class="pbtn" id="pb-axonal" onclick="sm('axonal')">軸突喪失</button>
         <button class="pbtn" id="pb-demyel" onclick="sm('demyel')">脫髓鞘</button>
         <button class="pbtn" id="pb-block" onclick="sm('block')">傳導阻斷</button>
+        <button class="pbtn" id="pb-td" onclick="sm('td')">時間分散</button>
         <button class="pbtn" id="pb-mixed" onclick="sm('mixed')">混合型</button>
       </div>
     </div>
@@ -492,6 +572,7 @@ footer a{color:var(--blue);text-decoration:none}
       <div class="sl-row"><label>NCV</label><input type="range" id="sn" min="20" max="65" value="56" oninput="su()"><span class="sl-val" id="ln">56 m/s</span></div>
       <div class="sl-row"><label>遠端潛時</label><input type="range" id="sd" min="28" max="130" value="40" oninput="su()"><span class="sl-val" id="ld">4.0 ms</span></div>
       <div class="sl-row"><label>近/遠振幅比</label><input type="range" id="sp" min="35" max="100" value="90" oninput="su()"><span class="sl-val" id="lp">90%</span></div>
+      <div class="sl-row"><label>近端時程增加</label><input type="range" id="sdur" min="0" max="100" value="5" oninput="su()"><span class="sl-val" id="lt">5%</span></div>
     </div>
   </div>
   <div class="wave-row">
@@ -503,8 +584,11 @@ footer a{color:var(--blue);text-decoration:none}
     <div class="met"><div class="ml">NCV</div><div class="mv" id="mn">56 m/s</div></div>
     <div class="met"><div class="ml">遠端潛時</div><div class="mv" id="md">4.0 ms</div></div>
     <div class="met"><div class="ml">近/遠振幅比</div><div class="mv" id="mp">90%</div></div>
+    <div class="met"><div class="ml">近端時程增加</div><div class="mv" id="mt">5%</div></div>
   </div>
   <div class="interp" id="si"></div>
+  <div class="interp interp2" id="si2"></div>
+  <div class="callout c-info" style="margin-top:10px">💡 模擬器以正中神經、腕至肘 200 mm 為例：近端潛時 = DL + 距離 ÷ NCV。CB／TD 判讀依 EAN/PNS 2021 運動 CB（振幅 ↓ ≥ 30%）與 TD（時程 ↑ &gt; 30%）。</div>
 </section>
 <hr class="div">
 
@@ -530,11 +614,23 @@ footer a{color:var(--blue);text-decoration:none}
     <div class="pat-card" style="--acc:var(--blue)">
       <h3><span class="tag t-blue" style="margin-right:8px">脫髓鞘型</span>GBS（AIDP）</h3>
       <ul>
-        <li>急性發病（&lt;4 週）、對稱性上升性無力、反射消失</li>
-        <li>早期關鍵：<span class="hl">F 波消失或延長</span>（近端脫髓鞘），H-reflex 消失</li>
-        <li>多條神經 NCV ↓↓、DL ↑↑、可見傳導阻斷與 temporal dispersion</li>
-        <li>⚠️ 發病 1–2 週 NCS 可近乎正常，F 波異常是唯一早期線索！</li>
-        <li>CSF：蛋白↑、細胞數正常（蛋白細胞分離）</li>
+        <li>急性發病（&lt;4 週達高峰）、對稱性無力、反射消失</li>
+        <li>早期（約 2 週內）常見：<span class="hl">F 波消失或延長、H-reflex 消失、遠端 CMAP 時程延長、DL 延長</span>；部分病人第一次檢查僅輕微異常，甚至正常</li>
+        <li><span class="hl">腓腸神經保留（sural sparing）</span>：正中／尺神經 SNAP 下降或消失，而腓腸 SNAP 相對正常——與長度依賴型神經病（腓腸最先受損）相反，是 AIDP 的支持線索</li>
+        <li>多條神經 NCV ↓↓、DL ↑↑，可見傳導阻斷與 temporal dispersion</li>
+        <li>⚠️ 第一次檢查不足以分型時，於 3–8 週複查</li>
+        <li>CSF：蛋白↑、細胞數正常（蛋白細胞分離）；第一週蛋白可仍正常</li>
+      </ul>
+    </div>
+
+    <div class="pat-card" style="--acc:var(--amber)">
+      <h3><span class="tag t-amber" style="margin-right:8px">軸突型</span>GBS 軸突亞型（AMAN／AMSAN）</h3>
+      <ul>
+        <li>東亞（中國、日本）與南亞的比例明顯高於歐美；常與空腸彎曲菌感染、抗 GM1／GD1a 抗體相關。<span class="hl">判讀急性 GBS 時不可只找脫髓鞘變化</span></li>
+        <li><span class="hl">AMAN（純運動）</span>：遠端 CMAP 振幅 ↓ 為主，<span class="hl">SNAP 正常</span>，NCV／DL 正常或僅輕度變化</li>
+        <li><span class="hl">AMSAN（運動＋感覺）</span>：CMAP 與 SNAP 都明顯 ↓（此時腓腸神經也受影響，沒有 sural sparing）</li>
+        <li><span class="hl">可逆性傳導衰竭（RCF）</span>：抗體作用於蘭氏結，造成遠端 CMAP 偏低（像軸突喪失）或節段性傳導阻斷（像 AIDP），但<span class="hl">不伴時間分散</span>，並在數週內快速恢復，不經過脫髓鞘—再髓鞘的緩慢過程</li>
+        <li>⚠️ 單次檢查可能把 RCF 誤判為 AIDP，或誤判為嚴重軸突喪失而低估預後 → <span class="hl">3–8 週複查</span>最能正確分型</li>
       </ul>
     </div>
 
@@ -552,7 +648,8 @@ footer a{color:var(--blue);text-decoration:none}
       <h3><span class="tag t-amber" style="margin-right:8px">局部卡壓</span>尺神經肘管症候群</h3>
       <ul>
         <li>過肘段 NCV &lt;50 m/s，或比前臂段慢 &gt;10 m/s</li>
-        <li><span class="hl">肘上→肘下振幅下降 &gt;20%</span>（傳導阻斷）</li>
+        <li><span class="hl">肘下→肘上振幅下降 &gt;20%</span>（跨肘段傳導阻斷）</li>
+        <li>⚠️ 若振幅下降發生在<span class="hl">腕→肘下（前臂段）</span>而非跨肘段，先想 Martin-Gruber 吻合</li>
         <li>尺神經感覺（小指）SNAP ↓ 或消失</li>
         <li>Guyon 管鑑別：腕部 DL 延長，前臂段 NCV 正常</li>
       </ul>
@@ -564,7 +661,7 @@ footer a{color:var(--blue);text-decoration:none}
         <li>病程 &gt;8 週（區別 GBS）；對 IVIG / 類固醇有反應</li>
         <li>多條神經 NCV ↓↓、DL ↑↑、F 波明顯延長；常見傳導阻斷</li>
         <li>CMT1 鑑別：遺傳性、對稱均勻、<span class="hl">無傳導阻斷</span></li>
-        <li>EAN/PNS 2023 診斷標準：需至少 1 條神經符合脫髓鞘電生理標準</li>
+        <li>EAN/PNS 2021 準則：脫髓鞘運動傳導標準符合於 <span class="hl">≥ 2 條神經 → CIDP</span>；僅 1 條 → possible CIDP；典型 CIDP 另需 ≥ 2 條感覺神經異常（詳見「CB vs TD」一節）</li>
       </ul>
     </div>
 
@@ -694,6 +791,53 @@ footer a{color:var(--blue);text-decoration:none}
 </section>
 <hr class="div">
 
+<!-- SECTION 5b: ANATOMICAL VARIANTS & TECHNICAL PITFALLS (v2026-12) -->
+<section id="pitfalls" class="section">
+  <div class="section-header">
+    <div class="eyebrow">Pitfalls</div>
+    <h2 class="section-title">解剖變異<span>與技術假影</span></h2>
+    <p class="section-desc">看到「近端比遠端小」或「遠端比近端小」時，先排除變異與技術誤差，再下傳導阻斷的診斷。</p>
+  </div>
+  <div class="pat-grid">
+
+    <div class="pat-card" style="--acc:var(--red)">
+      <h3><span class="tag t-red" style="margin-right:8px">上肢變異</span>Martin-Gruber 吻合（MGA）</h3>
+      <ul>
+        <li>前臂中，部分運動纖維由正中神經（常為前骨間神經分支）越到尺神經，多支配 FDI、ADM 或拇內收肌；文獻盛行率約 15–30%</li>
+        <li><span class="hl">尺神經假性 CB</span>：腕部刺激 CMAP 大於肘下，而肘下與肘上相近 → 振幅下降在<span class="hl">前臂段</span>，不是跨肘段，因此不符合肘管症候群</li>
+        <li><span class="hl">正中神經「反轉」</span>：肘部刺激的 APB 記錄 CMAP 反而大於腕部，且常有起始正向偏折（同時記錄到尺神經支配的魚際肌）</li>
+        <li>合併腕隧道症候群時，前臂段 NCV 可被算得假性過快</li>
+        <li>驗證：在肘部刺激正中神經、記錄 ADM／FDI，可誘發出 CMAP</li>
+      </ul>
+    </div>
+
+    <div class="pat-card" style="--acc:var(--amber)">
+      <h3><span class="tag t-amber" style="margin-right:8px">下肢變異</span>副腓深神經（Accessory Deep Peroneal）</h3>
+      <ul>
+        <li>由腓淺神經分出，繞過<span class="hl">外踝後方</span>支配 EDB 外側部分；約兩成人有此變異</li>
+        <li>表現：腓深神經記錄 EDB 時，<span class="hl">腓骨頭刺激的 CMAP 大於踝部</span>，像是「反向阻斷」</li>
+        <li>驗證：在外踝後方刺激可誘發 EDB 的 CMAP，且「踝部 ＋ 外踝後方」約等於腓骨頭刺激的振幅</li>
+      </ul>
+    </div>
+
+    <div class="pat-card" style="--acc:var(--blue)">
+      <h3><span class="tag t-blue" style="margin-right:8px">技術</span>常見技術假影</h3>
+      <ul>
+        <li><span class="hl">刺激不足</span>：近端或深部刺激（Erb's point、膝窩、肥胖）最常見 → 假性振幅下降、誤判 CB。確認超強刺激：電流再增加約 20–25%，振幅不再上升</li>
+        <li><span class="hl">刺激電流擴散（co-stimulation）</span>：過強刺激帶動鄰近神經（如腕部正中帶到尺）→ 振幅假性變大，起點出現正向偏折</li>
+        <li>起始正向偏折也常見於<span class="hl">記錄電極未放在運動點</span>，此時起始潛時不可靠</li>
+        <li>過強刺激使去極化點往遠端移 → 潛時假性縮短</li>
+        <li>陰陽極放反 → 潛時延長、振幅可能下降</li>
+        <li><span class="hl">量距誤差</span>：尺神經跨肘段需屈肘約 70–90° 量測，伸肘量測會讓跨肘 NCV 假性變慢</li>
+        <li><span class="hl">脛神經</span>：正常人膝窩刺激振幅本來就常明顯低於踝部，因此 EAN/PNS 2021 的 CB 標準不用脛神經</li>
+        <li>肢溫不足：見 STEP 01</li>
+      </ul>
+    </div>
+
+  </div>
+  <div class="callout c-info" style="margin-top:16px">💡 <strong>判讀順序：</strong>振幅變化在「哪一段」？ → 是否超強刺激？ → 是否符合已知解剖變異？ → 時程有沒有增寬（TD）？ → 最後才寫「傳導阻斷」。</div>
+</section>
+<hr class="div">
 <!-- SECTION NMJ: NEUROMUSCULAR JUNCTION & SPECIAL STUDIES -->
 <section id="nmj" class="section">
   <div class="section-header">
@@ -791,7 +935,7 @@ footer a{color:var(--blue);text-decoration:none}
   <div class="section-header">
     <div class="eyebrow">Self Assessment</div>
     <h2 class="section-title">臨床情境<span>判讀練習</span></h2>
-    <p class="section-desc">十四道真實情境案例（含進階疾病、合併症及神經肌肉接點疾病），測驗你的 NCS 判讀能力，作答後顯示詳細解析。</p>
+    <p class="section-desc">十六道真實情境案例（含進階疾病、合併症及神經肌肉接點疾病），測驗你的 NCS 判讀能力，作答後顯示詳細解析。</p>
   </div>
   <div class="qprog-bg"><div class="qprog-fill" id="qpf" style="width:0%"></div></div>
   <div id="qa"></div>
@@ -826,7 +970,10 @@ footer a{color:var(--blue);text-decoration:none}
     <p>AANEM Normative Data Task Force (NDTF) 2016/2024</p>
     <p>Zelikovich et al. <em>Neurology Education</em> 2025 (PMC12618188)</p>
     <p>Bromberg MB. UW Neurology EMG Resources / Peripheral Neuropathies</p>
-    <p>EAN/PNS CIDP Diagnostic Guidelines 2023</p>
+    <p>Van den Bergh PYK, et al. EAN/PNS guideline on CIDP, second revision. <em>Eur J Neurol</em> 2021;28:3556–3583; <em>J Peripher Nerv Syst</em> 2021;26:242–268</p>
+    <p>Joint Task Force of the EFNS and the PNS. Guideline on multifocal motor neuropathy, first revision. <em>J Peripher Nerv Syst</em> 2010;15:295–301</p>
+    <p>Rhee EK, England JD, Sumner AJ. Computer simulation of conduction block: actual block versus interphase cancellation. <em>Ann Neurol</em> 1990;28:146–156</p>
+    <p>Uncini A, Kuwabara S. The electrodiagnosis of Guillain-Barré syndrome subtypes: where do we stand? <em>Clin Neurophysiol</em> 2018;129:2586–2593</p>
     <p>Preston DC, Shapiro BE. <em>Electromyography and Neuromuscular Disorders</em>. 4th Ed. 2021</p>
   </div>
   <p style="color:var(--text3)">本資料僅供教學參考，臨床判斷以各機構正常值及主治醫師意見為準</p>
@@ -866,13 +1013,14 @@ function snv(t,btn){
   ['mo','se','la'].forEach(k=>document.getElementById('nv-'+k).classList.toggle('on',k===t));
 }
 
-/* SIMULATOR */
+/* SIMULATOR (v2026-12: duration slider, CB vs TD, proximal latency from NCV, amplitude label fix) */
 const MODES={
-  normal:{a:100,n:56,d:40,p:90},
-  axonal:{a:28,n:52,d:44,p:88},
-  demyel:{a:82,n:31,d:82,p:76},
-  block:{a:82,n:52,d:42,p:38},
-  mixed:{a:32,n:37,d:67,p:65}
+  normal:{a:100,n:56,d:40,p:90,t:5},
+  axonal:{a:28,n:52,d:44,p:88,t:8},
+  demyel:{a:82,n:31,d:82,p:76,t:20},
+  block:{a:82,n:52,d:42,p:50,t:8},
+  td:{a:75,n:33,d:70,p:60,t:60},
+  mixed:{a:32,n:37,d:67,p:65,t:25}
 };
 function sm(m){
   document.querySelectorAll('.pbtn').forEach(b=>b.classList.remove('on'));
@@ -882,59 +1030,53 @@ function sm(m){
   document.getElementById('sn').value=v.n;
   document.getElementById('sd').value=v.d;
   document.getElementById('sp').value=v.p;
+  document.getElementById('sdur').value=v.t;
   su();
 }
 function su(){
-  const a=+document.getElementById('sa').value;
-  const n=+document.getElementById('sn').value;
-  const d=+document.getElementById('sd').value;
-  const p=+document.getElementById('sp').value;
+  const $=id=>document.getElementById(id);
+  const a=+$('sa').value,n=+$('sn').value,d=+$('sd').value,p=+$('sp').value,t=+$('sdur').value;
   const aMv=(a/10).toFixed(1),dMs=(d/10).toFixed(1);
-  document.getElementById('la').textContent=aMv+' mV';
-  document.getElementById('ln').textContent=n+' m/s';
-  document.getElementById('ld').textContent=dMs+' ms';
-  document.getElementById('lp').textContent=p+'%';
-  document.getElementById('ma').textContent=aMv+' mV';
-  document.getElementById('mn').textContent=n+' m/s';
-  document.getElementById('md').textContent=dMs+' ms';
-  document.getElementById('mp').textContent=p+'%';
+  $('la').textContent=aMv+' mV';$('ln').textContent=n+' m/s';$('ld').textContent=dMs+' ms';$('lp').textContent=p+'%';$('lt').textContent=t+'%';
+  $('ma').textContent=aMv+' mV';$('mn').textContent=n+' m/s';$('md').textContent=dMs+' ms';$('mp').textContent=p+'%';$('mt').textContent=t+'%';
   const AMP_MIN=5,NCV_MIN=49,DL_MAX=4.4;
   const ncv75=NCV_MIN*0.75,dl130=DL_MAX*1.3;
   const ampOk=a/10>=AMP_MIN,ncvOk=n>=NCV_MIN,dlOk=+dMs<=DL_MAX;
   const isDm=n<ncv75||+dMs>dl130;
   const isAx=a/10<AMP_MIN&&n>=ncv75&&+dMs<=dl130;
-  const isBk=p<80&&!isDm;
   const isMx=a/10<AMP_MIN&&isDm;
-  document.getElementById('ma').className='mv '+(a/10>=AMP_MIN?'mv-ok':'mv-bad');
-  document.getElementById('mn').className='mv '+(n>=NCV_MIN?'mv-ok':n>=ncv75?'mv-warn':'mv-bad');
-  document.getElementById('md').className='mv '+(dlOk?'mv-ok':+dMs>dl130?'mv-bad':'mv-warn');
-  document.getElementById('mp').className='mv '+(p>=80?'mv-ok':p<60?'mv-bad':'mv-warn');
-  let badge='',txt='';
-  const T=(t,c)=>`<span class="tag ${c}" style="margin-right:8px">${t}</span>`;
-  if(ampOk&&ncvOk&&dlOk&&p>=80){
-    badge=T('正常','t-teal');
-    txt='所有參數均在正常範圍。NCS 無異常發現。';
-  } else if(isMx){
-    badge=T('混合型','t-amber');
-    txt='<strong>混合型（軸突 + 脫髓鞘）：</strong>振幅明顯下降（軸突喪失），同時 NCV 或 DL 達脫髓鞘閾值。常見於嚴重 CIDP 合併繼發軸突喪失，或長病程多發神經病。';
-  } else if(isBk){
-    badge=T('傳導阻斷','t-blue');
-    txt='<strong>傳導阻斷（Conduction Block）：</strong>近端 / 遠端振幅比 &lt;80%，但 NCV 無明顯下降。提示阻斷位置以上傳導中斷，是後天性脫髓鞘（如 GBS、CIDP、多灶性運動神經病 MMN）的重要特徵。';
-  } else if(isDm){
-    badge=T('脫髓鞘型','t-blue');
-    txt=`<strong>脫髓鞘型（Demyelinating）：</strong>NCV &lt;${ncv75.toFixed(0)} m/s（正常下限 75%）或 DL &gt;${dl130.toFixed(1)} ms（正常上限 130%）。振幅相對保留（純脫髓鞘尚未繼發軸突喪失）。常見：GBS、CIDP、腕隧道症候群、CMT1。`;
-  } else if(isAx){
-    badge=T('軸突喪失型','t-red');
-    txt='<strong>軸突喪失型（Axonal Loss）：</strong>CMAP 振幅明顯下降，NCV 僅輕微降低（丟失最快纖維），DL 輕延長但未達脫髓鞘閾值。EMG 應可見纖維顫動（去神經支配）。常見：糖尿病、化療毒性、尿毒症神經病變。';
-  } else {
-    badge=T('輕微異常','t-amber');
-    txt='部分參數輕微超出正常範圍，需結合臨床症狀、詳細 EMG 及病史綜合判讀。';
-  }
-  document.getElementById('si').innerHTML=badge+txt;
-  dw('wd',a,d,isDm,1);
-  dw('wp',a*p/100,d+8,isDm,p/100);
+  const drop=100-p;
+  const distalTooLow=a/10<AMP_MIN*0.2;
+  const isTD=t>30;
+  const isCB=drop>=30&&!distalTooLow;
+  $('ma').className='mv '+(ampOk?'mv-ok':'mv-bad');
+  $('mn').className='mv '+(ncvOk?'mv-ok':n>=ncv75?'mv-warn':'mv-bad');
+  $('md').className='mv '+(dlOk?'mv-ok':+dMs>dl130?'mv-bad':'mv-warn');
+  $('mp').className='mv '+(drop<20?'mv-ok':drop<30?'mv-warn':'mv-bad');
+  $('mt').className='mv '+(t<=15?'mv-ok':t<=30?'mv-warn':'mv-bad');
+  const T=(x,c)=>`<span class="tag ${c}" style="margin-right:8px">${x}</span>`;
+  /* 1) 遠端參數：病變性質 */
+  let b1='',t1='';
+  if(isMx){b1=T('混合型','t-amber');t1='<strong>混合型（軸突 + 脫髓鞘）：</strong>振幅明顯下降（軸突喪失），同時 NCV 或 DL 達脫髓鞘範圍。常見於嚴重 CIDP 合併繼發軸突喪失，或長病程多發神經病。';}
+  else if(isDm){b1=T('脫髓鞘型','t-blue');t1=`<strong>脫髓鞘型（Demyelinating）：</strong>NCV &lt;${ncv75.toFixed(0)} m/s（正常下限 75%）或 DL &gt;${dl130.toFixed(1)} ms（正常上限 130%）。振幅相對保留。常見：GBS、CIDP、腕隧道症候群、CMT1。（診斷 CIDP 時改用 EAN/PNS 2021 的 30%／50% 標準）`;}
+  else if(isAx){b1=T('軸突喪失型','t-red');t1='<strong>軸突喪失型（Axonal Loss）：</strong>CMAP 振幅明顯下降，NCV 僅輕降（丟失最快纖維），DL 未達脫髓鞘範圍。EMG 應可見纖維顫動。常見：糖尿病、化療毒性、尿毒症神經病變。⚠️ 急性病程時也要想到 AMAN 的可逆性傳導衰竭。';}
+  else if(ampOk&&ncvOk&&dlOk){b1=T('遠端參數正常','t-teal');t1='振幅、NCV、DL 皆在正常範圍。';}
+  else {b1=T('輕微異常','t-amber');t1='部分參數輕微超出正常範圍，需結合臨床、EMG 及病史綜合判讀。';}
+  $('si').innerHTML=b1+t1;
+  /* 2) 近端 vs 遠端：CB / TD */
+  let b2='',t2='';
+  if(distalTooLow&&drop>=30){b2=T('無法判讀 CB','t-amber');t2='遠端振幅 &lt; 正常下限 20%（1.0 mV），近遠端比值不可靠，EAN/PNS 2021 不據此判定 CB。';}
+  else if(isCB&&isTD){b2=T('TD（± CB）','t-amber');t2=`<strong>振幅下降 ${drop}%，但時程增加 ${t}%（&gt;30%）：</strong>符合異常時間分散。振幅下降至少有一部分來自相位抵消，<strong>不能單憑振幅判定 CB</strong>；請同時看面積，EAN/PNS 2021 中 CB 與 TD 各自計分。`;}
+  else if(isCB){b2=T('傳導阻斷','t-blue');t2=`<strong>傳導阻斷（CB）：</strong>近端振幅下降 ${drop}%（≥ 30%），時程僅增加 ${t}%。符合 EAN/PNS 2021 運動 CB 的振幅條件（脛神經除外）。先排除刺激不足與 Martin-Gruber 吻合，再考慮 CIDP、MMN、AIDP，或 AMAN 的可逆性傳導衰竭。`;}
+  else if(isTD){b2=T('時間分散','t-amber');t2=`<strong>異常時間分散（TD）：</strong>時程增加 ${t}%（&gt; 30%），振幅下降 ${drop}%。提示纖維間脫髓鞘程度不一，屬後天性脫髓鞘特徵。`;}
+  else if(drop>=20){b2=T('臨界','t-amber');t2=`振幅下降 ${drop}%（20–29%），未達 EAN/PNS 2021 的 30% 門檻。可能為正常變異、刺激不足或輕度阻斷，建議確認超強刺激後重測。`;}
+  else {b2=T('近遠端一致','t-teal');t2=`振幅下降 ${drop}%、時程增加 ${t}%，在可接受範圍內。`;}
+  $('si2').innerHTML=b2+t2;
+  const proxLat=d+2000/n; /* 0.1 ms 單位：DL + 200 mm / NCV */
+  dw('wd',a,d,isDm,1,false,'DL');
+  dw('wp',a*p/100,proxLat,isDm,1+t/100,isTD,'潛時');
 }
-function dw(id,amp,dl,disp,r){
+function dw(id,amp,dl,disp,wf,tdLabel,latName){
   const cv=document.getElementById(id);
   const W=cv.offsetWidth||500;
   cv.width=W*2;cv.height=200;
@@ -946,14 +1088,15 @@ function dw(id,amp,dl,disp,r){
   ctx.strokeStyle='rgba(255,255,255,.07)';ctx.lineWidth=0.5;ctx.setLineDash([3,3]);
   ctx.beginPath();ctx.moveTo(0,by);ctx.lineTo(w,by);ctx.stroke();
   ctx.setLineDash([]);
-  const sx=16,px=sx+dl*3.2;
-  const pa=Math.min((amp/100)*80,74);
-  const pw=disp?pa*0.6+26:pa*0.35+14;
+  const k=Math.max(1,(w-130)/240);
+  const sx=16,px=sx+dl*k;
+  const pa=Math.min((amp/100)*62,58);
+  const pw=(disp?pa*0.6+26:pa*0.35+14)*wf;
   const ex=px+pw*1.8;
   ctx.strokeStyle='#58a6ff';ctx.lineWidth=1.8;ctx.beginPath();
   ctx.moveTo(sx,by);ctx.lineTo(px-pw*0.25,by);
   ctx.quadraticCurveTo(px-pw*0.06,by,px,by-pa);
-  if(disp){
+  if(disp||wf>1.3){
     ctx.quadraticCurveTo(px+pw*0.45,by-pa*0.15,px+pw,by+pa*0.17);
     ctx.quadraticCurveTo(px+pw*1.35,by+pa*0.25,ex,by);
   } else {
@@ -962,17 +1105,16 @@ function dw(id,amp,dl,disp,r){
   }
   ctx.lineTo(w-6,by);ctx.stroke();
   ctx.fillStyle='rgba(139,148,158,.85)';ctx.font='11px monospace';
-  const dispAmp=(amp/10*r);
-  ctx.fillText(dispAmp.toFixed(1)+' mV',px+2,by-pa-6);
-  if(disp){
-    ctx.fillStyle='rgba(227,179,65,.7)';
-    ctx.fillText('temporal dispersion',px+pw+4,by-6);
+  ctx.fillText((amp/10).toFixed(1)+' mV',px+2,by-pa-6);
+  if(tdLabel){
+    ctx.fillStyle='rgba(227,179,65,.8)';
+    ctx.fillText('temporal dispersion',Math.min(px+pw+4,w-130),by-6);
   }
   ctx.strokeStyle='rgba(255,255,255,.18)';ctx.lineWidth=0.5;ctx.setLineDash([2,2]);
   ctx.beginPath();ctx.moveTo(sx,by+10);ctx.lineTo(px,by+10);ctx.stroke();
   ctx.setLineDash([]);
   ctx.fillStyle='rgba(139,148,158,.7)';
-  ctx.fillText('DL '+(dl/10).toFixed(1)+'ms',(sx+px)/2-14,by+20);
+  ctx.fillText(latName+' '+(dl/10).toFixed(1)+'ms',(sx+px)/2-18,by+20);
 }
 window.addEventListener('resize',su);
 
@@ -1173,8 +1315,34 @@ const QS=[
    q:'此電生理組合最符合哪個診斷？最具決定性的發現是什麼？',
    opts:['重症肌無力（MG）：基礎振幅應正常，高頻刺激不會大幅增益','Lambert-Eaton 肌無力症候群：基礎 CMAP 振幅↓ + 高頻刺激後振幅大幅增益（post-tetanic facilitation）','周邊神經病：感覺 SNAP 應異常','肌強直性肌營養不良：應見肌強直放電而非 RNS 異常'],
    ans:1,tag:'LEMS',tc:'t-purple',
-   exp:'本例的決定性發現是<span class="hl">基礎 CMAP 振幅顯著降低（1.8 mV，遠低於正常下限）合併高頻刺激（10 Hz）或最大自主收縮後振幅大幅增加 320%</span>（post-tetanic facilitation），此為 LEMS 的電生理標誌。低頻 2Hz RNS 也呈遞減（18%），單看此項與 MG 相似，但 MG 的基礎振幅應正常，且高頻刺激後不會出現如此大幅度的增益。感覺神經完全正常（正中 21 µV、尺神經 18 µV），排除周邊神經病為主要病因。臨床上近端肌無力、自律神經症狀（口乾、姿勢性低血壓）、運動後反射暫時恢復（post-exercise facilitation of reflexes），加上本例的肺部腫塊及重度吸菸史，<span class="hl">高度懷疑小細胞肺癌相關副腫瘤性 LEMS（抗 P/Q 型 VGCC 抗體）</span>，應立即安排腫瘤學評估與抗體檢測。'}
+   exp:'本例的決定性發現是<span class="hl">基礎 CMAP 振幅顯著降低（1.8 mV，遠低於正常下限）合併高頻刺激（10 Hz）或最大自主收縮後振幅大幅增加 320%</span>（post-tetanic facilitation），此為 LEMS 的電生理標誌。低頻 2Hz RNS 也呈遞減（18%），單看此項與 MG 相似，但 MG 的基礎振幅應正常，且高頻刺激後不會出現如此大幅度的增益。感覺神經完全正常（正中 21 µV、尺神經 18 µV），排除周邊神經病為主要病因。臨床上近端肌無力、自律神經症狀（口乾、姿勢性低血壓）、運動後反射暫時恢復（post-exercise facilitation of reflexes），加上本例的肺部腫塊及重度吸菸史，<span class="hl">高度懷疑小細胞肺癌相關副腫瘤性 LEMS（抗 P/Q 型 VGCC 抗體）</span>，應立即安排腫瘤學評估與抗體檢測。'},
+  {label:'案例十五｜腹瀉後急性無力',
+   vignette:'34 歲男性，腹瀉後 2 週出現四肢無力，5 天內加重，無麻木感，反射消失。發病第 6 天做 NCS（各記錄波形時程皆未增寬）。',
+   rows:[
+     {n:'正中神經（運動，腕）',a:'2.0 mV ↓',v:'54 m/s',d:'3.8 ms',x:true},
+     {n:'尺神經（運動）腕／肘下',a:'2.6 → 1.3 mV ↓',v:'55 m/s',d:'3.0 ms',x:true},
+     {n:'腓深神經（運動）',a:'0.9 mV ↓',v:'44 m/s',d:'5.6 ms',x:true},
+     {n:'正中神經（感覺）',a:'30 µV',v:'55 m/s',d:'3.1 ms',x:false},
+     {n:'腓腸神經（感覺）',a:'16 µV',v:'47 m/s',d:'—',x:false}
+   ],
+   q:'最適當的判讀與下一步？',
+   opts:['AIDP：尺神經前臂段的振幅下降就是脫髓鞘證據，可確診','軸突型 GBS（AMAN），可能合併可逆性傳導衰竭：SNAP 正常、無時間分散；3–8 週複查 NCS，並驗抗神經節苷脂抗體','AMSAN：感覺運動皆受損，預後極差','長度依賴型軸突多發神經病'],
+   ans:1,tag:'GBS 亞型',tc:'t-amber',
+   exp:'運動 CMAP 廣泛偏低、NCV 與 DL 正常、<span class="hl">感覺 SNAP 完全正常</span>（排除 AMSAN 與長度依賴型神經病），加上腹瀉前驅，符合 AMAN。尺神經前臂段振幅下降 50% 而<span class="hl">時程未增寬</span>，這種「沒有 TD 的 CB」在 AMAN 常是蘭氏結層級的<span class="hl">可逆性傳導衰竭（RCF）</span>，數週內可快速恢復，不經過脫髓鞘—再髓鞘。單次檢查容易誤判為 AIDP，也可能把 RCF 造成的低振幅誤當成嚴重軸突喪失而低估預後；3–8 週複查是正確分型的關鍵。抗 GM1／GD1a 抗體可支持診斷。（若真有 Martin-Gruber 吻合，也會造成前臂段下降，可在肘部刺激正中神經、記錄 ADM 排除。）'},
 
+  {label:'案例十六｜尺神經「傳導阻斷」？',
+   vignette:'46 歲男性，右手拇指到中指夜間麻木 6 個月，轉介評估腕隧道症候群。順便做尺神經運動傳導（記錄 ADM），報告寫「尺神經傳導阻斷」。無小指麻木，手內在肌無萎縮。',
+   rows:[
+     {n:'尺神經（運動）腕',a:'9.6 mV',v:'—',d:'2.9 ms',x:false},
+     {n:'尺神經（運動）肘下',a:'6.5 mV ↓',v:'前臂 59 m/s',d:'—',x:true},
+     {n:'尺神經（運動）肘上',a:'6.3 mV',v:'跨肘 57 m/s',d:'—',x:false},
+     {n:'正中神經肘部刺激 → ADM',a:'3.0 mV',v:'—',d:'—',x:true},
+     {n:'尺神經（感覺，小指）',a:'24 µV',v:'54 m/s',d:'2.7 ms',x:false}
+   ],
+   q:'這個尺神經振幅下降最可能是？',
+   opts:['尺神經肘管症候群合併跨肘傳導阻斷','多灶性運動神經病（MMN）的前臂傳導阻斷，應安排 IVIG','Martin-Gruber 吻合：振幅下降在前臂段而非跨肘段，肘部刺激正中神經可在 ADM 誘發 CMAP','腕部刺激電流過強，帶動正中神經造成假性振幅偏大'],
+   ans:2,tag:'解剖變異',tc:'t-red',
+   exp:'振幅由腕部 9.6 mV 降到肘下 6.5 mV（約 32%），但<span class="hl">肘下到肘上幾乎沒變（6.5 → 6.3 mV）</span>，跨肘 NCV 也正常，所以不是肘管症候群。前臂段下降，再加上<span class="hl">肘部刺激正中神經能在 ADM 記到 3.0 mV</span>（約等於腕—肘下的差值 3.1 mV），就是 Martin-Gruber 吻合：部分支配 ADM 的纖維在肘部走在正中神經裡，於前臂才越到尺神經。無症狀、無 TD、感覺正常，也不支持 MMN。若是腕部刺激過強帶到正中神經，通常會看到波形起點正向偏折，而且肘部刺激正中神經不會在 ADM 記到 CMAP。'}
 ];
 
 let qcur=0,qsc=0,qans=false;
