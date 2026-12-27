@@ -299,8 +299,8 @@ function updateAuthUI(user){
 
   if(user){
     ua.innerHTML = `
-      <img class="avatar" src="${user.photoURL||''}" alt="">
-      <span class="user-name">${user.displayName||user.email}</span>
+      <img class="avatar" src="${esc(user.photoURL||'')}" alt="">
+      <span class="user-name">${esc(user.displayName||user.email)}</span>
       <button class="btn-sm" onclick="doLogout()">登出</button>`;
     lw.style.display='none';
     mf.style.display='flex';
@@ -318,8 +318,9 @@ async function doLogin(){
 }
 async function doLogout(){
   await window._fb.signOut(window._fb.auth);
-  S.images=[];
+  S.images=[]; S.hist=[];
   document.getElementById('thumbRow').innerHTML='';
+  document.getElementById('histList').innerHTML='';
   document.getElementById('emptyState').style.display='flex';
   document.getElementById('resultArea').style.display='none';
 }
@@ -370,7 +371,7 @@ async function handleFiles(files){
 }
 function renderThumbs(){
   document.getElementById('thumbRow').innerHTML = S.images.map((img,i)=>
-    `<img class="thumb" src="${img.preview}" title="${img.name}" onclick="removeImg(${i})" title="點擊移除">`).join('');
+    `<img class="thumb" src="${img.preview}" title="${esc(img.name)}（點擊移除）" onclick="removeImg(${i})">`).join('');
 }
 function removeImg(i){ S.images.splice(i,1); renderThumbs(); checkReady(); }
 
@@ -417,13 +418,15 @@ Rules: cite actual values from images; reference AANEM normal values explicitly;
       method:'POST',
       headers:{ 'Content-Type':'application/json', 'x-api-key': S.apiKey, 'anthropic-version':'2023-06-01',
                  'anthropic-dangerous-direct-browser-access':'true' },
-      body: JSON.stringify({ model:'claude-sonnet-5-5', max_tokens:1500, system:sys,
+      body: JSON.stringify({ model:'claude-sonnet-5-5', max_tokens:3500, system:sys,
         messages:[{ role:'user', content:[...imgContent,{ type:'text', text:userMsg }] }] })
     });
     if(!res.ok){ const e=await res.json().catch(()=>({})); throw new Error(e.error?.message||`HTTP ${res.status}`); }
     const data = await res.json();
     const raw = data.content.find(b=>b.type==='text')?.text||'{}';
-    result = JSON.parse(raw.replace(/```json|```/g,'').trim());
+    const a0=raw.indexOf('{'), b0=raw.lastIndexOf('}');
+    if(a0<0||b0<a0) throw new Error('AI 回應格式不正確或被截斷，請重試');
+    result = JSON.parse(raw.slice(a0,b0+1));
 
     const reportNo = await saveToFirebase(result, interp, ctx, refNo);
     renderResult(result, { reportNo, refNo });
@@ -487,7 +490,7 @@ async function saveToFirebase(result, interp, ctx, refNo){
       });
     }
     toast(`已儲存 ${reportNo} ✓`);
-  } catch(e){ toast('雲端儲存失敗：'+e.message); }
+  } catch(e){ console.error(e); toast('雲端儲存失敗：'+friendlyErr(e), 9000); }
   return reportNo;
 }
 
@@ -499,15 +502,18 @@ async function loadHistory(){
     const q = fb.query(
       fb.collection(fb.db,'interpretations'),
       fb.where('uid','==',S.user.uid),
-      fb.orderBy('createdAt','desc'),
-      fb.limit(50)
+      fb.limit(200)
     );
     const snap = await fb.getDocs(q);
     const items = [];
     snap.forEach(d => items.push({ id:d.id, ...d.data() }));
-    S.hist = items;
+    items.sort((a,b)=>(b.createdAt?.seconds||Number.MAX_SAFE_INTEGER)-(a.createdAt?.seconds||Number.MAX_SAFE_INTEGER));
+    S.hist = items.slice(0,50);
     filterHistory();
-  } catch(e){ console.warn('載入歷史失敗',e); }
+  } catch(e){
+    console.warn('載入歷史失敗',e);
+    document.getElementById('histList').innerHTML=`<div style="font-size:12px;color:var(--red)">${esc(friendlyErr(e))}</div>`;
+  }
 }
 
 function filterHistory(){
@@ -565,7 +571,7 @@ function showHistItem(h){
       <div class="card-header"><span style="font-weight:500;font-size:13px">AANEM 結論報告</span>
         <button class="btn-ghost" onclick="navigator.clipboard.writeText(document.getElementById('histReport').textContent)">複製</button>
       </div>
-      <div class="card-body"><div class="report-block" id="histReport">${r.impression_report||'–'}</div></div>
+      <div class="card-body"><div class="report-block" id="histReport">${esc(r.impression_report||'–')}</div></div>
     </div>
     <div id="histImgs" style="display:flex;gap:8px;flex-wrap:wrap">${h.imageURLs?.length?h.imageURLs.map(u=>`<img src="${esc(u)}" style="height:80px;border-radius:8px;border:1px solid var(--border2)">`).join(''):''}</div>
     <button class="btn-ghost" onclick="document.getElementById('emptyState').style.display='flex';document.getElementById('resultArea').style.display='none'">← 返回</button>`;
@@ -577,7 +583,7 @@ function renderResult(r, meta={}){
   const [bc,bt] = lm[r.agreement_level]||['bp','–'];
   const sc = r.agreement_score>=75?'var(--green)':r.agreement_score>=50?'var(--amber)':'var(--red)';
 
-  const oHTML = (arr,cls,ic) => (arr||[]).map(p=>`<div class="orow ${cls}"><span class="ic">${ic}</span><span>${p}</span></div>`).join('');
+  const oHTML = (arr,cls,ic) => (arr||[]).map(p=>`<div class="orow ${cls}"><span class="ic">${ic}</span><span>${esc(p)}</span></div>`).join('');
 
   document.getElementById('resultArea').innerHTML=`
     ${meta.reportNo?`<div style="background:rgba(91,141,238,.08);border:1px solid rgba(91,141,238,.2);border-radius:var(--radius);padding:10px 14px;font-size:12px;color:var(--text2)">報告編號 <strong style="color:var(--text)">${esc(meta.reportNo)}</strong>${meta.refNo?` · 索引號 ${esc(meta.refNo)}`:''}</div>`:''}
@@ -601,12 +607,12 @@ function renderResult(r, meta={}){
         <span style="font-weight:500;font-size:13px">🏛 AANEM 格式結論報告</span>
         <button class="btn-ghost" onclick="navigator.clipboard.writeText(document.getElementById('repBlock').textContent).then(()=>toast('已複製 ✓'))">複製</button>
       </div>
-      <div class="card-body"><div class="report-block" id="repBlock">${r.impression_report||''}</div></div>
+      <div class="card-body"><div class="report-block" id="repBlock">${esc(r.impression_report||'')}</div></div>
     </div>
 
     ${r.recommended_next_steps?.length?`<div class="card">
       <div class="card-header"><span style="font-weight:500;font-size:13px">🔬 建議後續處置</span></div>
-      <div class="card-body">${r.recommended_next_steps.map(s=>`<div style="font-size:12px;color:var(--text2);padding:4px 0;border-bottom:1px solid var(--border)">• ${s}</div>`).join('')}</div>
+      <div class="card-body">${r.recommended_next_steps.map(s=>`<div style="font-size:12px;color:var(--text2);padding:4px 0;border-bottom:1px solid var(--border)">• ${esc(s)}</div>`).join('')}</div>
     </div>`:''}
 
     <button class="btn-ghost" onclick="resetView()">← 重新判讀</button>`;
@@ -617,15 +623,25 @@ function resetView(){
   document.getElementById('thumbRow').innerHTML='';
   document.getElementById('interp').value='';
   document.getElementById('ctx').value='';
+  document.getElementById('refNo').value='';
   document.getElementById('emptyState').style.display='flex';
   document.getElementById('resultArea').style.display='none';
   checkReady();
 }
 
-function toast(msg){
+let _toastTimer;
+function toast(msg, ms=3500){
   const t=document.getElementById('toast');
   t.textContent=msg; t.classList.add('show');
-  setTimeout(()=>t.classList.remove('show'),3000);
+  clearTimeout(_toastTimer);
+  _toastTimer=setTimeout(()=>t.classList.remove('show'),ms);
+}
+function friendlyErr(e){
+  const m=(e&&(e.code||e.message))||String(e);
+  if(/permission-denied/.test(m)) return '雲端權限被拒絕：請到 Firebase Console 檢查 Firestore 規則（含 images 子集合）。';
+  if(/failed-precondition/.test(m)) return '查詢需要建立索引，請查看瀏覽器 Console 內的連結。';
+  if(/unauthenticated/.test(m)) return '登入已過期，請重新登入。';
+  return m;
 }
 </script>
 </body>
